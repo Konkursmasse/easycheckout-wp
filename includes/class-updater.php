@@ -22,6 +22,9 @@ class Updater {
     /** GitHub-Repo (owner/name) mit den Releases. */
     const REPO = 'Konkursmasse/easycheckout-wp';
 
+    /** Release-Asset der Self-Hosting-Fassung (mit Auto-Updater). */
+    const ASSET = 'easycheckout-wp.zip';
+
     /** Transient-Cache-Key fuer die Release-Antwort. */
     const CACHE_KEY = 'easycheckout_latest_release';
 
@@ -104,8 +107,9 @@ class Updater {
     }
 
     /**
-     * Download-URL des Release-ZIPs. Bevorzugt ein angehaengtes .zip-Asset (sauberer
-     * Ordner), faellt auf den GitHub-Zipball zurueck (Ordner wird dann umbenannt).
+     * Download-URL des Release-ZIPs: genau das Asset der Self-Hosting-Fassung. Andere
+     * ZIPs (z. B. die WordPress.org-Fassung ohne Updater) werden nie genommen, sonst
+     * bekaeme die Seite danach keine Updates mehr. Ohne Assets: GitHub-Zipball.
      *
      * @param array $release
      * @return string
@@ -113,10 +117,11 @@ class Updater {
     private function package_url($release) {
         if (!empty($release['assets']) && is_array($release['assets'])) {
             foreach ($release['assets'] as $asset) {
-                if (!empty($asset['browser_download_url']) && substr($asset['name'], -4) === '.zip') {
+                if (!empty($asset['browser_download_url']) && $asset['name'] === self::ASSET) {
                     return $asset['browser_download_url'];
                 }
             }
+            return '';
         }
         return isset($release['zipball_url']) ? $release['zipball_url'] : '';
     }

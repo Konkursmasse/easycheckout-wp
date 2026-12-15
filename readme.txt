@@ -2,9 +2,9 @@
 Contributors: easycheckout
 Tags: checkout, payments, woocommerce, payment links, twint
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.93
+Stable tag: 1.0.94
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,10 @@ Only if you enable it. The "Powered by easyCheckout" note at the bottom of the c
 5. Product page with the "Buy now" button in the shop design.
 
 == Changelog ==
+
+= 1.0.94 =
+* Shops with an API key but no webhook secret now register the webhook automatically (in the background and before a new payment). If this fails, a notice in the admin explains what to do.
+* Tested with WordPress 7.2.
 
 = 1.0.93 =
 * Plugin renamed to "Checkoutly" (text domain checkoutly). Description no longer limited to Switzerland. No functional changes; shortcodes, settings and the payment method stay the same.

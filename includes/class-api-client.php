@@ -273,6 +273,8 @@ class API_Client {
      * @return array|\WP_Error
      */
     public function create_payment_session($data) {
+        // Ohne Webhook würde diese Zahlung nie als bezahlt verbucht.
+        Webhook_Setup::ensure();
         return $this->post('/api/v1/payment-sessions', $data);
     }
 

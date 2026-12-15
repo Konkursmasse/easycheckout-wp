@@ -79,6 +79,7 @@ class EasyCheckout {
         $this->api = new API_Client();
         $this->webhooks = new Webhook_Handler();
         $this->shortcodes = new Shortcodes();
+        new Webhook_Setup();
 
         // Auto-Updater (GitHub-Releases). Nur laden, wenn die Updater-Klasse
         // vorhanden ist: die WordPress.org-Fassung wird OHNE sie ausgeliefert, da

@@ -18,6 +18,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: PHP-Syntax aller Dateien (auch Updater, der unten nicht im ZIP ist)
+        run: |
+          php -v | head -1
+          git ls-files '*.php' | xargs -n1 php -l
+
       - name: WordPress.org-Fassung bauen
         run: |
           mkdir -p build/easycheckout
@@ -41,6 +46,7 @@ jobs:
         run: |
           npm install -g @wordpress/env@10
           wp-env start
+          wp-env run cli wp core version
 
       - name: Alte Daten anlegen (Stand 1.0.89)
         run: |
@@ -63,6 +69,68 @@ jobs:
             if (get_posts(["post_type" => "ec_checkout", "post_status" => "any"])) { fwrite(STDERR, "FEHLER: alter Typ noch vorhanden\n"); exit(1); }
             echo "Umbenennung ok: {$posts[0]->ID} $slug $color\n";
           '
+
+      - name: Webhook-Einrichtung für Shops ohne Secret
+        run: |
+          cat > webhook-test.php <<'EOF'
+          <?php
+          // API wird simuliert, es geht nichts nach aussen.
+          $calls = []; $mode = 'error';
+          add_filter('pre_http_request', function ($r, $args, $url) use (&$calls, &$mode) {
+              if (strpos($url, '/api/v1/') === false) { return $r; }
+              $calls[] = $url;
+              $hook = strpos($url, '/webhooks/endpoints') !== false;
+              $code = $hook && $mode === 'error' ? 403 : 201;
+              $body = $code === 403 ? ['error' => ['message' => 'Missing scope']]
+                  : ['data' => $hook ? ['secret' => 'whsec_neu'] : ['payment_url' => 'https://example.com/pay']];
+              return ['headers' => [], 'body' => wp_json_encode($body), 'response' => ['code' => $code, 'message' => ''], 'cookies' => [], 'filename' => null];
+          }, 10, 3);
+          $ok = function ($cond, $name) { if (!$cond) { fwrite(STDERR, "FEHLER: $name\n"); exit(1); } echo "ok $name\n"; };
+          $notice = function () { set_current_screen('plugins'); ob_start(); (new EasyCheckout\Webhook_Setup())->maybe_show_notice(); return ob_get_clean(); };
+          $setup = 'EasyCheckout\Webhook_Setup';
+          wp_set_current_user(1);
+
+          do_action('easycheckout_ensure_webhook');
+          $ok(!$calls, 'ohne API-Schluessel kein Aufruf');
+
+          remove_all_filters('sanitize_option_easycheckout_api_key');
+          update_option('easycheckout_api_key', EasyCheckout\API_Client::encrypt_api_key('ec_test_x'));
+          (new $setup())->maybe_schedule();
+          $ok(wp_next_scheduled('easycheckout_ensure_webhook'), 'Einrichtung eingeplant');
+
+          $api = new EasyCheckout\API_Client();
+          $ok(!is_wp_error($api->create_payment_session(['amount' => 100])), 'Zahlung laeuft trotz fehlgeschlagener Einrichtung');
+          $ok(count($calls) === 2 && !get_option('easycheckout_webhook_secret'), 'Einrichtung vor der Zahlung versucht');
+          $ok(strpos($notice(), 'Missing scope') !== false, 'Warnung mit Fehlermeldung');
+          $api->create_payment_session(['amount' => 100]);
+          $ok(count($calls) === 3, 'kein zweiter Versuch innerhalb der Sperre');
+
+          $mode = 'ok';
+          delete_transient('easycheckout_webhook_attempt');
+          do_action('easycheckout_ensure_webhook');
+          $ok(get_option('easycheckout_webhook_secret') === 'whsec_neu', 'Secret gespeichert');
+          $ok($notice() === '', 'Warnung verschwunden');
+          $n = count($calls);
+          delete_transient('easycheckout_webhook_attempt');
+          do_action('easycheckout_ensure_webhook');
+          $ok(count($calls) === $n, 'vorhandenes Secret wird nie ersetzt');
+
+          $send = function ($secret) {
+              $body = '{"type":"test.ping","id":"evt_x","data":{}}'; $t = time();
+              $q = new WP_REST_Request('POST', '/easycheckout/v1/webhook');
+              $q->set_body($body); $q->set_header('Content-Type', 'application/json');
+              $q->set_header('X-EasyCheckout-Signature', "t=$t,v1=" . hash_hmac('sha256', "$t.$body", $secret));
+              return (new EasyCheckout\Webhook_Handler())->permission_check($q);
+          };
+          $ok($send('whsec_neu') === true, 'Webhook mit neuem Secret angenommen');
+          $ok(is_wp_error($send('falsch')), 'Webhook mit falschem Secret abgelehnt');
+
+          foreach (['easycheckout_api_key', 'easycheckout_webhook_secret', 'easycheckout_webhook_error'] as $o) { delete_option($o); }
+          wp_clear_scheduled_hook('easycheckout_ensure_webhook');
+          EOF
+          cp webhook-test.php build/easycheckout/webhook-test.php
+          wp-env run cli wp eval-file wp-content/plugins/easycheckout/webhook-test.php
+          rm build/easycheckout/webhook-test.php
 
       - name: Testseite mit Shortcode anlegen
         run: |

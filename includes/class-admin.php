@@ -45,23 +45,9 @@ class Admin {
             wp_send_json_error(['message' => __('Keine Berechtigung.', 'checkoutly')]);
         }
 
-        $api = new API_Client();
-        if (!$api->is_configured()) {
-            wp_send_json_error(['message' => __('Bitte zuerst den API-Schlüssel speichern.', 'checkoutly')]);
-        }
-
-        $url = Webhook_Handler::get_webhook_url();
-        $events = ['order.paid', 'order.failed', 'order.refunded', 'order.created'];
-
-        $resp = $api->create_webhook_endpoint($url, $events);
-        if (is_wp_error($resp)) {
-            wp_send_json_error(['message' => $resp->get_error_message()]);
-        }
-
-        $data = isset($resp['data']) && is_array($resp['data']) ? $resp['data'] : $resp;
-        $secret = isset($data['secret']) ? $data['secret'] : '';
-        if (!empty($secret)) {
-            update_option('easycheckout_webhook_secret', $secret);
+        $secret = Webhook_Setup::register();
+        if (is_wp_error($secret)) {
+            wp_send_json_error(['message' => $secret->get_error_message()]);
         }
 
         wp_send_json_success([

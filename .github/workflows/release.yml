@@ -1,11 +1,13 @@
 name: Release
 
 # Baut bei jedem Version-Tag (v1.2.3) zwei saubere Plugin-ZIPs (Ordner
-# „easycheckout/") und haengt sie als Release-Assets an:
-#   * easycheckout-wp.zip        – Self-Hosting/Direkt-Download, MIT Auto-Updater.
+# „easycheckout/" bzw. „checkoutly/"):
+#   * easycheckout-wp.zip        – Release-Asset. Self-Hosting, MIT Auto-Updater.
 #     Genau dieses Asset laedt der Auto-Updater (includes/class-updater.php) ->
 #     alle Kundenseiten aktualisieren sich selbststaendig.
-#   * easycheckout-wp-wporg.zip  – WordPress.org-Fassung, OHNE Auto-Updater, ohne
+#   * easycheckout-wp-wporg.zip  – NUR Workflow-Artefakt, NIE Release-Asset: der
+#     Updater bis 1.0.89 nimmt das erste ZIP des Releases und wuerde sonst diese
+#     Fassung ohne Updater installieren. WordPress.org-Fassung, OHNE Auto-Updater, ohne
 #     mitgelieferte Übersetzungen und ohne Entwickler-Dokus. .org verwaltet Updates
 #     und Übersetzungen (translate.wordpress.org) selbst.
 
@@ -59,15 +61,22 @@ jobs:
 
           ls -la easycheckout-wp.zip easycheckout-wp-wporg.zip
 
+      - name: WordPress.org-Fassung als Artefakt ablegen
+        uses: actions/upload-artifact@v4
+        with:
+          name: checkoutly-wporg
+          path: easycheckout-wp-wporg.zip
+          if-no-files-found: error
+
       - name: Create / update GitHub Release with assets
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" easycheckout-wp.zip easycheckout-wp-wporg.zip --clobber
+            gh release upload "$GITHUB_REF_NAME" easycheckout-wp.zip --clobber
           else
-            gh release create "$GITHUB_REF_NAME" easycheckout-wp.zip easycheckout-wp-wporg.zip \
+            gh release create "$GITHUB_REF_NAME" easycheckout-wp.zip \
               --title "EasyCheckout $VERSION" \
-              --notes "Automatisches Release von easycheckout-wp $VERSION. easycheckout-wp.zip = Self-Hosting (mit Auto-Updater), easycheckout-wp-wporg.zip = WordPress.org-Fassung (ohne Auto-Updater)."
+              --notes "Automatisches Release von easycheckout-wp $VERSION. easycheckout-wp.zip = Self-Hosting (mit Auto-Updater)."
           fi

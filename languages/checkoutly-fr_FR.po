@@ -1069,3 +1069,14 @@ msgstr "Veuillez indiquer le nom et l’e-mail."
 msgid "Bestellung %s"
 msgstr "Commande %s"
 
+msgid "EasyCheckout hat kein Webhook-Secret geliefert."
+msgstr "EasyCheckout n’a pas fourni de secret de webhook."
+
+msgid "Der Webhook fehlt. Bezahlte Bestellungen bleiben deshalb auf „Zahlung ausstehend“. Bitte prüfe offene Bestellungen in deinem EasyCheckout-Konto."
+msgstr "Le webhook est manquant. Les commandes payées restent donc « En attente de paiement ». Veuillez vérifier les commandes ouvertes dans votre compte EasyCheckout."
+
+msgid "Automatische Einrichtung fehlgeschlagen: %s"
+msgstr "Échec de la configuration automatique : %s"
+
+msgid "Webhook einrichten"
+msgstr "Configurer le webhook"
