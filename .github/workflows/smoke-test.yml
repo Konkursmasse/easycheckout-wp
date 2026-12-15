@@ -18,6 +18,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: PHP-Syntax aller Dateien (auch Updater, der unten nicht im ZIP ist)
+        run: |
+          php -v | head -1
+          git ls-files '*.php' | xargs -n1 php -l
+
       - name: WordPress.org-Fassung bauen
         run: |
           mkdir -p build/easycheckout
