@@ -831,24 +831,10 @@ class Native_Dashboard {
         update_option('easycheckout_test_mode', $keyType === 'test' ? 'yes' : 'no');
 
         // 3) Webhook registrieren (frischer API_Client liest den neuen Key).
-        $webhook = 'skipped';
-        $secret_set = false;
-        $api = new API_Client();
         $url = Webhook_Handler::get_webhook_url();
-        $resp = $api->create_webhook_endpoint($url, ['order.paid', 'order.failed', 'order.refunded', 'order.created']);
-        if (is_wp_error($resp)) {
-            $webhook = 'error: ' . $resp->get_error_message();
-        } else {
-            $data = (isset($resp['data']) && is_array($resp['data'])) ? $resp['data'] : $resp;
-            $secret = $data['secret'] ?? '';
-            if ($secret) {
-                update_option('easycheckout_webhook_secret', $secret);
-                $secret_set = true;
-                $webhook = 'registered';
-            } else {
-                $webhook = 'no_secret';
-            }
-        }
+        $secret = Webhook_Setup::register();
+        $secret_set = !is_wp_error($secret);
+        $webhook = $secret_set ? 'registered' : 'error: ' . $secret->get_error_message();
 
         return [
             'message'    => __('WooCommerce-Gateway aktiviert.', 'checkoutly'),

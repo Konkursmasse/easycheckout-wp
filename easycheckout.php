@@ -3,7 +3,7 @@
  * Plugin Name: Checkoutly
  * Plugin URI: https://easycheckout.io/handbuch/woocommerce
  * Description: Checkout pages and payment links with cards, wallets and local payment methods across Europe. Works standalone or with WooCommerce.
- * Version: 1.0.93
+ * Version: 1.0.94
  * Author: lokal werbung GmbH
  * Author URI: https://easycheckout.io/impressum
  * License: GPL v2 or later
@@ -19,7 +19,7 @@
 defined('ABSPATH') || exit;
 
 // Plugin constants
-define('EASYCHECKOUT_VERSION', '1.0.93');
+define('EASYCHECKOUT_VERSION', '1.0.94');
 define('EASYCHECKOUT_PLUGIN_FILE', __FILE__);
 define('EASYCHECKOUT_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('EASYCHECKOUT_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -124,6 +124,7 @@ register_activation_hook(__FILE__, 'easycheckout_activate');
  * Plugin deactivation hook
  */
 function easycheckout_deactivate() {
+    wp_clear_scheduled_hook('easycheckout_ensure_webhook');
     flush_rewrite_rules();
 }
 register_deactivation_hook(__FILE__, 'easycheckout_deactivate');

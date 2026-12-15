@@ -1424,3 +1424,14 @@ msgstr ""
 msgid "Bestellung %s"
 msgstr ""
 
+msgid "EasyCheckout hat kein Webhook-Secret geliefert."
+msgstr ""
+
+msgid "Der Webhook fehlt. Bezahlte Bestellungen bleiben deshalb auf „Zahlung ausstehend“. Bitte prüfe offene Bestellungen in deinem EasyCheckout-Konto."
+msgstr ""
+
+msgid "Automatische Einrichtung fehlgeschlagen: %s"
+msgstr ""
+
+msgid "Webhook einrichten"
+msgstr ""
