@@ -15,7 +15,7 @@ Ein Version-Tag löst die CI (`.github/workflows/release.yml`) aus. Sie baut zwe
 | Asset | Für | Enthält Auto-Updater? |
 |---|---|---|
 | `easycheckout-wp.zip` | **Self-Hosting / Direkt-Download** | **Ja** (`includes/class-updater.php`) |
-| `easycheckout-wp-wporg.zip` (nur Artefakt `checkoutly-wporg` des Release-Laufs, nie Release-Asset) | **WordPress.org-Einreichung** | **Nein** (Datei + Dev-Dokus entfernt) |
+| `easycheckout-wp-wporg.zip` (nur Artefakt `lw-checkout-wporg` des Release-Laufs, nie Release-Asset) | **WordPress.org-Einreichung** | **Nein** (Datei + Dev-Dokus entfernt) |
 
 Release auslösen:
 

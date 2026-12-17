@@ -69,7 +69,7 @@ class Webhook_Setup {
     public static function register() {
         $api = new API_Client();
         if (!$api->is_configured()) {
-            $result = new \WP_Error('easycheckout_no_key', __('Bitte zuerst den API-Schlüssel speichern.', 'checkoutly'));
+            $result = new \WP_Error('easycheckout_no_key', __('Bitte zuerst den API-Schlüssel speichern.', 'lw-checkout'));
         } else {
             $result = $api->create_webhook_endpoint(Webhook_Handler::get_webhook_url(), self::EVENTS);
         }
@@ -82,7 +82,7 @@ class Webhook_Setup {
                 delete_option(self::ERROR_OPTION);
                 return $secret;
             }
-            $result = new \WP_Error('easycheckout_no_secret', __('EasyCheckout hat kein Webhook-Secret geliefert.', 'checkoutly'));
+            $result = new \WP_Error('easycheckout_no_secret', __('EasyCheckout hat kein Webhook-Secret geliefert.', 'lw-checkout'));
         }
 
         update_option(self::ERROR_OPTION, $result->get_error_message());
@@ -106,15 +106,15 @@ class Webhook_Setup {
 
         printf(
             '<div class="notice notice-error"><p><strong>EasyCheckout:</strong> %s</p><p>%s</p>',
-            esc_html__('Der Webhook fehlt. Bezahlte Bestellungen bleiben deshalb auf „Zahlung ausstehend“. Bitte prüfe offene Bestellungen in deinem EasyCheckout-Konto.', 'checkoutly'),
+            esc_html__('Der Webhook fehlt. Bezahlte Bestellungen bleiben deshalb auf „Zahlung ausstehend“. Bitte prüfe offene Bestellungen in deinem EasyCheckout-Konto.', 'lw-checkout'),
             /* translators: %s: error message */
-            esc_html(sprintf(__('Automatische Einrichtung fehlgeschlagen: %s', 'checkoutly'), $error))
+            esc_html(sprintf(__('Automatische Einrichtung fehlgeschlagen: %s', 'lw-checkout'), $error))
         );
         if (current_user_can('manage_options')) {
             printf(
                 '<p><a class="button button-primary" href="%s">%s</a></p>',
                 esc_url(admin_url('options-general.php?page=easycheckout-settings&tab=webhooks')),
-                esc_html__('Webhook einrichten', 'checkoutly')
+                esc_html__('Webhook einrichten', 'lw-checkout')
             );
         }
         echo '</div>';

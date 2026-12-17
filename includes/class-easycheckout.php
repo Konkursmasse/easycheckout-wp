@@ -177,8 +177,8 @@ class EasyCheckout {
         add_action('admin_menu', function() {
             add_submenu_page(
                 'woocommerce',
-                __('EasyCheckout', 'checkoutly'),
-                __('EasyCheckout', 'checkoutly'),
+                __('EasyCheckout', 'lw-checkout'),
+                __('EasyCheckout', 'lw-checkout'),
                 'manage_woocommerce',
                 'admin.php?page=wc-settings&tab=checkout&section=easycheckout'
             );
@@ -232,13 +232,13 @@ class EasyCheckout {
             'locale' => get_locale(),
             'isTestMode' => get_option('easycheckout_test_mode', 'yes') === 'yes',
             'i18n' => [
-                'processing' => __('Processing...', 'checkoutly'),
-                'error' => __('An error occurred. Please try again.', 'checkoutly'),
-                'success' => __('Payment successful!', 'checkoutly'),
-                'redirecting' => __('Redirecting to payment...', 'checkoutly'),
-                'emailRequired' => __('Please enter a valid email address.', 'checkoutly'),
-                'nameRequired' => __('Please enter your name.', 'checkoutly'),
-                'termsRequired' => __('Please accept the terms and conditions.', 'checkoutly'),
+                'processing' => __('Processing...', 'lw-checkout'),
+                'error' => __('An error occurred. Please try again.', 'lw-checkout'),
+                'success' => __('Payment successful!', 'lw-checkout'),
+                'redirecting' => __('Redirecting to payment...', 'lw-checkout'),
+                'emailRequired' => __('Please enter a valid email address.', 'lw-checkout'),
+                'nameRequired' => __('Please enter your name.', 'lw-checkout'),
+                'termsRequired' => __('Please accept the terms and conditions.', 'lw-checkout'),
             ],
         ]);
 
