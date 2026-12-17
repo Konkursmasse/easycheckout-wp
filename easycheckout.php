@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: LW Checkout
+ * Plugin Name: lw checkout
  * Plugin URI: https://easycheckout.io/handbuch/woocommerce
  * Description: Checkout pages and payment links with cards, wallets and local payment methods across Europe. Works standalone or with WooCommerce.
  * Version: 1.0.95
