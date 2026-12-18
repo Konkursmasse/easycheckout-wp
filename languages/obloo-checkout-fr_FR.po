@@ -1,11 +1,11 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: lw checkout\n"
+"Project-Id-Version: Obloo Checkout\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: fr_FR\n"
-"X-Domain: lw-checkout\n"
+"X-Domain: obloo-checkout\n"
 
 msgid "Checkouts"
 msgstr "Paiements"

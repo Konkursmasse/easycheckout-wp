@@ -42,7 +42,7 @@ class Admin {
         check_ajax_referer('easycheckout_admin', 'nonce');
 
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(['message' => __('Keine Berechtigung.', 'lw-checkout')]);
+            wp_send_json_error(['message' => __('Keine Berechtigung.', 'obloo-checkout')]);
         }
 
         $secret = Webhook_Setup::register();
@@ -51,7 +51,7 @@ class Admin {
         }
 
         wp_send_json_success([
-            'message' => __('Webhook registriert.', 'lw-checkout'),
+            'message' => __('Webhook registriert.', 'obloo-checkout'),
             'secret'  => $secret,
         ]);
     }
@@ -80,7 +80,7 @@ class Admin {
         echo '<div class="notice notice-warning"><p>'
             . wp_kses_post(sprintf(
                 /* translators: %s: URL of the settings page */
-                __('EasyCheckout ist noch nicht verbunden. <a href="%s">Jetzt API-Schlüssel hinterlegen</a>.', 'lw-checkout'),
+                __('EasyCheckout ist noch nicht verbunden. <a href="%s">Jetzt API-Schlüssel hinterlegen</a>.', 'obloo-checkout'),
                 esc_url($url)
             ))
             . '</p></div>';
@@ -91,8 +91,8 @@ class Admin {
      */
     public function add_menu_page() {
         add_options_page(
-            __('EasyCheckout Settings', 'lw-checkout'),
-            __('EasyCheckout Einstellungen', 'lw-checkout'),
+            __('EasyCheckout Settings', 'obloo-checkout'),
+            __('EasyCheckout Einstellungen', 'obloo-checkout'),
             'manage_options',
             $this->page_slug,
             [$this, 'render_settings_page']
@@ -236,14 +236,14 @@ class Admin {
             'ajaxUrl' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('easycheckout-admin'),
             'i18n' => [
-                'testing' => __('Testing...', 'lw-checkout'),
-                'success' => __('Connection successful!', 'lw-checkout'),
-                'error' => __('Connection failed:', 'lw-checkout'),
-                'clearing' => __('Clearing...', 'lw-checkout'),
-                'cleared' => __('Cache cleared!', 'lw-checkout'),
-                'registering' => __('Registriere…', 'lw-checkout'),
-                'failed' => __('Fehler', 'lw-checkout'),
-                'registerError' => __('Fehler bei der Registrierung', 'lw-checkout'),
+                'testing' => __('Testing...', 'obloo-checkout'),
+                'success' => __('Connection successful!', 'obloo-checkout'),
+                'error' => __('Connection failed:', 'obloo-checkout'),
+                'clearing' => __('Clearing...', 'obloo-checkout'),
+                'cleared' => __('Cache cleared!', 'obloo-checkout'),
+                'registering' => __('Registriere…', 'obloo-checkout'),
+                'failed' => __('Fehler', 'obloo-checkout'),
+                'registerError' => __('Fehler bei der Registrierung', 'obloo-checkout'),
             ],
             'webhookNonce' => wp_create_nonce('easycheckout_admin'),
         ]);
@@ -266,29 +266,29 @@ class Admin {
             <nav class="nav-tab-wrapper">
                 <a href="?page=<?php echo esc_attr($this->page_slug); ?>&tab=connection"
                    class="nav-tab <?php echo $active_tab === 'connection' ? 'nav-tab-active' : ''; ?>">
-                    <?php esc_html_e('Connection', 'lw-checkout'); ?>
+                    <?php esc_html_e('Connection', 'obloo-checkout'); ?>
                 </a>
                 <a href="?page=<?php echo esc_attr($this->page_slug); ?>&tab=payments"
                    class="nav-tab <?php echo $active_tab === 'payments' ? 'nav-tab-active' : ''; ?>">
-                    <?php esc_html_e('Payment Methods', 'lw-checkout'); ?>
+                    <?php esc_html_e('Payment Methods', 'obloo-checkout'); ?>
                 </a>
                 <?php if (class_exists('WooCommerce')) : ?>
                 <a href="?page=<?php echo esc_attr($this->page_slug); ?>&tab=woocommerce"
                    class="nav-tab <?php echo $active_tab === 'woocommerce' ? 'nav-tab-active' : ''; ?>">
-                    <?php esc_html_e('WooCommerce', 'lw-checkout'); ?>
+                    <?php esc_html_e('WooCommerce', 'obloo-checkout'); ?>
                 </a>
                 <?php endif; ?>
                 <a href="?page=<?php echo esc_attr($this->page_slug); ?>&tab=design"
                    class="nav-tab <?php echo $active_tab === 'design' ? 'nav-tab-active' : ''; ?>">
-                    <?php esc_html_e('Design', 'lw-checkout'); ?>
+                    <?php esc_html_e('Design', 'obloo-checkout'); ?>
                 </a>
                 <a href="?page=<?php echo esc_attr($this->page_slug); ?>&tab=webhooks"
                    class="nav-tab <?php echo $active_tab === 'webhooks' ? 'nav-tab-active' : ''; ?>">
-                    <?php esc_html_e('Webhooks', 'lw-checkout'); ?>
+                    <?php esc_html_e('Webhooks', 'obloo-checkout'); ?>
                 </a>
                 <a href="?page=<?php echo esc_attr($this->page_slug); ?>&tab=logs"
                    class="nav-tab <?php echo $active_tab === 'logs' ? 'nav-tab-active' : ''; ?>">
-                    <?php esc_html_e('Logs', 'lw-checkout'); ?>
+                    <?php esc_html_e('Logs', 'obloo-checkout'); ?>
                 </a>
             </nav>
 
@@ -330,7 +330,7 @@ class Admin {
             <table class="form-table">
                 <tr>
                     <th scope="row">
-                        <label for="easycheckout_api_key"><?php esc_html_e('API Key', 'lw-checkout'); ?></label>
+                        <label for="easycheckout_api_key"><?php esc_html_e('API Key', 'obloo-checkout'); ?></label>
                     </th>
                     <td>
                         <input type="password"
@@ -340,13 +340,13 @@ class Admin {
                                placeholder="<?php echo get_option('easycheckout_api_key') ? '••••••••' : ''; ?>"
                                autocomplete="off">
                         <p class="description">
-                            <?php esc_html_e('Optional. In der Regel nicht nötig: Verbinde dein Konto einfach über das Menü „EasyCheckout" → Anmelden — der Schlüssel wird dann automatisch erstellt. Dieses Feld ist nur für die manuelle Verbindung mit einem bestehenden API-Schlüssel (Format eck_live_… / eck_test_…).', 'lw-checkout'); ?>
+                            <?php esc_html_e('Optional. In der Regel nicht nötig: Verbinde dein Konto einfach über das Menü „EasyCheckout" → Anmelden — der Schlüssel wird dann automatisch erstellt. Dieses Feld ist nur für die manuelle Verbindung mit einem bestehenden API-Schlüssel (Format eck_live_… / eck_test_…).', 'obloo-checkout'); ?>
                         </p>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row">
-                        <label for="easycheckout_api_url"><?php esc_html_e('API URL', 'lw-checkout'); ?></label>
+                        <label for="easycheckout_api_url"><?php esc_html_e('API URL', 'obloo-checkout'); ?></label>
                     </th>
                     <td>
                         <input type="url"
@@ -355,13 +355,13 @@ class Admin {
                                class="regular-text"
                                value="<?php echo esc_attr(get_option('easycheckout_api_url', 'https://www.easycheckout.ch')); ?>">
                         <p class="description">
-                            <?php esc_html_e('EasyCheckout API URL. Only change this for development.', 'lw-checkout'); ?>
+                            <?php esc_html_e('EasyCheckout API URL. Only change this for development.', 'obloo-checkout'); ?>
                         </p>
                     </td>
                 </tr>
                 <tr>
                     <th scope="row">
-                        <label for="easycheckout_test_mode"><?php esc_html_e('Test Mode', 'lw-checkout'); ?></label>
+                        <label for="easycheckout_test_mode"><?php esc_html_e('Test Mode', 'obloo-checkout'); ?></label>
                     </th>
                     <td>
                         <label>
@@ -370,16 +370,16 @@ class Admin {
                                    id="easycheckout_test_mode"
                                    value="yes"
                                    <?php checked(get_option('easycheckout_test_mode', 'yes'), 'yes'); ?>>
-                            <?php esc_html_e('Enable test mode (no real payments will be processed)', 'lw-checkout'); ?>
+                            <?php esc_html_e('Enable test mode (no real payments will be processed)', 'obloo-checkout'); ?>
                         </label>
                     </td>
                 </tr>
             </table>
 
             <p class="submit">
-                <?php submit_button(__('Save Settings', 'lw-checkout'), 'primary', 'submit', false); ?>
+                <?php submit_button(__('Save Settings', 'obloo-checkout'), 'primary', 'submit', false); ?>
                 <button type="button" id="easycheckout-test-connection" class="button">
-                    <?php esc_html_e('Test Connection', 'lw-checkout'); ?>
+                    <?php esc_html_e('Test Connection', 'obloo-checkout'); ?>
                 </button>
                 <span id="easycheckout-connection-result"></span>
             </p>
@@ -398,7 +398,7 @@ class Admin {
 
             <table class="form-table">
                 <tr>
-                    <th scope="row"><?php esc_html_e('Enabled Payment Methods', 'lw-checkout'); ?></th>
+                    <th scope="row"><?php esc_html_e('Enabled Payment Methods', 'obloo-checkout'); ?></th>
                     <td>
                         <fieldset>
                             <label>
@@ -406,7 +406,7 @@ class Admin {
                                        name="easycheckout_payment_methods[]"
                                        value="card"
                                        <?php checked(in_array('card', $payment_methods)); ?>>
-                                <?php esc_html_e('Kredit-/Debitkarten', 'lw-checkout'); ?>
+                                <?php esc_html_e('Kredit-/Debitkarten', 'obloo-checkout'); ?>
                             </label>
                             <br>
                             <label>
@@ -414,7 +414,7 @@ class Admin {
                                        name="easycheckout_payment_methods[]"
                                        value="twint"
                                        <?php checked(in_array('twint', $payment_methods)); ?>>
-                                <?php esc_html_e('TWINT', 'lw-checkout'); ?>
+                                <?php esc_html_e('TWINT', 'obloo-checkout'); ?>
                             </label>
                             <br>
                             <label>
@@ -422,7 +422,7 @@ class Admin {
                                        name="easycheckout_payment_methods[]"
                                        value="bank_transfer"
                                        <?php checked(in_array('bank_transfer', $payment_methods)); ?>>
-                                <?php esc_html_e('Bank Transfer (Swiss QR-Bill)', 'lw-checkout'); ?>
+                                <?php esc_html_e('Bank Transfer (Swiss QR-Bill)', 'obloo-checkout'); ?>
                             </label>
                         </fieldset>
                     </td>
@@ -439,14 +439,14 @@ class Admin {
      */
     private function render_woocommerce_tab() {
         if (!class_exists('WooCommerce')) {
-            echo '<p>' . esc_html__('WooCommerce is not installed.', 'lw-checkout') . '</p>';
+            echo '<p>' . esc_html__('WooCommerce is not installed.', 'obloo-checkout') . '</p>';
             return;
         }
         ?>
-        <p><?php esc_html_e('WooCommerce gateway settings are managed in WooCommerce > Settings > Payments.', 'lw-checkout'); ?></p>
+        <p><?php esc_html_e('WooCommerce gateway settings are managed in WooCommerce > Settings > Payments.', 'obloo-checkout'); ?></p>
         <p>
             <a href="<?php echo esc_url(admin_url('admin.php?page=wc-settings&tab=checkout&section=easycheckout')); ?>" class="button">
-                <?php esc_html_e('Configure WooCommerce Gateway', 'lw-checkout'); ?>
+                <?php esc_html_e('Configure WooCommerce Gateway', 'obloo-checkout'); ?>
             </a>
         </p>
         <?php
@@ -465,53 +465,53 @@ class Admin {
         };
         $fs = $get('font_source', 'default');
         ?>
-        <h2><?php esc_html_e('Design des eingebetteten Checkouts', 'lw-checkout'); ?></h2>
+        <h2><?php esc_html_e('Design des eingebetteten Checkouts', 'obloo-checkout'); ?></h2>
         <p class="description">
-            <?php esc_html_e('Diese Einstellungen werden an die eingebettete Checkout-Seite übergeben (Farben, Eckenradius, Schriftart). Leere Felder = Standard des Checkouts. Pro Einbettung überschreibbar via Shortcode-Attribute, z. B. [easycheckout slug="x" primary="#ff0000" font="site"].', 'lw-checkout'); ?>
+            <?php esc_html_e('Diese Einstellungen werden an die eingebettete Checkout-Seite übergeben (Farben, Eckenradius, Schriftart). Leere Felder = Standard des Checkouts. Pro Einbettung überschreibbar via Shortcode-Attribute, z. B. [easycheckout slug="x" primary="#ff0000" font="site"].', 'obloo-checkout'); ?>
         </p>
         <form method="post" action="options.php">
             <?php settings_fields('easycheckout_design'); ?>
             <table class="form-table">
                 <tr>
-                    <th scope="row"><label><?php esc_html_e('Akzentfarbe (Primary)', 'lw-checkout'); ?></label></th>
+                    <th scope="row"><label><?php esc_html_e('Akzentfarbe (Primary)', 'obloo-checkout'); ?></label></th>
                     <td><input type="text" name="easycheckout_design[primary]" value="<?php echo esc_attr($get('primary')); ?>" placeholder="#4F46E5" class="regular-text"></td>
                 </tr>
                 <tr>
-                    <th scope="row"><label><?php esc_html_e('Textfarbe', 'lw-checkout'); ?></label></th>
+                    <th scope="row"><label><?php esc_html_e('Textfarbe', 'obloo-checkout'); ?></label></th>
                     <td><input type="text" name="easycheckout_design[text]" value="<?php echo esc_attr($get('text')); ?>" placeholder="#111827" class="regular-text"></td>
                 </tr>
                 <tr>
-                    <th scope="row"><label><?php esc_html_e('Hintergrundfarbe', 'lw-checkout'); ?></label></th>
+                    <th scope="row"><label><?php esc_html_e('Hintergrundfarbe', 'obloo-checkout'); ?></label></th>
                     <td><input type="text" name="easycheckout_design[bg]" value="<?php echo esc_attr($get('bg')); ?>" placeholder="#F9FAFB" class="regular-text"></td>
                 </tr>
                 <tr>
-                    <th scope="row"><label><?php esc_html_e('Button-Farbe', 'lw-checkout'); ?></label></th>
+                    <th scope="row"><label><?php esc_html_e('Button-Farbe', 'obloo-checkout'); ?></label></th>
                     <td><input type="text" name="easycheckout_design[button]" value="<?php echo esc_attr($get('button')); ?>" placeholder="#4F46E5" class="regular-text"></td>
                 </tr>
                 <tr>
-                    <th scope="row"><label><?php esc_html_e('Button-Textfarbe', 'lw-checkout'); ?></label></th>
+                    <th scope="row"><label><?php esc_html_e('Button-Textfarbe', 'obloo-checkout'); ?></label></th>
                     <td><input type="text" name="easycheckout_design[buttontext]" value="<?php echo esc_attr($get('buttontext')); ?>" placeholder="#FFFFFF" class="regular-text"></td>
                 </tr>
                 <tr>
-                    <th scope="row"><label><?php esc_html_e('Eckenradius (px)', 'lw-checkout'); ?></label></th>
+                    <th scope="row"><label><?php esc_html_e('Eckenradius (px)', 'obloo-checkout'); ?></label></th>
                     <td><input type="number" min="0" max="40" name="easycheckout_design[radius]" value="<?php echo esc_attr($get('radius')); ?>" placeholder="12" class="small-text"></td>
                 </tr>
                 <tr>
-                    <th scope="row"><label for="ec-font-source"><?php esc_html_e('Schriftart', 'lw-checkout'); ?></label></th>
+                    <th scope="row"><label for="ec-font-source"><?php esc_html_e('Schriftart', 'obloo-checkout'); ?></label></th>
                     <td>
                         <select name="easycheckout_design[font_source]" id="ec-font-source">
-                            <option value="default" <?php selected($fs, 'default'); ?>><?php esc_html_e('Standard (Inter)', 'lw-checkout'); ?></option>
-                            <option value="site" <?php selected($fs, 'site'); ?>><?php esc_html_e('Schriftart dieser Website übernehmen', 'lw-checkout'); ?></option>
-                            <option value="custom" <?php selected($fs, 'custom'); ?>><?php esc_html_e('Eigene (Google Font)', 'lw-checkout'); ?></option>
+                            <option value="default" <?php selected($fs, 'default'); ?>><?php esc_html_e('Standard (Inter)', 'obloo-checkout'); ?></option>
+                            <option value="site" <?php selected($fs, 'site'); ?>><?php esc_html_e('Schriftart dieser Website übernehmen', 'obloo-checkout'); ?></option>
+                            <option value="custom" <?php selected($fs, 'custom'); ?>><?php esc_html_e('Eigene (Google Font)', 'obloo-checkout'); ?></option>
                         </select>
-                        <p class="description"><?php esc_html_e('„Schriftart dieser Website übernehmen" liest die Font deiner Seite aus und wendet sie im Checkout an (passende Google-Font wird geladen).', 'lw-checkout'); ?></p>
+                        <p class="description"><?php esc_html_e('„Schriftart dieser Website übernehmen" liest die Font deiner Seite aus und wendet sie im Checkout an (passende Google-Font wird geladen).', 'obloo-checkout'); ?></p>
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><label><?php esc_html_e('Eigene Schriftart (Name)', 'lw-checkout'); ?></label></th>
+                    <th scope="row"><label><?php esc_html_e('Eigene Schriftart (Name)', 'obloo-checkout'); ?></label></th>
                     <td>
                         <input type="text" name="easycheckout_design[font_custom]" value="<?php echo esc_attr($get('font_custom')); ?>" placeholder="Poppins" class="regular-text">
-                        <p class="description"><?php esc_html_e('Google-Font-Name, z. B. „Poppins" oder „Roboto" (nur bei Auswahl „Eigene").', 'lw-checkout'); ?></p>
+                        <p class="description"><?php esc_html_e('Google-Font-Name, z. B. „Poppins" oder „Roboto" (nur bei Auswahl „Eigene").', 'obloo-checkout'); ?></p>
                     </td>
                 </tr>
             </table>
@@ -526,18 +526,18 @@ class Admin {
     private function render_webhooks_tab() {
         $webhook_url = Webhook_Handler::get_webhook_url();
         ?>
-        <h2><?php esc_html_e('Webhook Configuration', 'lw-checkout'); ?></h2>
+        <h2><?php esc_html_e('Webhook Configuration', 'obloo-checkout'); ?></h2>
 
         <table class="form-table">
             <tr>
-                <th scope="row"><?php esc_html_e('Webhook URL', 'lw-checkout'); ?></th>
+                <th scope="row"><?php esc_html_e('Webhook URL', 'obloo-checkout'); ?></th>
                 <td>
                     <code id="webhook-url"><?php echo esc_html($webhook_url); ?></code>
                     <button type="button" class="button" data-copy="<?php echo esc_attr($webhook_url); ?>">
-                        <?php esc_html_e('Copy', 'lw-checkout'); ?>
+                        <?php esc_html_e('Copy', 'obloo-checkout'); ?>
                     </button>
                     <p class="description">
-                        <?php esc_html_e('Add this URL to your EasyCheckout dashboard under Settings > Webhooks.', 'lw-checkout'); ?>
+                        <?php esc_html_e('Add this URL to your EasyCheckout dashboard under Settings > Webhooks.', 'obloo-checkout'); ?>
                     </p>
                 </td>
             </tr>
@@ -549,7 +549,7 @@ class Admin {
             <table class="form-table">
                 <tr>
                     <th scope="row">
-                        <label for="easycheckout_webhook_secret"><?php esc_html_e('Webhook Secret', 'lw-checkout'); ?></label>
+                        <label for="easycheckout_webhook_secret"><?php esc_html_e('Webhook Secret', 'obloo-checkout'); ?></label>
                     </th>
                     <td>
                         <input type="password"
@@ -559,7 +559,7 @@ class Admin {
                                value="<?php echo esc_attr(get_option('easycheckout_webhook_secret', '')); ?>"
                                autocomplete="off">
                         <p class="description">
-                            <?php esc_html_e('Webhook signing secret from your EasyCheckout dashboard.', 'lw-checkout'); ?>
+                            <?php esc_html_e('Webhook signing secret from your EasyCheckout dashboard.', 'obloo-checkout'); ?>
                         </p>
                     </td>
                 </tr>
@@ -568,18 +568,18 @@ class Admin {
             <?php submit_button(); ?>
         </form>
 
-        <h3><?php esc_html_e('Webhook Events', 'lw-checkout'); ?></h3>
-        <p><?php esc_html_e('The following events are supported:', 'lw-checkout'); ?></p>
+        <h3><?php esc_html_e('Webhook Events', 'obloo-checkout'); ?></h3>
+        <p><?php esc_html_e('The following events are supported:', 'obloo-checkout'); ?></p>
         <ul class="ul-disc">
-            <li><code>order.paid</code> - <?php esc_html_e('Triggered when a payment is completed', 'lw-checkout'); ?></li>
-            <li><code>order.failed</code> - <?php esc_html_e('Triggered when a payment fails', 'lw-checkout'); ?></li>
-            <li><code>order.refunded</code> - <?php esc_html_e('Triggered when a refund is processed', 'lw-checkout'); ?></li>
+            <li><code>order.paid</code> - <?php esc_html_e('Triggered when a payment is completed', 'obloo-checkout'); ?></li>
+            <li><code>order.failed</code> - <?php esc_html_e('Triggered when a payment fails', 'obloo-checkout'); ?></li>
+            <li><code>order.refunded</code> - <?php esc_html_e('Triggered when a refund is processed', 'obloo-checkout'); ?></li>
         </ul>
 
-        <h3><?php esc_html_e('Automatische Registrierung', 'lw-checkout'); ?></h3>
-        <p><?php esc_html_e('Registriert diese Webhook-URL direkt in deinem EasyCheckout-Konto (API-Key mit Scope webhooks:write nötig). Der Signing-Secret wird automatisch übernommen.', 'lw-checkout'); ?></p>
+        <h3><?php esc_html_e('Automatische Registrierung', 'obloo-checkout'); ?></h3>
+        <p><?php esc_html_e('Registriert diese Webhook-URL direkt in deinem EasyCheckout-Konto (API-Key mit Scope webhooks:write nötig). Der Signing-Secret wird automatisch übernommen.', 'obloo-checkout'); ?></p>
         <p>
-            <button type="button" class="button button-primary" id="ec-register-webhook"><?php esc_html_e('Webhook automatisch registrieren', 'lw-checkout'); ?></button>
+            <button type="button" class="button button-primary" id="ec-register-webhook"><?php esc_html_e('Webhook automatisch registrieren', 'obloo-checkout'); ?></button>
             <span id="ec-register-webhook-result" style="margin-left:10px;"></span>
         </p>
         <?php
@@ -596,7 +596,7 @@ class Admin {
             <table class="form-table">
                 <tr>
                     <th scope="row">
-                        <label for="easycheckout_debug_mode"><?php esc_html_e('Debug Mode', 'lw-checkout'); ?></label>
+                        <label for="easycheckout_debug_mode"><?php esc_html_e('Debug Mode', 'obloo-checkout'); ?></label>
                     </th>
                     <td>
                         <label>
@@ -605,25 +605,25 @@ class Admin {
                                    id="easycheckout_debug_mode"
                                    value="yes"
                                    <?php checked(get_option('easycheckout_debug_mode', 'no'), 'yes'); ?>>
-                            <?php esc_html_e('Enable debug logging', 'lw-checkout'); ?>
+                            <?php esc_html_e('Enable debug logging', 'obloo-checkout'); ?>
                         </label>
                         <p class="description">
-                            <?php esc_html_e('Logs will be written to WooCommerce logs (if available) or PHP error log.', 'lw-checkout'); ?>
+                            <?php esc_html_e('Logs will be written to WooCommerce logs (if available) or PHP error log.', 'obloo-checkout'); ?>
                         </p>
                     </td>
                 </tr>
             </table>
 
             <p class="submit">
-                <?php submit_button(__('Save Settings', 'lw-checkout'), 'primary', 'submit', false); ?>
+                <?php submit_button(__('Save Settings', 'obloo-checkout'), 'primary', 'submit', false); ?>
                 <button type="button" id="easycheckout-clear-cache" class="button">
-                    <?php esc_html_e('Clear Cache', 'lw-checkout'); ?>
+                    <?php esc_html_e('Clear Cache', 'obloo-checkout'); ?>
                 </button>
                 <span id="easycheckout-cache-result"></span>
             </p>
         </form>
 
-        <h3><?php esc_html_e('Recent Transactions', 'lw-checkout'); ?></h3>
+        <h3><?php esc_html_e('Recent Transactions', 'obloo-checkout'); ?></h3>
         <?php $this->render_transactions_table(); ?>
         <?php
     }
@@ -640,20 +640,20 @@ class Admin {
         );
 
         if (empty($transactions)) {
-            echo '<p>' . esc_html__('No transactions yet.', 'lw-checkout') . '</p>';
+            echo '<p>' . esc_html__('No transactions yet.', 'obloo-checkout') . '</p>';
             return;
         }
         ?>
         <table class="wp-list-table widefat fixed striped">
             <thead>
                 <tr>
-                    <th><?php esc_html_e('Date', 'lw-checkout'); ?></th>
-                    <th><?php esc_html_e('EC Order ID', 'lw-checkout'); ?></th>
-                    <th><?php esc_html_e('WC Order', 'lw-checkout'); ?></th>
-                    <th><?php esc_html_e('Amount', 'lw-checkout'); ?></th>
-                    <th><?php esc_html_e('Status', 'lw-checkout'); ?></th>
-                    <th><?php esc_html_e('Payment Method', 'lw-checkout'); ?></th>
-                    <th><?php esc_html_e('Webhook', 'lw-checkout'); ?></th>
+                    <th><?php esc_html_e('Date', 'obloo-checkout'); ?></th>
+                    <th><?php esc_html_e('EC Order ID', 'obloo-checkout'); ?></th>
+                    <th><?php esc_html_e('WC Order', 'obloo-checkout'); ?></th>
+                    <th><?php esc_html_e('Amount', 'obloo-checkout'); ?></th>
+                    <th><?php esc_html_e('Status', 'obloo-checkout'); ?></th>
+                    <th><?php esc_html_e('Payment Method', 'obloo-checkout'); ?></th>
+                    <th><?php esc_html_e('Webhook', 'obloo-checkout'); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -692,7 +692,7 @@ class Admin {
         check_ajax_referer('easycheckout-admin', 'nonce');
 
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(['message' => __('Permission denied', 'lw-checkout')]);
+            wp_send_json_error(['message' => __('Permission denied', 'obloo-checkout')]);
         }
 
         $api = new API_Client();
@@ -702,7 +702,7 @@ class Admin {
             wp_send_json_error(['message' => $result->get_error_message()]);
         }
 
-        wp_send_json_success(['message' => __('Connection successful!', 'lw-checkout')]);
+        wp_send_json_success(['message' => __('Connection successful!', 'obloo-checkout')]);
     }
 
     /**
@@ -712,12 +712,12 @@ class Admin {
         check_ajax_referer('easycheckout-admin', 'nonce');
 
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(['message' => __('Permission denied', 'lw-checkout')]);
+            wp_send_json_error(['message' => __('Permission denied', 'obloo-checkout')]);
         }
 
         $api = new API_Client();
         $api->clear_cache();
 
-        wp_send_json_success(['message' => __('Cache cleared!', 'lw-checkout')]);
+        wp_send_json_success(['message' => __('Cache cleared!', 'obloo-checkout')]);
     }
 }

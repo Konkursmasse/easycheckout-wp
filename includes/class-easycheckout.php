@@ -177,8 +177,8 @@ class EasyCheckout {
         add_action('admin_menu', function() {
             add_submenu_page(
                 'woocommerce',
-                __('EasyCheckout', 'lw-checkout'),
-                __('EasyCheckout', 'lw-checkout'),
+                __('EasyCheckout', 'obloo-checkout'),
+                __('EasyCheckout', 'obloo-checkout'),
                 'manage_woocommerce',
                 'admin.php?page=wc-settings&tab=checkout&section=easycheckout'
             );
@@ -232,13 +232,13 @@ class EasyCheckout {
             'locale' => get_locale(),
             'isTestMode' => get_option('easycheckout_test_mode', 'yes') === 'yes',
             'i18n' => [
-                'processing' => __('Processing...', 'lw-checkout'),
-                'error' => __('An error occurred. Please try again.', 'lw-checkout'),
-                'success' => __('Payment successful!', 'lw-checkout'),
-                'redirecting' => __('Redirecting to payment...', 'lw-checkout'),
-                'emailRequired' => __('Please enter a valid email address.', 'lw-checkout'),
-                'nameRequired' => __('Please enter your name.', 'lw-checkout'),
-                'termsRequired' => __('Please accept the terms and conditions.', 'lw-checkout'),
+                'processing' => __('Processing...', 'obloo-checkout'),
+                'error' => __('An error occurred. Please try again.', 'obloo-checkout'),
+                'success' => __('Payment successful!', 'obloo-checkout'),
+                'redirecting' => __('Redirecting to payment...', 'obloo-checkout'),
+                'emailRequired' => __('Please enter a valid email address.', 'obloo-checkout'),
+                'nameRequired' => __('Please enter your name.', 'obloo-checkout'),
+                'termsRequired' => __('Please accept the terms and conditions.', 'obloo-checkout'),
             ],
         ]);
 

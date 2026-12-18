@@ -76,7 +76,7 @@ class WC_Cart_Order {
         }
 
         $order->set_payment_method('easycheckout');
-        $order->set_payment_method_title(__('EasyCheckout', 'lw-checkout'));
+        $order->set_payment_method_title(__('EasyCheckout', 'obloo-checkout'));
         $order->set_currency(get_woocommerce_currency());
 
         // Bei eingeloggtem Kunden Adresse vorbefüllen (spart Tippen im Fast-Checkout).

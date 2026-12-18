@@ -110,7 +110,7 @@ class WC_Checkout_Replace {
 
         if (is_wp_error($response)) {
             $this->log('Checkout-replace session failed: ' . $response->get_error_message(), 'error');
-            $order->update_status('failed', __('EasyCheckout payment session konnte nicht erstellt werden.', 'lw-checkout'));
+            $order->update_status('failed', __('EasyCheckout payment session konnte nicht erstellt werden.', 'obloo-checkout'));
             return; // Fallback: normale WC-Kasse.
         }
 
@@ -120,12 +120,12 @@ class WC_Checkout_Replace {
         $ec_order_id = $data['order_id'] ?? '';
 
         if (empty($redirect)) {
-            $order->update_status('failed', __('Keine Bezahl-URL von EasyCheckout erhalten.', 'lw-checkout'));
+            $order->update_status('failed', __('Keine Bezahl-URL von EasyCheckout erhalten.', 'obloo-checkout'));
             return;
         }
 
         $order->update_meta_data('_easycheckout_order_id', $ec_order_id);
-        $order->add_order_note(__('Kasse via EasyCheckout gestartet – warte auf Zahlung.', 'lw-checkout'));
+        $order->add_order_note(__('Kasse via EasyCheckout gestartet – warte auf Zahlung.', 'obloo-checkout'));
         $order->save();
 
         if (WC()->session) {
