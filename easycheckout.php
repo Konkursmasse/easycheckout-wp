@@ -1,14 +1,14 @@
 <?php
 /**
- * Plugin Name: Checkoutly
+ * Plugin Name: Checkando
  * Plugin URI: https://easycheckout.io/handbuch/woocommerce
  * Description: Checkout pages and payment links with cards, wallets and local payment methods across Europe. Works standalone or with WooCommerce.
- * Version: 1.0.94
+ * Version: 1.0.96
  * Author: lokal werbung GmbH
  * Author URI: https://easycheckout.io/impressum
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: checkoutly
+ * Text Domain: checkando
  * Domain Path: /languages
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -19,7 +19,7 @@
 defined('ABSPATH') || exit;
 
 // Plugin constants
-define('EASYCHECKOUT_VERSION', '1.0.94');
+define('EASYCHECKOUT_VERSION', '1.0.96');
 define('EASYCHECKOUT_PLUGIN_FILE', __FILE__);
 define('EASYCHECKOUT_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('EASYCHECKOUT_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -192,7 +192,7 @@ add_action('before_woocommerce_init', function() {
  * Add settings link to plugins page
  */
 add_filter('plugin_action_links_' . EASYCHECKOUT_PLUGIN_BASENAME, function($links) {
-    $settings_link = '<a href="' . admin_url('admin.php?page=easycheckout-settings') . '">' . __('Settings', 'checkoutly') . '</a>';
+    $settings_link = '<a href="' . admin_url('admin.php?page=easycheckout-settings') . '">' . __('Settings', 'checkando') . '</a>';
     array_unshift($links, $settings_link);
     return $links;
 });

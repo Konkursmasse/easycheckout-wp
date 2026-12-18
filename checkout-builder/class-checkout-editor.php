@@ -128,21 +128,21 @@ class Checkout_Editor {
             'checkouts' => $checkout_options,
             'pluginUrl' => EASYCHECKOUT_PLUGIN_URL,
             'i18n' => [
-                'blockTitle' => __('EasyCheckout', 'checkoutly'),
-                'blockDescription' => __('Embed an EasyCheckout payment form.', 'checkoutly'),
-                'selectCheckout' => __('Select Checkout', 'checkoutly'),
-                'checkoutId' => __('Checkout ID', 'checkoutly'),
-                'checkoutSlug' => __('Checkout Slug', 'checkoutly'),
-                'theme' => __('Theme', 'checkoutly'),
-                'light' => __('Light', 'checkoutly'),
-                'dark' => __('Dark', 'checkoutly'),
-                'showHeader' => __('Show Header', 'checkoutly'),
-                'buttonText' => __('Button Text', 'checkoutly'),
-                'buttonBlockTitle' => __('EasyCheckout Button', 'checkoutly'),
-                'buttonBlockDescription' => __('Add a payment button.', 'checkoutly'),
-                'productId' => __('Product ID', 'checkoutly'),
-                'noCheckouts' => __('No checkouts found. Create one first.', 'checkoutly'),
-                'preview' => __('Preview', 'checkoutly'),
+                'blockTitle' => __('EasyCheckout', 'checkando'),
+                'blockDescription' => __('Embed an EasyCheckout payment form.', 'checkando'),
+                'selectCheckout' => __('Select Checkout', 'checkando'),
+                'checkoutId' => __('Checkout ID', 'checkando'),
+                'checkoutSlug' => __('Checkout Slug', 'checkando'),
+                'theme' => __('Theme', 'checkando'),
+                'light' => __('Light', 'checkando'),
+                'dark' => __('Dark', 'checkando'),
+                'showHeader' => __('Show Header', 'checkando'),
+                'buttonText' => __('Button Text', 'checkando'),
+                'buttonBlockTitle' => __('EasyCheckout Button', 'checkando'),
+                'buttonBlockDescription' => __('Add a payment button.', 'checkando'),
+                'productId' => __('Product ID', 'checkando'),
+                'noCheckouts' => __('No checkouts found. Create one first.', 'checkando'),
+                'preview' => __('Preview', 'checkando'),
             ],
         ]);
     }
@@ -162,7 +162,7 @@ class Checkout_Editor {
 
         if (!$checkout_id && !$checkout_slug) {
             if (current_user_can('edit_posts')) {
-                return '<p class="easycheckout-error">' . __('Please select a checkout in the block settings.', 'checkoutly') . '</p>';
+                return '<p class="easycheckout-error">' . __('Please select a checkout in the block settings.', 'checkando') . '</p>';
             }
             return '';
         }
@@ -197,13 +197,13 @@ class Checkout_Editor {
     public function render_button_block($attributes) {
         $checkout_id = intval($attributes['checkoutId'] ?? 0);
         $checkout_slug = sanitize_text_field($attributes['checkoutSlug'] ?? '');
-        $button_text = sanitize_text_field($attributes['buttonText'] ?? __('Buy Now', 'checkoutly'));
+        $button_text = sanitize_text_field($attributes['buttonText'] ?? __('Buy Now', 'checkando'));
         $product_id = sanitize_text_field($attributes['productId'] ?? '');
         $class_name = sanitize_html_class($attributes['className'] ?? '');
 
         if (!$checkout_id && !$checkout_slug) {
             if (current_user_can('edit_posts')) {
-                return '<p class="easycheckout-error">' . __('Please select a checkout in the block settings.', 'checkoutly') . '</p>';
+                return '<p class="easycheckout-error">' . __('Please select a checkout in the block settings.', 'checkando') . '</p>';
             }
             return '';
         }
