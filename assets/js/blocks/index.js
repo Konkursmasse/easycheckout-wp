@@ -24,7 +24,7 @@
 	}
 
 	var data = settingsApi.getSetting( 'easycheckout_data', {} );
-	var title = decodeEntities( data.title || __( 'EasyCheckout', 'obloo-checkout' ) );
+	var title = decodeEntities( data.title || __( 'EasyCheckout', 'checkando' ) );
 	var description = decodeEntities( data.description || '' );
 	var logo = data.logo || '';
 	var icons = data.icons || {};
@@ -84,7 +84,7 @@
 			lines.push( el( 'p', {
 				key: 'test',
 				style: { margin: '4px 0 0', fontSize: '12px', color: '#9a6700' }
-			}, __( 'Testmodus aktiv – es werden keine echten Zahlungen ausgeführt.', 'obloo-checkout' ) ) );
+			}, __( 'Testmodus aktiv – es werden keine echten Zahlungen ausgeführt.', 'checkando' ) ) );
 		}
 		if ( ! lines.length ) {
 			return null;
@@ -98,7 +98,7 @@
 		content: el( Content, null ),
 		edit: el( Content, null ),
 		ariaLabel: title,
-		placeOrderButtonLabel: __( 'Weiter zur Zahlung', 'obloo-checkout' ),
+		placeOrderButtonLabel: __( 'Weiter zur Zahlung', 'checkando' ),
 		// Redirect-basiert: der Server (process_payment) entscheidet über die Zahlung.
 		canMakePayment: function () { return true; },
 		supports: {

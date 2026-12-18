@@ -1,7 +1,7 @@
 name: Release
 
 # Baut bei jedem Version-Tag (v1.2.3) zwei saubere Plugin-ZIPs (Ordner
-# „easycheckout/" bzw. „obloo-checkout/"):
+# „easycheckout/" bzw. „checkando/"):
 #   * easycheckout-wp.zip        – Release-Asset. Self-Hosting, MIT Auto-Updater.
 #     Genau dieses Asset laedt der Auto-Updater (includes/class-updater.php) ->
 #     alle Kundenseiten aktualisieren sich selbststaendig.
@@ -45,7 +45,7 @@ jobs:
           (cd build/full && zip -r "$GITHUB_WORKSPACE/easycheckout-wp.zip" easycheckout >/dev/null)
 
           # --- WordPress.org-Fassung (ohne Updater + ohne Dev-Dokus) ---
-          mkdir -p build/wporg/obloo-checkout
+          mkdir -p build/wporg/checkando
           rsync -a --exclude='.git' --exclude='.github' --exclude='build' \
                 --exclude='node_modules' --exclude='*.zip' \
                 --exclude='.wordpress-org' \
@@ -56,15 +56,15 @@ jobs:
                 --exclude='API-REFERENCE.md' \
                 --exclude='INSTALL-UND-NUTZUNG.md' \
                 --exclude='PUBLISHING.md' \
-                ./ build/wporg/obloo-checkout/
-          (cd build/wporg && zip -r "$GITHUB_WORKSPACE/easycheckout-wp-wporg.zip" obloo-checkout >/dev/null)
+                ./ build/wporg/checkando/
+          (cd build/wporg && zip -r "$GITHUB_WORKSPACE/easycheckout-wp-wporg.zip" checkando >/dev/null)
 
           ls -la easycheckout-wp.zip easycheckout-wp-wporg.zip
 
       - name: WordPress.org-Fassung als Artefakt ablegen
         uses: actions/upload-artifact@v4
         with:
-          name: obloo-checkout-wporg
+          name: checkando-wporg
           path: easycheckout-wp-wporg.zip
           if-no-files-found: error
 

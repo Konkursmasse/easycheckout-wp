@@ -50,17 +50,17 @@ class Checkout_CPT {
      */
     public function register_post_type() {
         $labels = [
-            'name' => __('Checkouts', 'obloo-checkout'),
-            'singular_name' => __('Checkout', 'obloo-checkout'),
-            'add_new' => __('Add New', 'obloo-checkout'),
-            'add_new_item' => __('Add New Checkout', 'obloo-checkout'),
-            'edit_item' => __('Edit Checkout', 'obloo-checkout'),
-            'new_item' => __('New Checkout', 'obloo-checkout'),
-            'view_item' => __('View Checkout', 'obloo-checkout'),
-            'search_items' => __('Search Checkouts', 'obloo-checkout'),
-            'not_found' => __('No checkouts found', 'obloo-checkout'),
-            'not_found_in_trash' => __('No checkouts found in trash', 'obloo-checkout'),
-            'menu_name' => __('EasyCheckout', 'obloo-checkout'),
+            'name' => __('Checkouts', 'checkando'),
+            'singular_name' => __('Checkout', 'checkando'),
+            'add_new' => __('Add New', 'checkando'),
+            'add_new_item' => __('Add New Checkout', 'checkando'),
+            'edit_item' => __('Edit Checkout', 'checkando'),
+            'new_item' => __('New Checkout', 'checkando'),
+            'view_item' => __('View Checkout', 'checkando'),
+            'search_items' => __('Search Checkouts', 'checkando'),
+            'not_found' => __('No checkouts found', 'checkando'),
+            'not_found_in_trash' => __('No checkouts found in trash', 'checkando'),
+            'menu_name' => __('EasyCheckout', 'checkando'),
         ];
 
         $args = [
@@ -170,7 +170,7 @@ class Checkout_CPT {
     public function add_meta_boxes() {
         add_meta_box(
             'easycheckout_checkout_settings',
-            __('Checkout Settings', 'obloo-checkout'),
+            __('Checkout Settings', 'checkando'),
             [$this, 'render_settings_meta_box'],
             self::POST_TYPE,
             'normal',
@@ -179,7 +179,7 @@ class Checkout_CPT {
 
         add_meta_box(
             'easycheckout_checkout_products',
-            __('Products', 'obloo-checkout'),
+            __('Products', 'checkando'),
             [$this, 'render_products_meta_box'],
             self::POST_TYPE,
             'normal',
@@ -188,7 +188,7 @@ class Checkout_CPT {
 
         add_meta_box(
             'easycheckout_checkout_shortcode',
-            __('Shortcode', 'obloo-checkout'),
+            __('Shortcode', 'checkando'),
             [$this, 'render_shortcode_meta_box'],
             self::POST_TYPE,
             'side',
@@ -197,7 +197,7 @@ class Checkout_CPT {
 
         add_meta_box(
             'easycheckout_checkout_design',
-            __('Design', 'obloo-checkout'),
+            __('Design', 'checkando'),
             [$this, 'render_design_meta_box'],
             self::POST_TYPE,
             'side',
@@ -225,23 +225,23 @@ class Checkout_CPT {
         ?>
         <table class="form-table">
             <tr>
-                <th><label for="easycheckout_checkout_slug"><?php esc_html_e('Checkout Slug', 'obloo-checkout'); ?></label></th>
+                <th><label for="easycheckout_checkout_slug"><?php esc_html_e('Checkout Slug', 'checkando'); ?></label></th>
                 <td>
                     <input type="text" id="easycheckout_checkout_slug" name="easycheckout_checkout_slug"
                            value="<?php echo esc_attr($slug); ?>" class="regular-text">
                     <p class="description">
-                        <?php esc_html_e('Slug des Checkouts aus deinem EasyCheckout-Konto. Produkte und Design werden von dort übernommen; der Button leitet auf die gehostete Bezahlseite (/c/{slug}). Einbetten z. B. mit [easycheckout slug="dein-slug"].', 'obloo-checkout'); ?>
+                        <?php esc_html_e('Slug des Checkouts aus deinem EasyCheckout-Konto. Produkte und Design werden von dort übernommen; der Button leitet auf die gehostete Bezahlseite (/c/{slug}). Einbetten z. B. mit [easycheckout slug="dein-slug"].', 'checkando'); ?>
                     </p>
                 </td>
             </tr>
             <tr>
-                <th><label for="easycheckout_description"><?php esc_html_e('Description', 'obloo-checkout'); ?></label></th>
+                <th><label for="easycheckout_description"><?php esc_html_e('Description', 'checkando'); ?></label></th>
                 <td>
                     <textarea id="easycheckout_description" name="easycheckout_description" rows="3" class="large-text"><?php echo esc_textarea($description); ?></textarea>
                 </td>
             </tr>
             <tr>
-                <th><label for="easycheckout_currency"><?php esc_html_e('Currency', 'obloo-checkout'); ?></label></th>
+                <th><label for="easycheckout_currency"><?php esc_html_e('Currency', 'checkando'); ?></label></th>
                 <td>
                     <select id="easycheckout_currency" name="easycheckout_currency">
                         <option value="CHF" <?php selected($currency, 'CHF'); ?>>CHF</option>
@@ -251,62 +251,62 @@ class Checkout_CPT {
                 </td>
             </tr>
             <tr>
-                <th><label for="easycheckout_vat_rate"><?php esc_html_e('VAT Rate (%)', 'obloo-checkout'); ?></label></th>
+                <th><label for="easycheckout_vat_rate"><?php esc_html_e('VAT Rate (%)', 'checkando'); ?></label></th>
                 <td>
                     <input type="number" id="easycheckout_vat_rate" name="easycheckout_vat_rate"
                            value="<?php echo esc_attr($vat_rate); ?>" step="0.1" min="0" max="100" class="small-text">
-                    <p class="description"><?php esc_html_e('Leave at 0 for no VAT.', 'obloo-checkout'); ?></p>
+                    <p class="description"><?php esc_html_e('Leave at 0 for no VAT.', 'checkando'); ?></p>
                 </td>
             </tr>
             <tr>
-                <th><?php esc_html_e('Payment Methods', 'obloo-checkout'); ?></th>
+                <th><?php esc_html_e('Payment Methods', 'checkando'); ?></th>
                 <td>
                     <label>
                         <input type="checkbox" name="easycheckout_payment_methods[]" value="card"
                                <?php checked(in_array('card', $payment_methods, true)); ?>>
-                        <?php esc_html_e('Credit/Debit Cards', 'obloo-checkout'); ?>
+                        <?php esc_html_e('Credit/Debit Cards', 'checkando'); ?>
                     </label><br>
                     <label>
                         <input type="checkbox" name="easycheckout_payment_methods[]" value="twint"
                                <?php checked(in_array('twint', $payment_methods, true)); ?>>
-                        <?php esc_html_e('TWINT', 'obloo-checkout'); ?>
+                        <?php esc_html_e('TWINT', 'checkando'); ?>
                     </label><br>
                     <label>
                         <input type="checkbox" name="easycheckout_payment_methods[]" value="bank_transfer"
                                <?php checked(in_array('bank_transfer', $payment_methods, true)); ?>>
-                        <?php esc_html_e('Bank Transfer (QR-Bill)', 'obloo-checkout'); ?>
+                        <?php esc_html_e('Bank Transfer (QR-Bill)', 'checkando'); ?>
                     </label>
                 </td>
             </tr>
             <tr>
-                <th><label for="easycheckout_success_url"><?php esc_html_e('Success URL', 'obloo-checkout'); ?></label></th>
+                <th><label for="easycheckout_success_url"><?php esc_html_e('Success URL', 'checkando'); ?></label></th>
                 <td>
                     <input type="url" id="easycheckout_success_url" name="easycheckout_success_url"
                            value="<?php echo esc_url($success_url); ?>" class="regular-text">
-                    <p class="description"><?php esc_html_e('Redirect URL after successful payment.', 'obloo-checkout'); ?></p>
+                    <p class="description"><?php esc_html_e('Redirect URL after successful payment.', 'checkando'); ?></p>
                 </td>
             </tr>
             <tr>
-                <th><label for="easycheckout_cancel_url"><?php esc_html_e('Cancel URL', 'obloo-checkout'); ?></label></th>
+                <th><label for="easycheckout_cancel_url"><?php esc_html_e('Cancel URL', 'checkando'); ?></label></th>
                 <td>
                     <input type="url" id="easycheckout_cancel_url" name="easycheckout_cancel_url"
                            value="<?php echo esc_url($cancel_url); ?>" class="regular-text">
                 </td>
             </tr>
             <tr>
-                <th><label for="easycheckout_terms_url"><?php esc_html_e('Terms URL', 'obloo-checkout'); ?></label></th>
+                <th><label for="easycheckout_terms_url"><?php esc_html_e('Terms URL', 'checkando'); ?></label></th>
                 <td>
                     <input type="url" id="easycheckout_terms_url" name="easycheckout_terms_url"
                            value="<?php echo esc_url($terms_url); ?>" class="regular-text">
                 </td>
             </tr>
             <tr>
-                <th><?php esc_html_e('Email Notifications', 'obloo-checkout'); ?></th>
+                <th><?php esc_html_e('Email Notifications', 'checkando'); ?></th>
                 <td>
                     <label>
                         <input type="checkbox" name="easycheckout_email_notifications" value="1"
                                <?php checked($email_notifications, true); ?>>
-                        <?php esc_html_e('Send email notifications for orders', 'obloo-checkout'); ?>
+                        <?php esc_html_e('Send email notifications for orders', 'checkando'); ?>
                     </label>
                 </td>
             </tr>
@@ -323,7 +323,7 @@ class Checkout_CPT {
         $products = self::get_meta($post->ID, 'products') ?: [];
         ?>
         <div class="notice notice-info inline ec-products-notice">
-            <p><?php esc_html_e('Hinweis: Produkte werden in deinem EasyCheckout-Konto verwaltet und beim Einbetten automatisch aus dem Checkout (per Slug oben) geladen. Diese lokale Liste ist nur ein optionaler Fallback und wird nicht ins EasyCheckout-Konto synchronisiert.', 'obloo-checkout'); ?></p>
+            <p><?php esc_html_e('Hinweis: Produkte werden in deinem EasyCheckout-Konto verwaltet und beim Einbetten automatisch aus dem Checkout (per Slug oben) geladen. Diese lokale Liste ist nur ein optionaler Fallback und wird nicht ins EasyCheckout-Konto synchronisiert.', 'checkando'); ?></p>
         </div>
         <div id="ec-products-container">
             <div id="ec-products-list" data-next-index="<?php echo esc_attr(count($products)); ?>">
@@ -333,7 +333,7 @@ class Checkout_CPT {
             </div>
 
             <button type="button" class="button" id="ec-add-product">
-                <?php esc_html_e('Add Product', 'obloo-checkout'); ?>
+                <?php esc_html_e('Add Product', 'checkando'); ?>
             </button>
         </div>
 
@@ -369,37 +369,37 @@ class Checkout_CPT {
             <div class="ec-product-header">
                 <strong><?php
                     /* translators: %s: position of the product in the list */
-                    echo esc_html(sprintf(__('Product #%s', 'obloo-checkout'), is_int($index) ? $index + 1 : ''));
+                    echo esc_html(sprintf(__('Product #%s', 'checkando'), is_int($index) ? $index + 1 : ''));
                 ?></strong>
-                <button type="button" class="button-link ec-remove-product"><?php esc_html_e('Remove', 'obloo-checkout'); ?></button>
+                <button type="button" class="button-link ec-remove-product"><?php esc_html_e('Remove', 'checkando'); ?></button>
             </div>
             <div class="ec-product-fields">
                 <div>
-                    <label><?php esc_html_e('Name', 'obloo-checkout'); ?></label>
+                    <label><?php esc_html_e('Name', 'checkando'); ?></label>
                     <input type="text" name="<?php echo esc_attr($field('name')); ?>"
                            value="<?php echo esc_attr($product['name']); ?>">
                 </div>
                 <div>
-                    <label><?php esc_html_e('Price', 'obloo-checkout'); ?></label>
+                    <label><?php esc_html_e('Price', 'checkando'); ?></label>
                     <input type="number" name="<?php echo esc_attr($field('price')); ?>"
                            value="<?php echo esc_attr($product['price']); ?>" step="0.01" min="0">
                 </div>
                 <div>
-                    <label><?php esc_html_e('SKU', 'obloo-checkout'); ?></label>
+                    <label><?php esc_html_e('SKU', 'checkando'); ?></label>
                     <input type="text" name="<?php echo esc_attr($field('sku')); ?>"
                            value="<?php echo esc_attr($product['sku']); ?>">
                 </div>
                 <div>
-                    <label><?php esc_html_e('Max Quantity', 'obloo-checkout'); ?></label>
+                    <label><?php esc_html_e('Max Quantity', 'checkando'); ?></label>
                     <input type="number" name="<?php echo esc_attr($field('maxQuantity')); ?>"
                            value="<?php echo esc_attr($product['maxQuantity']); ?>" min="1">
                 </div>
                 <div class="ec-product-wide">
-                    <label><?php esc_html_e('Description', 'obloo-checkout'); ?></label>
+                    <label><?php esc_html_e('Description', 'checkando'); ?></label>
                     <textarea name="<?php echo esc_attr($field('description')); ?>" rows="2"><?php echo esc_textarea($product['description']); ?></textarea>
                 </div>
                 <div class="ec-product-wide">
-                    <label><?php esc_html_e('Image URL', 'obloo-checkout'); ?></label>
+                    <label><?php esc_html_e('Image URL', 'checkando'); ?></label>
                     <input type="url" name="<?php echo esc_attr($field('image')); ?>"
                            value="<?php echo esc_url($product['image']); ?>">
                 </div>
@@ -415,14 +415,14 @@ class Checkout_CPT {
      */
     public function render_shortcode_meta_box($post) {
         if ($post->post_status !== 'publish') {
-            echo '<p>' . esc_html__('Publish the checkout to get the shortcode.', 'obloo-checkout') . '</p>';
+            echo '<p>' . esc_html__('Publish the checkout to get the shortcode.', 'checkando') . '</p>';
             return;
         }
         ?>
-        <p><?php esc_html_e('Copy this shortcode to embed the checkout:', 'obloo-checkout'); ?></p>
+        <p><?php esc_html_e('Copy this shortcode to embed the checkout:', 'checkando'); ?></p>
         <code>[easycheckout id="<?php echo esc_html((string) $post->ID); ?>"]</code>
 
-        <p style="margin-top: 15px;"><?php esc_html_e('Or use the direct URL:', 'obloo-checkout'); ?></p>
+        <p style="margin-top: 15px;"><?php esc_html_e('Or use the direct URL:', 'checkando'); ?></p>
         <code style="word-break: break-all;"><?php echo esc_url(get_permalink($post->ID)); ?></code>
         <?php
     }
@@ -437,11 +437,11 @@ class Checkout_CPT {
         $primary_color = self::get_meta($post->ID, 'primary_color') ?: '#0066cc';
         ?>
         <p>
-            <label for="easycheckout_logo"><?php esc_html_e('Logo URL', 'obloo-checkout'); ?></label><br>
+            <label for="easycheckout_logo"><?php esc_html_e('Logo URL', 'checkando'); ?></label><br>
             <input type="url" id="easycheckout_logo" name="easycheckout_logo" value="<?php echo esc_url($logo); ?>" class="widefat">
         </p>
         <p>
-            <label for="easycheckout_primary_color"><?php esc_html_e('Primary Color', 'obloo-checkout'); ?></label><br>
+            <label for="easycheckout_primary_color"><?php esc_html_e('Primary Color', 'checkando'); ?></label><br>
             <input type="color" id="easycheckout_primary_color" name="easycheckout_primary_color"
                    value="<?php echo esc_attr($primary_color); ?>">
         </p>
@@ -540,8 +540,8 @@ class Checkout_CPT {
         foreach ($columns as $key => $value) {
             $new_columns[$key] = $value;
             if ($key === 'title') {
-                $new_columns['shortcode'] = __('Shortcode', 'obloo-checkout');
-                $new_columns['products'] = __('Products', 'obloo-checkout');
+                $new_columns['shortcode'] = __('Shortcode', 'checkando');
+                $new_columns['products'] = __('Products', 'checkando');
             }
         }
         return $new_columns;
@@ -577,7 +577,7 @@ class Checkout_CPT {
             $actions['view_checkout'] = sprintf(
                 '<a href="%s" target="_blank">%s</a>',
                 esc_url(get_permalink($post->ID)),
-                esc_html__('View Checkout', 'obloo-checkout')
+                esc_html__('View Checkout', 'checkando')
             );
         }
         return $actions;

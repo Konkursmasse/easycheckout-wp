@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: Obloo Checkout
+ * Plugin Name: Checkando
  * Plugin URI: https://easycheckout.io/handbuch/woocommerce
  * Description: Checkout pages and payment links with cards, wallets and local payment methods across Europe. Works standalone or with WooCommerce.
  * Version: 1.0.96
@@ -8,7 +8,7 @@
  * Author URI: https://easycheckout.io/impressum
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: obloo-checkout
+ * Text Domain: checkando
  * Domain Path: /languages
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -192,7 +192,7 @@ add_action('before_woocommerce_init', function() {
  * Add settings link to plugins page
  */
 add_filter('plugin_action_links_' . EASYCHECKOUT_PLUGIN_BASENAME, function($links) {
-    $settings_link = '<a href="' . admin_url('admin.php?page=easycheckout-settings') . '">' . __('Settings', 'obloo-checkout') . '</a>';
+    $settings_link = '<a href="' . admin_url('admin.php?page=easycheckout-settings') . '">' . __('Settings', 'checkando') . '</a>';
     array_unshift($links, $settings_link);
     return $links;
 });
