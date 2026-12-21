@@ -540,8 +540,8 @@ class Checkout_CPT {
         foreach ($columns as $key => $value) {
             $new_columns[$key] = $value;
             if ($key === 'title') {
-                $new_columns['shortcode'] = __('Shortcode', 'checkando');
-                $new_columns['products'] = __('Products', 'checkando');
+                $new_columns['shortcode'] = esc_html__('Shortcode', 'checkando');
+                $new_columns['products'] = esc_html__('Products', 'checkando');
             }
         }
         return $new_columns;

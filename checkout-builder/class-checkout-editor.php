@@ -162,7 +162,7 @@ class Checkout_Editor {
 
         if (!$checkout_id && !$checkout_slug) {
             if (current_user_can('edit_posts')) {
-                return '<p class="easycheckout-error">' . __('Please select a checkout in the block settings.', 'checkando') . '</p>';
+                return '<p class="easycheckout-error">' . esc_html__('Please select a checkout in the block settings.', 'checkando') . '</p>';
             }
             return '';
         }
@@ -173,16 +173,16 @@ class Checkout_Editor {
             $shortcode_atts[] = 'id="' . $checkout_id . '"';
         }
         if ($checkout_slug) {
-            $shortcode_atts[] = 'slug="' . $checkout_slug . '"';
+            $shortcode_atts[] = 'slug="' . esc_attr($checkout_slug) . '"';
         }
         if ($theme !== 'light') {
-            $shortcode_atts[] = 'theme="' . $theme . '"';
+            $shortcode_atts[] = 'theme="' . esc_attr($theme) . '"';
         }
         if (!$show_header) {
             $shortcode_atts[] = 'show_header="no"';
         }
         if ($button_text) {
-            $shortcode_atts[] = 'button_text="' . $button_text . '"';
+            $shortcode_atts[] = 'button_text="' . esc_attr($button_text) . '"';
         }
 
         return do_shortcode('[easycheckout ' . implode(' ', $shortcode_atts) . ']');
@@ -203,7 +203,7 @@ class Checkout_Editor {
 
         if (!$checkout_id && !$checkout_slug) {
             if (current_user_can('edit_posts')) {
-                return '<p class="easycheckout-error">' . __('Please select a checkout in the block settings.', 'checkando') . '</p>';
+                return '<p class="easycheckout-error">' . esc_html__('Please select a checkout in the block settings.', 'checkando') . '</p>';
             }
             return '';
         }
@@ -214,16 +214,16 @@ class Checkout_Editor {
             $shortcode_atts[] = 'id="' . $checkout_id . '"';
         }
         if ($checkout_slug) {
-            $shortcode_atts[] = 'slug="' . $checkout_slug . '"';
+            $shortcode_atts[] = 'slug="' . esc_attr($checkout_slug) . '"';
         }
         if ($button_text) {
-            $shortcode_atts[] = 'text="' . $button_text . '"';
+            $shortcode_atts[] = 'text="' . esc_attr($button_text) . '"';
         }
         if ($product_id) {
-            $shortcode_atts[] = 'product_id="' . $product_id . '"';
+            $shortcode_atts[] = 'product_id="' . esc_attr($product_id) . '"';
         }
         if ($class_name) {
-            $shortcode_atts[] = 'class="' . $class_name . '"';
+            $shortcode_atts[] = 'class="' . esc_attr($class_name) . '"';
         }
 
         return do_shortcode('[easycheckout_button ' . implode(' ', $shortcode_atts) . ']');

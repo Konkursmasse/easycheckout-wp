@@ -3,7 +3,7 @@
  * Plugin Name: Checkando
  * Plugin URI: https://easycheckout.io/handbuch/woocommerce
  * Description: Checkout pages and payment links with cards, wallets and local payment methods across Europe. Works standalone or with WooCommerce.
- * Version: 1.0.96
+ * Version: 1.0.97
  * Author: lokal werbung GmbH
  * Author URI: https://easycheckout.io/impressum
  * License: GPL v2 or later
@@ -19,7 +19,7 @@
 defined('ABSPATH') || exit;
 
 // Plugin constants
-define('EASYCHECKOUT_VERSION', '1.0.96');
+define('EASYCHECKOUT_VERSION', '1.0.97');
 define('EASYCHECKOUT_PLUGIN_FILE', __FILE__);
 define('EASYCHECKOUT_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('EASYCHECKOUT_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -77,25 +77,27 @@ function easycheckout_activate() {
     $table_name = $wpdb->prefix . 'easycheckout_transactions';
     $charset_collate = $wpdb->get_charset_collate();
 
-    $sql = "CREATE TABLE IF NOT EXISTS $table_name (
-        id BIGINT PRIMARY KEY AUTO_INCREMENT,
-        order_id BIGINT,
-        wc_order_id BIGINT,
-        ec_order_id VARCHAR(255),
-        ec_checkout_slug VARCHAR(255),
-        status VARCHAR(50),
-        amount DECIMAL(10,2),
-        currency VARCHAR(3) DEFAULT 'CHF',
-        payment_method VARCHAR(50),
-        customer_email VARCHAR(255),
-        customer_name VARCHAR(255),
-        webhook_received TINYINT(1) DEFAULT 0,
-        metadata LONGTEXT,
-        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-        updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-        INDEX idx_ec_order_id (ec_order_id),
-        INDEX idx_wc_order_id (wc_order_id),
-        INDEX idx_status (status)
+    // Schreibweise nach den Vorgaben von dbDelta() (KEY, zwei Leerzeichen nach PRIMARY KEY).
+    $sql = "CREATE TABLE $table_name (
+        id bigint(20) NOT NULL AUTO_INCREMENT,
+        order_id bigint(20) DEFAULT NULL,
+        wc_order_id bigint(20) DEFAULT NULL,
+        ec_order_id varchar(255) DEFAULT NULL,
+        ec_checkout_slug varchar(255) DEFAULT NULL,
+        status varchar(50) DEFAULT NULL,
+        amount decimal(10,2) DEFAULT NULL,
+        currency varchar(3) DEFAULT 'CHF',
+        payment_method varchar(50) DEFAULT NULL,
+        customer_email varchar(255) DEFAULT NULL,
+        customer_name varchar(255) DEFAULT NULL,
+        webhook_received tinyint(1) DEFAULT 0,
+        metadata longtext,
+        created_at datetime DEFAULT CURRENT_TIMESTAMP,
+        updated_at datetime DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+        PRIMARY KEY  (id),
+        KEY idx_ec_order_id (ec_order_id),
+        KEY idx_wc_order_id (wc_order_id),
+        KEY idx_status (status)
     ) $charset_collate;";
 
     require_once ABSPATH . 'wp-admin/includes/upgrade.php';
@@ -152,15 +154,25 @@ function easycheckout_migrate_prefixes() {
         return;
     }
     global $wpdb;
-    // phpcs:disable WordPress.DB.DirectDatabaseQuery -- einmalige Umbenennung, kein Cache betroffen.
-    $wpdb->update($wpdb->posts, ['post_type' => 'easycheckout_page'], ['post_type' => 'ec_checkout']);
     $keys = ['checkout_slug', 'description', 'currency', 'vat_rate', 'success_url', 'cancel_url',
         'terms_url', 'logo', 'primary_color', 'payment_methods', 'products', 'email_notifications'];
-    foreach ($keys as $key) {
-        $wpdb->update($wpdb->postmeta, ['meta_key' => '_easycheckout_' . $key], ['meta_key' => '_ec_' . $key]);
+    // phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.SlowDBQuery -- einmalige Umbenennung, Cache wird je Beitrag geleert.
+    // Nur die eigenen alten Checkout-Beiträge: Gleichnamige Meta-Felder an
+    // anderen Beiträgen gehören fremden Plugins und bleiben unberührt.
+    $ids = $wpdb->get_col($wpdb->prepare("SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", 'ec_checkout'));
+    foreach (array_map('intval', $ids) as $id) {
+        foreach ($keys as $key) {
+            $wpdb->update(
+                $wpdb->postmeta,
+                ['meta_key' => '_easycheckout_' . $key],
+                ['post_id' => $id, 'meta_key' => '_ec_' . $key]
+            );
+        }
+        // Zuletzt der Typ, damit ein abgebrochener Lauf beim nächsten Aufruf weitermacht.
+        $wpdb->update($wpdb->posts, ['post_type' => 'easycheckout_page'], ['ID' => $id]);
+        clean_post_cache($id);
     }
     // phpcs:enable
-    wp_cache_flush();
     update_option('easycheckout_prefix_version', '2');
 }
 add_action('init', 'easycheckout_migrate_prefixes', 1);
@@ -192,7 +204,7 @@ add_action('before_woocommerce_init', function() {
  * Add settings link to plugins page
  */
 add_filter('plugin_action_links_' . EASYCHECKOUT_PLUGIN_BASENAME, function($links) {
-    $settings_link = '<a href="' . admin_url('admin.php?page=easycheckout-settings') . '">' . __('Settings', 'checkando') . '</a>';
+    $settings_link = '<a href="' . esc_url(admin_url('options-general.php?page=easycheckout-settings')) . '">' . esc_html__('Settings', 'checkando') . '</a>';
     array_unshift($links, $settings_link);
     return $links;
 });

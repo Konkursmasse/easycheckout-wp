@@ -99,10 +99,9 @@ class EasyCheckout {
         // Checkout Builder
         new CheckoutBuilder\Checkout_CPT();
         new CheckoutBuilder\Checkout_Frontend();
-
-        if (is_admin()) {
-            new CheckoutBuilder\Checkout_Editor();
-        }
+        // Auch ausserhalb des Adminbereichs: Die Blöcke werden per PHP gerendert
+        // und müssen darum auf der Website registriert sein.
+        new CheckoutBuilder\Checkout_Editor();
 
         // WooCommerce integration.
         // WC fires `woocommerce_loaded` on plugins_loaded at priority -1, which

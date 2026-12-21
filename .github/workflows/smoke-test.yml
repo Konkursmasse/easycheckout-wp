@@ -54,12 +54,42 @@ jobs:
             $id = wp_insert_post(["post_type" => "ec_checkout", "post_status" => "publish", "post_title" => "Alt-Checkout"]);
             update_post_meta($id, "_ec_checkout_slug", "alt-slug");
             update_post_meta($id, "_ec_primary_color", "#123456");
+            // Fremdes Plugin mit gleichnamigen Meta-Feldern: darf nicht angefasst werden.
+            $f = wp_insert_post(["post_type" => "post", "post_status" => "publish", "post_title" => "Fremd"]);
+            update_post_meta($f, "_ec_currency", "fremd");
+            update_option("smoke_fremd_id", $f);
             echo "legacy post $id\n";
           '
 
       - name: Plugin aktivieren und Umbenennung prüfen
         run: |
-          wp-env run cli wp plugin activate easycheckout
+          # Aktivieren muss still und ohne Datenbankfehler laufen, auch beim zweiten Mal.
+          cat > aktivierung.php <<'EOF'
+          <?php
+          require_once ABSPATH . 'wp-admin/includes/plugin.php';
+          global $wpdb;
+          $fehler = function ($t) { fwrite(STDERR, "FEHLER: $t\n"); exit(1); };
+          $aussen = 0;
+          add_filter('pre_http_request', function ($r, $a, $url) use (&$aussen) { if (strpos($url, 'easycheckout') !== false) { $aussen++; } return $r; }, 10, 3);
+          foreach ([1, 2] as $lauf) {
+              $wpdb->last_error = '';
+              ob_start();
+              $r = activate_plugin('easycheckout/easycheckout.php');
+              $out = ob_get_clean();
+              if (is_wp_error($r)) { $fehler($r->get_error_message()); }
+              if ($out !== '') { $fehler("Ausgabe beim Aktivieren: $out"); }
+              if ($wpdb->last_error) { $fehler("Datenbank: {$wpdb->last_error}"); }
+              if ($lauf === 1) { deactivate_plugins('easycheckout/easycheckout.php'); }
+          }
+          $spalten = $wpdb->get_col("SHOW COLUMNS FROM {$wpdb->prefix}easycheckout_transactions");
+          $index = array_unique($wpdb->get_col("SHOW INDEX FROM {$wpdb->prefix}easycheckout_transactions", 2));
+          if (count($spalten) !== 15 || count($index) !== 4) { $fehler('Tabelle unvollständig: ' . count($spalten) . '/' . implode(',', $index)); }
+          if ($aussen) { $fehler('Aktivierung ruft den Server auf'); }
+          echo "Aktivierung ok\n";
+          EOF
+          cp aktivierung.php build/easycheckout/aktivierung.php
+          wp-env run cli wp eval-file wp-content/plugins/easycheckout/aktivierung.php
+          rm build/easycheckout/aktivierung.php
           wp-env run cli wp eval '
             $posts = get_posts(["post_type" => "easycheckout_page", "post_status" => "any"]);
             if (count($posts) !== 1) { fwrite(STDERR, "FEHLER: Beitrag nicht umbenannt\n"); exit(1); }
@@ -67,6 +97,7 @@ jobs:
             $color = get_post_meta($posts[0]->ID, "_easycheckout_primary_color", true);
             if ($slug !== "alt-slug" || $color !== "#123456") { fwrite(STDERR, "FEHLER: Meta nicht umbenannt ($slug/$color)\n"); exit(1); }
             if (get_posts(["post_type" => "ec_checkout", "post_status" => "any"])) { fwrite(STDERR, "FEHLER: alter Typ noch vorhanden\n"); exit(1); }
+            if (get_post_meta((int) get_option("smoke_fremd_id"), "_ec_currency", true) !== "fremd") { fwrite(STDERR, "FEHLER: fremde Meta-Daten verändert\n"); exit(1); }
             echo "Umbenennung ok: {$posts[0]->ID} $slug $color\n";
           '
 
@@ -135,6 +166,8 @@ jobs:
       - name: Testseite mit Shortcode anlegen
         run: |
           wp-env run cli wp post create --post_type=page --post_status=publish --post_title=Kasse '--post_content=[easycheckout slug="demo"]' --porcelain
+          wp-env run cli wp post create --post_type=page --post_status=publish --post_title=Block '--post_content=<!-- wp:easycheckout/checkout {"checkoutSlug":"demo"} /-->' --porcelain
+          wp-env run cli wp post create --post_type=page --post_status=publish --post_title=Blockleer '--post_content=<!-- wp:easycheckout/button /-->' --porcelain
 
       - name: Seiten aufrufen
         run: |
@@ -156,6 +189,16 @@ jobs:
           pruefe "$B/" 200
           pruefe "$B/?pagename=kasse" 200
           pruefe "$B/?ec_local=gibt-es-nicht" 200
+          # Blöcke müssen auf der Website erscheinen, nicht nur im Editor.
+          pruefe "$B/?pagename=block" 200
+          grep -q 'data-ec-account' page.html && echo "ok Block sichtbar" || { echo "::error::Checkout-Block erscheint nicht auf der Website"; fehler=1; }
+          pruefe "$B/?pagename=blockleer" 200
+          grep -q 'Please select a checkout' page.html && echo "ok Hinweis im leeren Block" || { echo "::error::Hinweis im leeren Block fehlt"; fehler=1; }
+          # Bild-Upload im Dashboard (ohne eigene require_once auf Core-Dateien).
+          curl -s -o dash.html -b cookies.txt "$B/wp-admin/admin.php?page=easycheckout"
+          nonce=$(grep -oE 'easycheckoutNative = .*' dash.html | grep -oE '"nonce":"[a-z0-9]+"' | head -1 | cut -d'"' -f4)
+          curl -s -o up.json -b cookies.txt -F action=easycheckout_local_upload -F "nonce=$nonce" -F "file=@assets/images/easycheckout-icon.png;type=image/png" "$B/wp-admin/admin-ajax.php"
+          grep -q '"success":true' up.json && echo "ok Bild-Upload" || { echo "::error::Bild-Upload scheitert"; cat up.json; fehler=1; }
           pruefe "$B/wp-admin/admin.php?page=easycheckout" 200
           pruefe "$B/wp-admin/admin.php?page=ec-checkouts" 200
           pruefe "$B/wp-admin/options-general.php?page=easycheckout-settings" 200

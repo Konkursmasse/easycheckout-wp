@@ -448,8 +448,7 @@ class Native_Dashboard {
         if (empty($_FILES['file']['tmp_name']) || !is_uploaded_file($_FILES['file']['tmp_name'])) {
             wp_send_json_error(['message' => 'Keine Datei.'], 400);
         }
-        require_once ABSPATH . 'wp-admin/includes/file.php';
-        require_once ABSPATH . 'wp-admin/includes/image.php';
+        // wp_handle_upload() und die Bildfunktionen lädt admin-ajax.php bereits selbst.
         $overrides = ['test_form' => false, 'mimes' => ['jpg|jpeg' => 'image/jpeg', 'png' => 'image/png', 'gif' => 'image/gif', 'webp' => 'image/webp']];
         $moved = wp_handle_upload($_FILES['file'], $overrides);
         if (isset($moved['error'])) { wp_send_json_error(['message' => $moved['error']], 400); }

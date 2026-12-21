@@ -4,7 +4,7 @@ Tags: checkout, payments, woocommerce, payment links, twint
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.96
+Stable tag: 1.0.97
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -149,6 +149,11 @@ Only if you enable it. The "Powered by easyCheckout" note at the bottom of the c
 5. Product page with the "Buy now" button in the shop design.
 
 == Changelog ==
+
+= 1.0.97 =
+* The rename of checkout settings from versions before 1.0.90 only touches the plugin's own checkout posts.
+* The Checkout and Button blocks are now shown on the website, not only in the editor.
+* Block messages and column titles are escaped; core files are no longer loaded directly for image uploads.
 
 = 1.0.96 =
 * Plugin renamed to "Checkando" (text domain checkando). No functional changes; shortcodes, settings and the payment method stay the same.
