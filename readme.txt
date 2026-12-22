@@ -159,7 +159,7 @@ Only if you enable it. The "Powered by easyCheckout" note at the bottom of the c
 == Changelog ==
 
 = 1.0.98 =
-* German translation included (formal "Sie"): de_DE, de_DE_formal, de_AT, de_CH, de_CH_informal. French and Italian are now included in the WordPress.org version as well.
+* German translation included (formal "Sie"): de_DE, de_DE_formal, de_AT, de_CH, de_CH_informal. French (fr_FR, fr_CH, fr_BE, fr_CA) and Italian are now included in the WordPress.org version as well.
 
 = 1.0.97 =
 * The rename of checkout settings from versions before 1.0.90 only touches the plugin's own checkout posts.

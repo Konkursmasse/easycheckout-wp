@@ -236,3 +236,14 @@ jobs:
               echo "ok $loc: $t\n";
             '
           done
+          for loc in fr_FR fr_CH; do
+            wp-env run cli wp eval '
+              $loc = "'"$loc"'";
+              add_filter("locale", function () use ($loc) { return $loc; });
+              unload_textdomain("checkando");
+              load_plugin_textdomain("checkando", false, "easycheckout/languages");
+              $t = __("Search Checkouts", "checkando");
+              if ($t !== "Rechercher des paiements") { fwrite(STDERR, "FEHLER: $loc liefert \"$t\"\n"); exit(1); }
+              echo "ok $loc: $t\n";
+            '
+          done
