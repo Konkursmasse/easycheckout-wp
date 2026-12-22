@@ -35,11 +35,10 @@ foreach ($easycheckout_options as $easycheckout_option) {
     delete_option($easycheckout_option);
 }
 
-// 2) Alle uebrigen Plugin-Optionen und Transients per Praefix (z. B. ec_embed_*,
+// 2) Alle uebrigen Plugin-Optionen und Transients per Praefix (z. B.
 //    easycheckout_*-Transients wie der Release-Cache).
 $easycheckout_like_sets = [
     $wpdb->esc_like('easycheckout_') . '%',
-    $wpdb->esc_like('ec_embed_') . '%',
     $wpdb->esc_like('_transient_easycheckout_') . '%',
     $wpdb->esc_like('_transient_timeout_easycheckout_') . '%',
     $wpdb->esc_like('_site_transient_easycheckout_') . '%',
