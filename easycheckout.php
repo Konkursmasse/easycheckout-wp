@@ -3,7 +3,7 @@
  * Plugin Name: Checkando
  * Plugin URI: https://easycheckout.io/handbuch/woocommerce
  * Description: Checkout pages and payment links with cards, wallets and local payment methods across Europe. Works standalone or with WooCommerce.
- * Version: 1.0.97
+ * Version: 1.0.98
  * Author: lokal werbung GmbH
  * Author URI: https://easycheckout.io/impressum
  * License: GPL v2 or later
@@ -19,7 +19,7 @@
 defined('ABSPATH') || exit;
 
 // Plugin constants
-define('EASYCHECKOUT_VERSION', '1.0.97');
+define('EASYCHECKOUT_VERSION', '1.0.98');
 define('EASYCHECKOUT_PLUGIN_FILE', __FILE__);
 define('EASYCHECKOUT_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('EASYCHECKOUT_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -142,6 +142,12 @@ function easycheckout_init() {
     EasyCheckout\EasyCheckout::instance();
 }
 add_action('plugins_loaded', 'easycheckout_init', 10);
+
+// Mitgelieferte Übersetzungen (languages/, u. a. Deutsch mit «Sie»). Gilt für beide
+// Fassungen; Sprachpakete von translate.wordpress.org gehen vor, sobald es sie gibt.
+add_action('init', function () {
+    load_plugin_textdomain('checkando', false, dirname(EASYCHECKOUT_PLUGIN_BASENAME) . '/languages');
+});
 
 /**
  * Präfix-Umstellung ab 1.0.90: Checkout-Beiträge hiessen bis dahin

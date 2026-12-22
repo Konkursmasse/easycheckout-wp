@@ -10,7 +10,7 @@ rsync -a --delete --exclude='.git' --exclude='.github' --exclude='build' \
       --exclude='.gitignore' \
       --exclude='scripts' \
       --exclude='includes/class-updater.php' \
-      --exclude='languages/*.po' --exclude='languages/*.mo' \
+      --exclude='languages/*.po' \
       --exclude='HANDBUCH.md' \
       --exclude='API-REFERENCE.md' \
       --exclude='INSTALL-UND-NUTZUNG.md' \
