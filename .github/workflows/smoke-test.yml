@@ -224,14 +224,15 @@ jobs:
         run: |
           test -f build/easycheckout/languages/checkando-de_DE.mo
           test -f build/easycheckout/languages/checkando-de_CH.mo
-          for loc in de_CH de_DE; do
+          # Wie bei einem Shop mit Sprache Deutsch: Locale per Filter, dann Textdomain neu laden.
+          for loc in de_CH de_DE de_AT; do
             wp-env run cli wp eval '
-              $loc = getenv("LOC") ?: "'"$loc"'";
-              switch_to_locale($loc);
+              $loc = "'"$loc"'";
+              add_filter("locale", function () use ($loc) { return $loc; });
+              unload_textdomain("checkando");
               load_plugin_textdomain("checkando", false, "easycheckout/languages");
-              $mo = get_translations_for_domain("checkando");
-              $n = count($mo->entries);
-              if ($n < 300) { fwrite(STDERR, "FEHLER: nur $n deutsche Texte geladen ($loc)\n"); exit(1); }
-              echo "ok $loc: $n Texte\n";
+              $t = __("Search Checkouts", "checkando");
+              if ($t !== "Checkouts durchsuchen") { fwrite(STDERR, "FEHLER: $loc liefert \"$t\"\n"); exit(1); }
+              echo "ok $loc: $t\n";
             '
           done
