@@ -4,7 +4,7 @@
 set -euo pipefail
 ziel="$1"
 mkdir -p "$ziel"
-rsync -a --delete --exclude='.git' --exclude='.github' --exclude='build' \
+rsync -a --delete --exclude='.git' --exclude='.svn' --exclude='/svn' --exclude='.github' --exclude='build' \
       --exclude='node_modules' --exclude='*.zip' \
       --exclude='.wordpress-org' \
       --exclude='.gitignore' \
