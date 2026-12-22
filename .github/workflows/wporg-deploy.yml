@@ -14,8 +14,13 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Tag, der hochgeladen wird (z. B. v1.0.97)'
-        required: true
+        description: 'Tag, der hochgeladen wird (z. B. v1.0.97). Leer lassen bei «nur Seite».'
+        required: false
+        default: ''
+      nur_seite:
+        description: 'Nur Seite: readme.txt und Bilder vom master erneuern, keine neue Version'
+        type: boolean
+        default: false
 
 concurrency:
   group: wporg-svn
@@ -23,6 +28,7 @@ concurrency:
 
 jobs:
   svn:
+    if: github.event.inputs.nur_seite != 'true'
     runs-on: ubuntu-latest
     env:
       TAG: ${{ github.event.inputs.tag || github.ref_name }}
@@ -84,3 +90,45 @@ jobs:
           svn commit -m "Version $VERSION" --username "$SVN_USER" --password "$SVN_PASSWORD" \
             --non-interactive --no-auth-cache
           echo "Hochgeladen: https://wordpress.org/plugins/checkando/"
+
+  # Beschreibung und Bilder ändern, ohne neue Version: readme.txt in trunk und
+  # im aktuellen Versions-Tag, assets/ komplett. Nur vom master.
+  seite:
+    if: github.event.inputs.nur_seite == 'true'
+    runs-on: ubuntu-latest
+    env:
+      SVN_URL: https://plugins.svn.wordpress.org/checkando
+      SVN_USER: easycheckout
+    steps:
+      - name: Nur vom master
+        if: github.ref != 'refs/heads/master'
+        run: |
+          echo "Nur vom master starten (gestartet auf $GITHUB_REF)."
+          exit 1
+
+      - uses: actions/checkout@v4
+
+      - name: Hochladen
+        env:
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: |
+          [ -n "$SVN_PASSWORD" ] || { echo "SVN_PASSWORD fehlt"; exit 1; }
+          STABLE="$(sed -n 's/^Stable tag:[[:space:]]*//p' readme.txt | tr -d '\r[:space:]')"
+          [[ "$STABLE" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Stable tag ungültig: $STABLE"; exit 1; }
+          sudo apt-get install -y -qq subversion >/dev/null
+          svn ls "$SVN_URL/tags/$STABLE" >/dev/null || { echo "tags/$STABLE gibt es nicht"; exit 1; }
+          svn checkout -q --depth immediates "$SVN_URL" svn
+          svn update -q --set-depth infinity svn/assets
+          svn update -q --set-depth files svn/trunk
+          svn update -q --set-depth immediates svn/tags
+          svn update -q --set-depth files "svn/tags/$STABLE"
+          cp readme.txt svn/trunk/readme.txt
+          cp readme.txt "svn/tags/$STABLE/readme.txt"
+          rsync -a --delete .wordpress-org/assets/ svn/assets/
+          cd svn
+          svn add -q --force assets
+          svn status assets | awk '/^!/ {print $2}' | xargs -r svn delete -q
+          for f in assets/*.png; do svn propset -q svn:mime-type image/png "$f"; done
+          svn status
+          svn commit -m "Beschreibung und Bilder (Version $STABLE unverändert)" \
+            --username "$SVN_USER" --password "$SVN_PASSWORD" --non-interactive --no-auth-cache

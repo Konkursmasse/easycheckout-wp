@@ -1,6 +1,6 @@
 === Checkando ===
 Contributors: easycheckout
-Tags: checkout, payments, woocommerce, payment links, twint
+Tags: checkout, payment links, woocommerce, digital products, event tickets
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -8,9 +8,11 @@ Stable tag: 1.0.97
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Checkout pages and payment links with cards, wallets and local payment methods across Europe. Works standalone or with WooCommerce.
+Sell digital products, events and physical goods in a few clicks. Fast, secure checkout with cards, Apple Pay, Klarna, SEPA and TWINT.
 
 == Description ==
+
+**Sell in a few clicks.** Create a checkout, add a product with a name and a price, share the link or place it on any page – and get paid. Digital products, event tickets and physical goods, fast and secure, with or without WooCommerce.
 
 **Checkando** is the official WordPress plugin of easyCheckout (https://easycheckout.io), a payment platform operated by lokal werbung GmbH, Effretikon, Switzerland. Merchants from Switzerland, Germany, Austria, France and Italy can connect an account.
 
@@ -35,7 +37,13 @@ The plugin works in two modes:
 * **Webhooks** for payment status, orders and refunds, with developer hooks
 * **Invoices**, customer and order management in the native dashboard
 
-= Getting started =
+= Sell your first product in three steps =
+
+1. **Install and connect** – activate the plugin, then register for free or log in under "EasyCheckout". To accept card payments, verify your account once (required by law, handled by Stripe).
+2. **Create a checkout and add a product** – a name and a price are enough.
+3. **Share or embed** – send the payment link, or add the checkout to any page with a block or shortcode. Payments are paid out to your bank account.
+
+= Getting started in detail =
 
 1. **Install and activate** the plugin. The menu "EasyCheckout" and a tab in the WooCommerce settings appear.
 2. **Connect your account** under "EasyCheckout → Übersicht" (overview) with your e-mail and password, or register for free. The payment key and the order webhook are created automatically.
