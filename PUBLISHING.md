@@ -54,17 +54,15 @@ oder komplett: `add_filter('easycheckout_enable_updater','__return_false')`.
    (`easycheckout-wp-wporg.zip` hochladen). Das Plugin-Review-Team prüft (i. d. R. 2–6 Wochen)
    und legt bei Freigabe ein **SVN-Repository** an.
 
-### 3.2 Nach Freigabe: via SVN veröffentlichen
+### 3.2 Nach Freigabe: via SVN veröffentlichen (automatisch)
 
-```
-svn co https://plugins.svn.wordpress.org/easycheckout your-local-svn
-# Plugin-Dateien (Inhalt von easycheckout-wp-wporg.zip, OHNE den Ordner-Wrapper) nach trunk/ kopieren
-# Marketing-Assets:
-cp .wordpress-org/assets/* your-local-svn/assets/
-# Version taggen:
-svn cp trunk tags/X.Y.Z
-svn ci -m "Release X.Y.Z"
-```
+Freigegeben am 21.12.2026, SVN: https://plugins.svn.wordpress.org/checkando (Benutzer `easycheckout`).
+
+Der Workflow `.github/workflows/wporg-deploy.yml` lädt bei jedem Tag `v*` trunk, `tags/X.Y.Z`
+und `assets/` hoch. Inhalt von trunk = `scripts/build-wporg.sh` (dasselbe wie im WordPress.org-ZIP).
+Voraussetzung: Repository-Geheimnis `SVN_PASSWORD` (SVN-Passwort aus dem WordPress.org-Profil,
+setzt der Inhaber selbst). Fehlt es, lädt der Lauf nichts hoch. Nachholen: Workflow
+«WordPress.org» von Hand starten, Eingabe `tag` = z. B. `v1.0.97`.
 
 `readme.txt` `Stable tag` = die getaggte Version → damit wird sie live.
 

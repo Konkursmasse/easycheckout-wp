@@ -40,23 +40,12 @@ jobs:
           mkdir -p build/full/easycheckout
           rsync -a --exclude='.git' --exclude='.github' --exclude='build' \
                 --exclude='node_modules' --exclude='*.zip' \
-                --exclude='.wordpress-org' \
+                --exclude='.wordpress-org' --exclude='scripts' \
                 ./ build/full/easycheckout/
           (cd build/full && zip -r "$GITHUB_WORKSPACE/easycheckout-wp.zip" easycheckout >/dev/null)
 
           # --- WordPress.org-Fassung (ohne Updater + ohne Dev-Dokus) ---
-          mkdir -p build/wporg/checkando
-          rsync -a --exclude='.git' --exclude='.github' --exclude='build' \
-                --exclude='node_modules' --exclude='*.zip' \
-                --exclude='.wordpress-org' \
-                --exclude='.gitignore' \
-                --exclude='includes/class-updater.php' \
-                --exclude='languages/*.po' --exclude='languages/*.mo' \
-                --exclude='HANDBUCH.md' \
-                --exclude='API-REFERENCE.md' \
-                --exclude='INSTALL-UND-NUTZUNG.md' \
-                --exclude='PUBLISHING.md' \
-                ./ build/wporg/checkando/
+          bash scripts/build-wporg.sh build/wporg/checkando
           (cd build/wporg && zip -r "$GITHUB_WORKSPACE/easycheckout-wp-wporg.zip" checkando >/dev/null)
 
           ls -la easycheckout-wp.zip easycheckout-wp-wporg.zip

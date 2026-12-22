@@ -1,0 +1,77 @@
+name: WordPress.org
+
+# Lädt eine Version ins SVN von wordpress.org/plugins/checkando:
+# trunk, tags/<Version> und assets (Banner, Icon, Screenshots).
+#
+# Läuft bei jedem Tag v* und von Hand (Eingabe: Tag, z. B. v1.0.97).
+# Braucht das Repository-Geheimnis SVN_PASSWORD (SVN-Passwort aus dem
+# WordPress.org-Profil, setzt der Inhaber selbst). Fehlt es, wird nichts
+# hochgeladen und der Lauf sagt das.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Tag, der hochgeladen wird (z. B. v1.0.97)'
+        required: true
+
+concurrency:
+  group: wporg-svn
+  cancel-in-progress: false
+
+jobs:
+  svn:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+      SVN_URL: https://plugins.svn.wordpress.org/checkando
+      SVN_USER: easycheckout
+    steps:
+      - name: Geheimnis vorhanden?
+        id: pw
+        run: |
+          if [ -z "$SVN_PASSWORD" ]; then
+            echo "::warning::SVN_PASSWORD fehlt – nichts hochgeladen."
+            echo "da=nein" >> "$GITHUB_OUTPUT"
+          else
+            echo "da=ja" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.pw.outputs.da == 'ja'
+        with:
+          ref: ${{ env.TAG }}
+
+      - name: Version prüfen
+        if: steps.pw.outputs.da == 'ja'
+        run: |
+          VERSION="${TAG#v}"
+          grep -qE "^Stable tag: ${VERSION}\s*$" readme.txt || { echo "readme.txt: Stable tag ist nicht $VERSION"; exit 1; }
+          grep -qE "^\s*\*\s*Version:\s*${VERSION}\s*$" easycheckout.php || { echo "easycheckout.php: Version ist nicht $VERSION"; exit 1; }
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Hochladen
+        if: steps.pw.outputs.da == 'ja'
+        run: |
+          sudo apt-get install -y -qq subversion >/dev/null
+          svn checkout -q --depth immediates "$SVN_URL" svn
+          svn update -q --set-depth infinity svn/trunk svn/assets
+          if svn ls "$SVN_URL/tags/$VERSION" >/dev/null 2>&1; then
+            echo "tags/$VERSION gibt es schon – nichts zu tun."
+            exit 0
+          fi
+          bash scripts/build-wporg.sh svn/trunk
+          mkdir -p svn/assets
+          rsync -a --delete .wordpress-org/assets/ svn/assets/
+          cd svn
+          svn add -q --force trunk assets
+          svn status | awk '/^!/ {print $2}' | xargs -r svn delete -q
+          for f in assets/*.png; do svn propset -q svn:mime-type image/png "$f"; done
+          svn cp -q trunk "tags/$VERSION"
+          svn status | head -50
+          svn commit -m "Version $VERSION" --username "$SVN_USER" --password "$SVN_PASSWORD" \
+            --non-interactive --no-auth-cache
+          echo "Hochgeladen: https://wordpress.org/plugins/checkando/"
