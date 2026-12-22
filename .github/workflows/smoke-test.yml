@@ -25,14 +25,8 @@ jobs:
 
       - name: WordPress.org-Fassung bauen
         run: |
-          mkdir -p build/easycheckout
-          rsync -a --exclude='.git' --exclude='.github' --exclude='build' \
-                --exclude='node_modules' --exclude='*.zip' --exclude='.wordpress-org' \
-                --exclude='.gitignore' --exclude='includes/class-updater.php' \
-                --exclude='languages/*.po' --exclude='languages/*.mo' \
-                --exclude='API-REFERENCE.md' --exclude='INSTALL-UND-NUTZUNG.md' \
-                --exclude='PUBLISHING.md' --exclude='HANDBUCH.md' \
-                ./ build/easycheckout/
+          # Dieselbe Fassung wie im SVN-Upload (inkl. Übersetzungen).
+          bash scripts/build-wporg.sh build/easycheckout
           cat > .wp-env.json <<'EOF'
           {
             "core": null,
@@ -225,3 +219,19 @@ jobs:
           if grep -iE 'fatal|warning|notice|deprecated' debug.log | grep -q 'plugins/easycheckout/'; then
             echo "::error::PHP-Meldungen aus dem Plugin im debug.log"; exit 1
           fi
+
+      - name: Deutsch ist dabei (WordPress auf de_CH und de_DE)
+        run: |
+          test -f build/easycheckout/languages/checkando-de_DE.mo
+          test -f build/easycheckout/languages/checkando-de_CH.mo
+          for loc in de_CH de_DE; do
+            wp-env run cli wp eval '
+              $loc = getenv("LOC") ?: "'"$loc"'";
+              switch_to_locale($loc);
+              load_plugin_textdomain("checkando", false, "easycheckout/languages");
+              $mo = get_translations_for_domain("checkando");
+              $n = count($mo->entries);
+              if ($n < 300) { fwrite(STDERR, "FEHLER: nur $n deutsche Texte geladen ($loc)\n"); exit(1); }
+              echo "ok $loc: $n Texte\n";
+            '
+          done
