@@ -3,7 +3,7 @@
  * Plugin Name: Checkando
  * Plugin URI: https://easycheckout.io/handbuch/woocommerce
  * Description: Checkout pages and payment links with cards, wallets and local payment methods across Europe. Works standalone or with WooCommerce.
- * Version: 1.0.98
+ * Version: 1.0.99
  * Author: lokal werbung GmbH
  * Author URI: https://easycheckout.io/impressum
  * License: GPL v2 or later
@@ -19,7 +19,7 @@
 defined('ABSPATH') || exit;
 
 // Plugin constants
-define('EASYCHECKOUT_VERSION', '1.0.98');
+define('EASYCHECKOUT_VERSION', '1.0.99');
 define('EASYCHECKOUT_PLUGIN_FILE', __FILE__);
 define('EASYCHECKOUT_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('EASYCHECKOUT_PLUGIN_URL', plugin_dir_url(__FILE__));

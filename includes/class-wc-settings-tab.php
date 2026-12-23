@@ -58,11 +58,11 @@ class WC_Settings_Tab {
             case 'design':
                 return [
                     ['type' => 'title', 'id' => 'ec_design_t', 'title' => __('Checkout-Design', 'checkando'),
-                     'desc' => __('Gilt für die native Kasse, Shortcode-Checkouts und die Bestellbestätigung. Für weitere Anpassungen eignet sich der CSS-Editor von WordPress (Customizer bzw. Website-Editor).', 'checkando')],
+                     'desc' => __('Applies to the native checkout, shortcode checkouts and the order confirmation. For further customisation, use the WordPress CSS editor (Customizer or Site Editor).', 'checkando')],
                     ['type' => 'easycheckout_media', 'id' => 'easycheckout_design[logoUrl]',
                      'title' => __('Logo', 'checkando'),
-                     'desc' => __('Wird oben in der Kasse und in Bestell-Mails (Absendername) verwendet.', 'checkando')],
-                    ['type' => 'color', 'id' => 'easycheckout_design[primary]', 'title' => __('Primärfarbe', 'checkando'),
+                     'desc' => __('Used at the top of the checkout and in order emails (sender name).', 'checkando')],
+                    ['type' => 'color', 'id' => 'easycheckout_design[primary]', 'title' => __('Primary colour', 'checkando'),
                      'desc' => __('Buttons, Preise, Akzente.', 'checkando'), 'default' => '#4F46E5', 'css' => 'width:6em;'],
                     ['type' => 'color', 'id' => 'easycheckout_design[bg]', 'title' => __('Hintergrund', 'checkando'), 'default' => '#F9FAFB', 'css' => 'width:6em;'],
                     ['type' => 'color', 'id' => 'easycheckout_design[text]', 'title' => __('Textfarbe', 'checkando'), 'default' => '#111827', 'css' => 'width:6em;'],
@@ -71,19 +71,19 @@ class WC_Settings_Tab {
                      'default' => '8', 'custom_attributes' => ['min' => 0, 'max' => 32], 'css' => 'width:6em;'],
                     ['type' => 'select', 'id' => 'easycheckout_design[font]', 'title' => __('Schrift', 'checkando'),
                      'default' => 'site', 'options' => [
-                        'site'   => __('Schrift der Website (empfohlen)', 'checkando'),
+                        'site'   => __('Website font (recommended)', 'checkando'),
                         'system' => __('Neutrale System-Schrift', 'checkando'),
                      ]],
                     ['type' => 'checkbox', 'id' => 'easycheckout_design[showPowered]', 'title' => __('„Powered by"-Hinweis', 'checkando'),
-                     'label' => __('„Powered by easyCheckout" unten in der Kasse anzeigen', 'checkando'),
+                     'label' => __('Show “Powered by easyCheckout” at the bottom of the checkout', 'checkando'),
                      'default' => 'no',
-                     'desc' => __('Standardmäßig aus. Aktiviert erscheint ein kleiner Link zu easycheckout.ch am Ende der Kasse.', 'checkando')],
+                     'desc' => __('Off by default. When enabled, a small link to easycheckout.ch appears at the end of the checkout.', 'checkando')],
                     ['type' => 'sectionend', 'id' => 'ec_design_e'],
                 ];
             case 'shop':
                 return [
                     ['type' => 'title', 'id' => 'ec_shop_t', 'title' => __('Shop & Firma', 'checkando'),
-                     'desc' => __('Erscheint als Rechnungssteller auf Bestellbestätigungen, Swiss-QR-Rechnungen und als Mail-Absender.', 'checkando')],
+                     'desc' => __('Appears as the issuer on order confirmations, Swiss QR bills and as the email sender.', 'checkando')],
                     ['type' => 'text', 'id' => 'easycheckout_company[name]', 'title' => __('Firmenname', 'checkando'), 'css' => 'width:24em;'],
                     ['type' => 'text', 'id' => 'easycheckout_company[street]', 'title' => __('Strasse & Nr.', 'checkando'), 'css' => 'width:24em;'],
                     ['type' => 'text', 'id' => 'easycheckout_company[postalCode]', 'title' => __('PLZ', 'checkando'), 'css' => 'width:8em;'],
@@ -97,32 +97,32 @@ class WC_Settings_Tab {
             case 'invoice':
                 return [
                     ['type' => 'title', 'id' => 'ec_inv_t', 'title' => __('Rechnung & Bankverbindung', 'checkando'),
-                     'desc' => __('Grundlage für Banküberweisung und Swiss-QR-Rechnung bei lokalen Bestellungen.', 'checkando')],
+                     'desc' => __('Basis for bank transfers and Swiss QR bills for local orders.', 'checkando')],
                     ['type' => 'text', 'id' => 'easycheckout_bank[iban]', 'title' => __('IBAN / QR-IBAN', 'checkando'), 'css' => 'width:24em;'],
                     ['type' => 'text', 'id' => 'easycheckout_bank[holder]', 'title' => __('Kontoinhaber', 'checkando'), 'css' => 'width:24em;'],
                     ['type' => 'text', 'id' => 'easycheckout_bank[bankName]', 'title' => __('Bank', 'checkando'), 'css' => 'width:24em;'],
                     ['type' => 'number', 'id' => 'easycheckout_invoice[due_days]', 'title' => __('Zahlungsfrist (Tage)', 'checkando'),
                      'default' => '30', 'custom_attributes' => ['min' => 0, 'max' => 120], 'css' => 'width:6em;',
-                     'desc' => __('0 = keine Frist anzeigen.', 'checkando')],
-                    ['type' => 'textarea', 'id' => 'easycheckout_invoice[footer]', 'title' => __('Fußtext', 'checkando'),
+                     'desc' => __('0 = do not show a payment deadline.', 'checkando')],
+                    ['type' => 'textarea', 'id' => 'easycheckout_invoice[footer]', 'title' => __('Footer text', 'checkando'),
                      'css' => 'width:24em;height:5em;',
-                     'desc' => __('Erscheint am Ende von Bestellbestätigung und Mail (z. B. Dankestext, rechtliche Hinweise).', 'checkando')],
+                     'desc' => __('Appears at the end of the order confirmation and email (e.g. thank-you note, legal notices).', 'checkando')],
                     ['type' => 'sectionend', 'id' => 'ec_inv_e'],
                 ];
             case 'emails':
                 return [
-                    ['type' => 'title', 'id' => 'ec_mail_t', 'title' => __('Bestellbestätigung (E-Mail)', 'checkando'),
-                     'desc' => __('Vorlage für die Bestellbestätigung bei lokalen Bestellungen (Banküberweisung/QR). Leere Felder nutzen die Standard-Vorlage. Platzhalter: {ref}, {name}, {firma}, {positionen}, {total}, {waehrung}, {iban}, {empfaenger}, {bank}, {zahlungsfrist}, {rechnungsadresse}, {lieferadresse}, {art}, {fusszeile}. Hinweis: Mails des WooCommerce-Bestellflusses werden unter WooCommerce → Einstellungen → E-Mails verwaltet.', 'checkando')],
+                    ['type' => 'title', 'id' => 'ec_mail_t', 'title' => __('Order confirmation (email)', 'checkando'),
+                     'desc' => __('Template for the order confirmation for local orders (bank transfer/QR). Empty fields use the default template. Placeholders: {ref}, {name}, {firma}, {positionen}, {total}, {waehrung}, {iban}, {empfaenger}, {bank}, {zahlungsfrist}, {rechnungsadresse}, {lieferadresse}, {art}, {fusszeile}. Note: emails of the WooCommerce order flow are managed under WooCommerce → Settings → Emails.', 'checkando')],
                     ['type' => 'text', 'id' => 'easycheckout_emails[from_name]', 'title' => __('Absender-Name', 'checkando'),
                      'css' => 'width:24em;', 'desc' => __('Leer = Firmenname aus Shop & Firma.', 'checkando')],
                     ['type' => 'email', 'id' => 'easycheckout_emails[from_email]', 'title' => __('Absender-Adresse', 'checkando'),
                      'css' => 'width:24em;', 'desc' => __('Leer = E-Mail aus Shop & Firma.', 'checkando')],
                     ['type' => 'text', 'id' => 'easycheckout_emails[subject]', 'title' => __('Betreff', 'checkando'),
-                     'css' => 'width:24em;', 'placeholder' => __('Bestellbestätigung {ref}', 'checkando')],
+                     'css' => 'width:24em;', 'placeholder' => __('Order confirmation {ref}', 'checkando')],
                     ['type' => 'textarea', 'id' => 'easycheckout_emails[body]', 'title' => __('Inhalt', 'checkando'),
                      'css' => 'width:40em;height:16em;', 'placeholder' => __('Leer = Standard-Vorlage', 'checkando')],
                     ['type' => 'checkbox', 'id' => 'easycheckout_emails[bcc_shop]', 'title' => __('Kopie an Shop', 'checkando'),
-                     'desc' => __('Jede Bestellbestätigung als Blindkopie an die Shop-E-Mail senden.', 'checkando'), 'default' => 'no'],
+                     'desc' => __('Send a blind copy of every order confirmation to the shop email address.', 'checkando'), 'default' => 'no'],
                     ['type' => 'sectionend', 'id' => 'ec_mail_e'],
                 ];
         }
@@ -197,7 +197,7 @@ class WC_Settings_Tab {
         echo '<p class="description" style="margin-top:4px;">'
             . sprintf(
                 /* translators: 1: Bankname, 2: letzte 4 Stellen der IBAN */
-                esc_html__('Im easyCheckout-Onboarding hinterlegte Bank: %1$s (IBAN endet auf %2$s). Der Zahlungsabwickler gibt aus Sicherheitsgründen nur die letzten Stellen frei — bitte trage oben die vollständige IBAN ein, damit sie auf QR-Rechnungen erscheint.', 'checkando'),
+                esc_html__('Bank stored in the easyCheckout onboarding: %1$s (IBAN ending in %2$s). For security reasons the payment processor only shares the last digits — please enter the full IBAN above so that it appears on QR bills.', 'checkando'),
                 '<strong>' . esc_html($info['bankName']) . '</strong>',
                 '<strong>••••' . esc_html($info['ibanLast4']) . '</strong>'
             )
@@ -250,17 +250,17 @@ class WC_Settings_Tab {
      */
     private function platform_types() {
         $types = [
-            'confirmation'   => ['label' => __('Bestellbestätigung an Käufer', 'checkando'),
+            'confirmation'   => ['label' => __('Order confirmation to buyer', 'checkando'),
                 'vars' => '{{customer_name}}, {{order_number}}, {{items}}, {{total}}, {{subtotal}}, {{vat_amount}}, {{company_name}}, {{company_address}}, {{company_email}}, {{date}}'],
             'merchant_order' => ['label' => __('„Neue Bestellung" an dich', 'checkando'),
                 'vars' => '{{customer_name}}, {{customer_email}}, {{order_number}}, {{items}}, {{total}}, {{company_name}}, {{date}}'],
-            'decline'        => ['label' => __('Zahlung fehlgeschlagen (an Käufer)', 'checkando'),
+            'decline'        => ['label' => __('Payment failed (to buyer)', 'checkando'),
                 'vars' => '{{customer_name}}, {{order_number}}, {{total}}, {{company_name}}'],
-            'refund'         => ['label' => __('Rückerstattung bestätigt (an Käufer)', 'checkando'),
+            'refund'         => ['label' => __('Refund confirmed (to buyer)', 'checkando'),
                 'vars' => '{{customer_name}}, {{order_number}}, {{total}}, {{company_name}}'],
         ];
         if ($this->plan_has_invoices()) {
-            $types['invoice']  = ['label' => __('Rechnung an Käufer', 'checkando'),
+            $types['invoice']  = ['label' => __('Invoice to buyer', 'checkando'),
                 'vars' => '{{customer_name}}, {{invoice_number}}, {{invoice_date}}, {{due_date}}, {{total}}, {{invoice_url}}, {{company_name}}, {{company_email}}'];
             $types['reminder'] = ['label' => __('Mahnung / Zahlungserinnerung', 'checkando'),
                 'vars' => '{{customer_name}}, {{invoice_number}}, {{due_date}}, {{total}}, {{invoice_url}}, {{company_name}}'];
@@ -275,7 +275,7 @@ class WC_Settings_Tab {
         $res = $api->request('GET', '/api/emails', null, ['keep_session_on_401' => true]);
         if (is_wp_error($res)) {
             echo '<p class="description">'
-                . esc_html__('Diese Mails versendet die easyCheckout-Plattform bei Karten-/TWINT-Zahlungen. Zum Bearbeiten muss das Plugin mit deinem easyCheckout-Konto verbunden sein (Menü „EasyCheckout" → Anmelden).', 'checkando')
+                . esc_html__('The easyCheckout platform sends these emails for card/TWINT payments. To edit them, the plugin must be connected to your easyCheckout account (menu “EasyCheckout” → Sign in).', 'checkando')
                 . '</p>';
             return;
         }
@@ -285,13 +285,13 @@ class WC_Settings_Tab {
         }
 
         echo '<p class="description">'
-            . esc_html__('Diese Vorlagen gelten für ALLE Bestellungen — WooCommerce wie Standalone. Leer = Standard-Vorlage.', 'checkando')
+            . esc_html__('These templates apply to ALL orders — WooCommerce and standalone. Empty = default template.', 'checkando')
             . ' <strong>' . esc_html__('HTML oder reiner Text:', 'checkando') . '</strong> '
-            . esc_html__('Schreibst du HTML, wird es als HTML gesendet; reiner Text wird mit deinen Zeilenumbrüchen als Text gesendet — beides funktioniert.', 'checkando')
-            . ' ' . esc_html__('Absender ist easycheckout.ch; eine eigene Absender-Domain kannst du im easyCheckout-Dashboard verifizieren.', 'checkando')
+            . esc_html__('If you write HTML, it is sent as HTML; plain text is sent as text with your line breaks — both work.', 'checkando')
+            . ' ' . esc_html__('The sender is easycheckout.ch; you can verify your own sender domain in the easyCheckout dashboard.', 'checkando')
             . '</p>';
         if (!$this->plan_has_invoices()) {
-            echo '<p class="description">' . esc_html__('Hinweis: Die Vorlagen für Rechnung und Mahnung erscheinen hier, sobald dein Tarif Rechnungen enthält (ab „Rechnungen“ / „Basic“ / „Pro“).', 'checkando') . '</p>';
+            echo '<p class="description">' . esc_html__('Note: The templates for invoices and reminders appear here as soon as your plan includes invoices (from “Rechnungen” / “Basic” / “Pro”).', 'checkando') . '</p>';
         }
         // Versand-Schalter: welche Plattform-Mails überhaupt rausgehen.
         $flags = ['sendOrderConfirmationEmail' => true, 'sendOrderInvoiceEmail' => true];
@@ -304,10 +304,10 @@ class WC_Settings_Tab {
         echo '<table class="form-table">';
         echo '<tr valign="top"><th scope="row" class="titledesc">' . esc_html__('Versand', 'checkando') . '</th><td class="forminp">';
         echo '<label style="display:block;margin-bottom:6px;"><input type="checkbox" name="ec_platform_flags[sendOrderConfirmationEmail]" value="1" ' . checked($flags['sendOrderConfirmationEmail'], true, false) . ' /> '
-            . esc_html__('easyCheckout-Bestellbestätigung an den Käufer senden', 'checkando') . '</label>';
+            . esc_html__('Send the easyCheckout order confirmation to the buyer', 'checkando') . '</label>';
         echo '<label style="display:block;"><input type="checkbox" name="ec_platform_flags[sendOrderInvoiceEmail]" value="1" ' . checked($flags['sendOrderInvoiceEmail'], true, false) . ' /> '
-            . esc_html__('Rechnung (mit PDF-Anhang) an den Käufer senden', 'checkando') . '</label>';
-        echo '<p class="description">' . esc_html__('Abschalten, wenn WooCommerce die Kunden-Mails übernehmen soll (vermeidet doppelte Mails). Die „Neue Bestellung"-Mail an dich bleibt davon unberührt.', 'checkando') . '</p>';
+            . esc_html__('Send the invoice (with PDF attachment) to the buyer', 'checkando') . '</label>';
+        echo '<p class="description">' . esc_html__('Turn this off if WooCommerce should handle the customer emails (avoids duplicate emails). The “New order” email to you is not affected.', 'checkando') . '</p>';
         echo '<input type="hidden" name="ec_platform_flags[_present]" value="1" />';
         echo '</td></tr>';
         foreach ($this->platform_types() as $type => $def) {
@@ -409,7 +409,7 @@ class WC_Settings_Tab {
             wp_enqueue_media();
             wp_enqueue_script('easycheckout-media-pick', EASYCHECKOUT_PLUGIN_URL . 'assets/js/media-pick.js', ['jquery'], EASYCHECKOUT_VERSION, true);
             wp_localize_script('easycheckout-media-pick', 'easycheckoutMediaPick', [
-                'title' => __('Logo wählen', 'checkando'),
+                'title' => __('Choose logo', 'checkando'),
             ]);
         }
     }
@@ -427,7 +427,7 @@ class WC_Settings_Tab {
                        type="url" style="width:24em;" value="<?php echo esc_attr($option_value); ?>"
                        placeholder="https://…/logo.png" />
                 <button type="button" class="button ec-media-pick" data-target="<?php echo esc_attr($field['id']); ?>">
-                    <?php esc_html_e('Bild wählen', 'checkando'); ?>
+                    <?php esc_html_e('Choose image', 'checkando'); ?>
                 </button>
                 <?php if (!empty($field['desc'])) : ?><p class="description"><?php echo esc_html($field['desc']); ?></p><?php endif; ?>
                 <?php if ($option_value) : ?>

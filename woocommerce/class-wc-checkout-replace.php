@@ -110,7 +110,7 @@ class WC_Checkout_Replace {
 
         if (is_wp_error($response)) {
             $this->log('Checkout-replace session failed: ' . $response->get_error_message(), 'error');
-            $order->update_status('failed', __('EasyCheckout payment session konnte nicht erstellt werden.', 'checkando'));
+            $order->update_status('failed', __('The EasyCheckout payment session could not be created.', 'checkando'));
             return; // Fallback: normale WC-Kasse.
         }
 
@@ -120,7 +120,7 @@ class WC_Checkout_Replace {
         $ec_order_id = $data['order_id'] ?? '';
 
         if (empty($redirect)) {
-            $order->update_status('failed', __('Keine Bezahl-URL von EasyCheckout erhalten.', 'checkando'));
+            $order->update_status('failed', __('No payment URL received from EasyCheckout.', 'checkando'));
             return;
         }
 

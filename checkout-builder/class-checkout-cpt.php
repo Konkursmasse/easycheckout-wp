@@ -230,7 +230,7 @@ class Checkout_CPT {
                     <input type="text" id="easycheckout_checkout_slug" name="easycheckout_checkout_slug"
                            value="<?php echo esc_attr($slug); ?>" class="regular-text">
                     <p class="description">
-                        <?php esc_html_e('Slug des Checkouts aus deinem EasyCheckout-Konto. Produkte und Design werden von dort übernommen; der Button leitet auf die gehostete Bezahlseite (/c/{slug}). Einbetten z. B. mit [easycheckout slug="dein-slug"].', 'checkando'); ?>
+                        <?php esc_html_e('Slug of the checkout in your EasyCheckout account. Products and design are taken from there; the button leads to the hosted payment page (/c/{slug}). Embed it e.g. with [easycheckout slug="your-slug"].', 'checkando'); ?>
                     </p>
                 </td>
             </tr>
@@ -323,7 +323,7 @@ class Checkout_CPT {
         $products = self::get_meta($post->ID, 'products') ?: [];
         ?>
         <div class="notice notice-info inline ec-products-notice">
-            <p><?php esc_html_e('Hinweis: Produkte werden in deinem EasyCheckout-Konto verwaltet und beim Einbetten automatisch aus dem Checkout (per Slug oben) geladen. Diese lokale Liste ist nur ein optionaler Fallback und wird nicht ins EasyCheckout-Konto synchronisiert.', 'checkando'); ?></p>
+            <p><?php esc_html_e('Note: Products are managed in your EasyCheckout account and loaded automatically from the checkout (via the slug above) when embedded. This local list is only an optional fallback and is not synced to your EasyCheckout account.', 'checkando'); ?></p>
         </div>
         <div id="ec-products-container">
             <div id="ec-products-list" data-next-index="<?php echo esc_attr(count($products)); ?>">

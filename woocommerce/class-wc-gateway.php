@@ -109,7 +109,7 @@ class WC_Gateway_EasyCheckout extends \WC_Payment_Gateway {
             'product_source' => [
                 'title' => __('Produktquelle', 'checkando'),
                 'type' => 'select',
-                'description' => __('„WooCommerce-Warenkorb": die im Shop gewählten Artikel werden verarbeitet. „EasyCheckout-Checkout": es wird dein im EasyCheckout hinterlegter Checkout (mit dessen Produkten) geöffnet – dazu unten den Slug angeben.', 'checkando'),
+                'description' => __('“WooCommerce cart”: the items selected in the shop are processed. “EasyCheckout checkout”: the checkout stored in your EasyCheckout account (with its products) is opened – enter the slug below.', 'checkando'),
                 'default' => 'woo_cart',
                 'options' => [
                     'woo_cart'    => __('WooCommerce-Warenkorb', 'checkando'),
@@ -120,7 +120,7 @@ class WC_Gateway_EasyCheckout extends \WC_Payment_Gateway {
             'checkout_slug' => [
                 'title' => __('Checkout Slug (optional)', 'checkando'),
                 'type' => 'text',
-                'description' => __('Nur für Standalone-Nutzung ohne WooCommerce. Im WooCommerce-Betrieb wird immer der WooCommerce-Warenkorb verarbeitet.', 'checkando'),
+                'description' => __('Only for standalone use without WooCommerce. With WooCommerce, the WooCommerce cart is always processed.', 'checkando'),
                 'default' => '',
                 'desc_tip' => true,
             ],
@@ -128,7 +128,7 @@ class WC_Gateway_EasyCheckout extends \WC_Payment_Gateway {
                 'title' => __('Express-Checkout', 'checkando'),
                 'type' => 'checkbox',
                 'label' => __('Express-Checkout-Button im Warenkorb anzeigen', 'checkando'),
-                'description' => __('Zeigt zusätzlich zum normalen Checkout einen Direkt-Button im Warenkorb, der Adresse und Zahlung in einem schnellen Schritt erfasst.', 'checkando'),
+                'description' => __('In addition to the normal checkout, shows a direct button in the cart that collects address and payment in one quick step.', 'checkando'),
                 'default' => 'yes',
                 'desc_tip' => true,
             ],
@@ -136,25 +136,25 @@ class WC_Gateway_EasyCheckout extends \WC_Payment_Gateway {
                 'title' => __('Sofort kaufen', 'checkando'),
                 'type' => 'checkbox',
                 'label' => __('„Sofort kaufen"-Button auf Produktseiten anzeigen', 'checkando'),
-                'description' => __('Zeigt auf jeder Produktseite unter „In den Warenkorb" einen Direkt-Kauf-Button, der sofort zur EasyCheckout-Kasse führt.', 'checkando'),
+                'description' => __('Shows a buy-now button below “Add to cart” on every product page that leads straight to the EasyCheckout checkout.', 'checkando'),
                 'default' => 'yes',
                 'desc_tip' => true,
             ],
             'replace_checkout' => [
                 'title' => __('WooCommerce-Kasse ersetzen', 'checkando'),
                 'type' => 'checkbox',
-                'label' => __('Die WooCommerce-Kasse vollständig durch die EasyCheckout-Kasse ersetzen', 'checkando'),
-                'description' => __('Beim Aufruf der Kasse wird der Warenkorb direkt an die EasyCheckout-Kasse übergeben (Adresse + Zahlung dort). Die Standard-WooCommerce-Kasse wird übersprungen.', 'checkando'),
+                'label' => __('Replace the WooCommerce checkout entirely with the EasyCheckout checkout', 'checkando'),
+                'description' => __('When the checkout is opened, the cart is passed directly to the EasyCheckout checkout (address + payment there). The standard WooCommerce checkout is skipped.', 'checkando'),
                 'default' => 'no',
                 'desc_tip' => true,
             ],
             'checkout_mode' => [
-                'title' => __('Darstellung der Kasse', 'checkando'),
+                'title' => __('Checkout display', 'checkando'),
                 'type' => 'select',
-                'description' => __('Wie die EasyCheckout-Kasse angezeigt wird, wenn sie die WooCommerce-Kasse ersetzt (oder bei „Sofort kaufen“).', 'checkando'),
+                'description' => __('How the EasyCheckout checkout is displayed when it replaces the WooCommerce checkout (or for “Buy now”).', 'checkando'),
                 'default' => 'inline',
                 'options' => [
-                    'inline'   => __('Nativ auf Ihrer Website (empfohlen) – kein iFrame, gleiche Domain', 'checkando'),
+                    'inline'   => __('Native on your website (recommended) – no iframe, same domain', 'checkando'),
                     'embedded' => __('Eingebettet (iFrame)', 'checkando'),
                     'extern'   => __('Weiterleitung zu easycheckout.ch', 'checkando'),
                 ],
@@ -163,7 +163,7 @@ class WC_Gateway_EasyCheckout extends \WC_Payment_Gateway {
             'brand_color' => [
                 'title' => __('Markenfarbe (Design)', 'checkando'),
                 'type' => 'text',
-                'description' => __('Primärfarbe der Kasse (Buttons/Akzente), z. B. #0891b2 oder #4F46E5. Gilt für die native WooCommerce-Kasse und /pay. Entwickler können sie auch per Filter easycheckout_checkout_color überschreiben.', 'checkando'),
+                'description' => __('Primary colour of the checkout (buttons/accents), e.g. #0891b2 or #4F46E5. Applies to the native WooCommerce checkout and /pay. Developers can also override it with the filter easycheckout_checkout_color.', 'checkando'),
                 'default' => '#4F46E5',
                 'placeholder' => '#4F46E5',
                 'desc_tip' => true,
@@ -219,7 +219,7 @@ class WC_Gateway_EasyCheckout extends \WC_Payment_Gateway {
         ?>
         <div id="easycheckout-payment-info">
             <p class="easycheckout-redirect-notice">
-                <?php esc_html_e('Nach dem Absenden der Bestellung wirst du sicher zu EasyCheckout weitergeleitet – dort wählst du deine Zahlungsart und bezahlst.', 'checkando'); ?>
+                <?php esc_html_e('After placing the order, you will be securely redirected to EasyCheckout – there you choose your payment method and pay.', 'checkando'); ?>
             </p>
 
             <?php if (!empty($labels)) : ?>
@@ -298,7 +298,7 @@ class WC_Gateway_EasyCheckout extends \WC_Payment_Gateway {
 
         if (empty($redirect_url)) {
             $this->log('No payment_url in payment session response', 'error');
-            wc_add_notice(__('Zahlung konnte nicht gestartet werden. Bitte versuche es erneut.', 'checkando'), 'error');
+            wc_add_notice(__('The payment could not be started. Please try again.', 'checkando'), 'error');
             return ['result' => 'failure'];
         }
 
@@ -434,7 +434,7 @@ class WC_Gateway_EasyCheckout extends \WC_Payment_Gateway {
         // instead of silently failing.
         return new \WP_Error(
             'easycheckout_refund_unsupported',
-            __('Rückerstattungen werden direkt im EasyCheckout-Konto durchgeführt (keine API verfügbar).', 'checkando')
+            __('Refunds are processed directly in the EasyCheckout account (no API available).', 'checkando')
         );
     }
 

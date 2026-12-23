@@ -42,7 +42,7 @@ class Admin {
         check_ajax_referer('easycheckout_admin', 'nonce');
 
         if (!current_user_can('manage_options')) {
-            wp_send_json_error(['message' => __('Keine Berechtigung.', 'checkando')]);
+            wp_send_json_error(['message' => __('Permission denied.', 'checkando')]);
         }
 
         $secret = Webhook_Setup::register();
@@ -80,7 +80,7 @@ class Admin {
         echo '<div class="notice notice-warning"><p>'
             . wp_kses_post(sprintf(
                 /* translators: %s: URL of the settings page */
-                __('EasyCheckout ist noch nicht verbunden. <a href="%s">Jetzt API-Schlüssel hinterlegen</a>.', 'checkando'),
+                __('EasyCheckout is not connected yet. <a href="%s">Add your API key now</a>.', 'checkando'),
                 esc_url($url)
             ))
             . '</p></div>';
@@ -243,7 +243,7 @@ class Admin {
                 'cleared' => __('Cache cleared!', 'checkando'),
                 'registering' => __('Registriere…', 'checkando'),
                 'failed' => __('Fehler', 'checkando'),
-                'registerError' => __('Fehler bei der Registrierung', 'checkando'),
+                'registerError' => __('Registration failed', 'checkando'),
             ],
             'webhookNonce' => wp_create_nonce('easycheckout_admin'),
         ]);
@@ -340,7 +340,7 @@ class Admin {
                                placeholder="<?php echo get_option('easycheckout_api_key') ? '••••••••' : ''; ?>"
                                autocomplete="off">
                         <p class="description">
-                            <?php esc_html_e('Optional. In der Regel nicht nötig: Verbinde dein Konto einfach über das Menü „EasyCheckout" → Anmelden — der Schlüssel wird dann automatisch erstellt. Dieses Feld ist nur für die manuelle Verbindung mit einem bestehenden API-Schlüssel (Format eck_live_… / eck_test_…).', 'checkando'); ?>
+                            <?php esc_html_e('Optional. Usually not needed: simply connect your account via the menu “EasyCheckout” → Sign in, and the key is created automatically. This field is only for connecting manually with an existing API key (format eck_live_… / eck_test_…).', 'checkando'); ?>
                         </p>
                     </td>
                 </tr>
@@ -467,7 +467,7 @@ class Admin {
         ?>
         <h2><?php esc_html_e('Design des eingebetteten Checkouts', 'checkando'); ?></h2>
         <p class="description">
-            <?php esc_html_e('Diese Einstellungen werden an die eingebettete Checkout-Seite übergeben (Farben, Eckenradius, Schriftart). Leere Felder = Standard des Checkouts. Pro Einbettung überschreibbar via Shortcode-Attribute, z. B. [easycheckout slug="x" primary="#ff0000" font="site"].', 'checkando'); ?>
+            <?php esc_html_e('These settings are passed to the embedded checkout page (colours, corner radius, font). Empty fields = checkout default. Can be overridden per embed via shortcode attributes, e.g. [easycheckout slug="x" primary="#ff0000" font="site"].', 'checkando'); ?>
         </p>
         <form method="post" action="options.php">
             <?php settings_fields('easycheckout_design'); ?>
@@ -501,10 +501,10 @@ class Admin {
                     <td>
                         <select name="easycheckout_design[font_source]" id="ec-font-source">
                             <option value="default" <?php selected($fs, 'default'); ?>><?php esc_html_e('Standard (Inter)', 'checkando'); ?></option>
-                            <option value="site" <?php selected($fs, 'site'); ?>><?php esc_html_e('Schriftart dieser Website übernehmen', 'checkando'); ?></option>
+                            <option value="site" <?php selected($fs, 'site'); ?>><?php esc_html_e('Use this website\'s font', 'checkando'); ?></option>
                             <option value="custom" <?php selected($fs, 'custom'); ?>><?php esc_html_e('Eigene (Google Font)', 'checkando'); ?></option>
                         </select>
-                        <p class="description"><?php esc_html_e('„Schriftart dieser Website übernehmen" liest die Font deiner Seite aus und wendet sie im Checkout an (passende Google-Font wird geladen).', 'checkando'); ?></p>
+                        <p class="description"><?php esc_html_e('“Use this website\'s font” reads the font of your site and applies it to the checkout (the matching Google Font is loaded).', 'checkando'); ?></p>
                     </td>
                 </tr>
                 <tr>
@@ -577,7 +577,7 @@ class Admin {
         </ul>
 
         <h3><?php esc_html_e('Automatische Registrierung', 'checkando'); ?></h3>
-        <p><?php esc_html_e('Registriert diese Webhook-URL direkt in deinem EasyCheckout-Konto (API-Key mit Scope webhooks:write nötig). Der Signing-Secret wird automatisch übernommen.', 'checkando'); ?></p>
+        <p><?php esc_html_e('Registers this webhook URL directly in your EasyCheckout account (requires an API key with the webhooks:write scope). The signing secret is applied automatically.', 'checkando'); ?></p>
         <p>
             <button type="button" class="button button-primary" id="ec-register-webhook"><?php esc_html_e('Webhook automatisch registrieren', 'checkando'); ?></button>
             <span id="ec-register-webhook-result" style="margin-left:10px;"></span>

@@ -63,7 +63,7 @@ class Checkouts_Page {
         <div class="wrap">
             <h1><?php esc_html_e('EasyCheckout — Checkout einbetten', 'checkando'); ?></h1>
             <p class="description">
-                <?php esc_html_e('Wähle einen deiner EasyCheckout-Checkouts und kopiere den Shortcode auf jede beliebige Seite. Käufer werden zur sicheren, gehosteten Bezahlseite weitergeleitet — ganz ohne WooCommerce.', 'checkando'); ?>
+                <?php esc_html_e('Choose one of your EasyCheckout checkouts and copy the shortcode to any page. Buyers are redirected to the secure, hosted payment page — no WooCommerce needed.', 'checkando'); ?>
             </p>
 
             <?php
@@ -93,7 +93,7 @@ class Checkouts_Page {
             ?>
 
             <h2 style="margin-top:2em;"><?php esc_html_e('Manuell per Slug einbetten', 'checkando'); ?></h2>
-            <p><?php esc_html_e('Du kannst einen Checkout auch direkt über seinen Slug einbetten, ohne ihn hier auszuwählen:', 'checkando'); ?></p>
+            <p><?php esc_html_e('You can also embed a checkout directly by its slug without selecting it here:', 'checkando'); ?></p>
             <code>[easycheckout slug="dein-slug"]</code>
         </div>
         <?php
@@ -165,7 +165,7 @@ class Checkouts_Page {
                 <?php
                 printf(
                     /* translators: %s: settings page URL */
-                    wp_kses_post(__('Bitte hinterlege zuerst deinen EasyCheckout-API-Schlüssel unter <a href="%s">Einstellungen → EasyCheckout</a>.', 'checkando')),
+                    wp_kses_post(__('Please add your EasyCheckout API key first under <a href="%s">Settings → EasyCheckout</a>.', 'checkando')),
                     esc_url($settings_url)
                 );
                 ?>
@@ -182,9 +182,9 @@ class Checkouts_Page {
     private function render_api_error($error) {
         ?>
         <div class="notice notice-error inline" style="margin-top:1em;">
-            <p><strong><?php esc_html_e('Checkouts konnten nicht geladen werden:', 'checkando'); ?></strong>
+            <p><strong><?php esc_html_e('Checkouts could not be loaded:', 'checkando'); ?></strong>
                <?php echo esc_html($error->get_error_message()); ?></p>
-            <p><?php esc_html_e('Dein API-Schlüssel hat möglicherweise keine Dashboard-Leserechte (checkouts:read). Du kannst Checkouts trotzdem manuell per Slug einbetten:', 'checkando'); ?></p>
+            <p><?php esc_html_e('Your API key may not have dashboard read access (checkouts:read). You can still embed checkouts manually by slug:', 'checkando'); ?></p>
             <p><code>[easycheckout slug="dein-slug"]</code></p>
         </div>
         <?php
@@ -201,7 +201,7 @@ class Checkouts_Page {
                 <?php
                 printf(
                     /* translators: %s: EasyCheckout dashboard URL */
-                    wp_kses_post(__('Noch keine Checkouts vorhanden. Erstelle einen in deinem <a href="%s" target="_blank" rel="noopener">EasyCheckout-Konto</a> und lade diese Seite neu.', 'checkando')),
+                    wp_kses_post(__('No checkouts yet. Create one in your <a href="%s" target="_blank" rel="noopener">EasyCheckout account</a> and reload this page.', 'checkando')),
                     esc_url($dashboard)
                 );
                 ?>
