@@ -82,7 +82,7 @@ class WC_Express {
             'nonce'   => wp_create_nonce('easycheckout_express'),
             'i18n'    => [
                 'processing' => __('Einen Moment …', 'checkando'),
-                'error'      => __('Express-Checkout konnte nicht gestartet werden. Bitte erneut versuchen.', 'checkando'),
+                'error'      => __('Express checkout could not be started. Please try again.', 'checkando'),
             ],
         ]);
     }
@@ -108,7 +108,7 @@ class WC_Express {
             </button>
             <?php endif; ?>
             <p class="easycheckout-express-hint" style="margin:6px 0 0;font-size:12px;color:#666;text-align:center;">
-                <?php esc_html_e('Schnell bezahlen – Adresse und Zahlung in einem Schritt.', 'checkando'); ?>
+                <?php esc_html_e('Pay fast – address and payment in one step.', 'checkando'); ?>
             </p>
         </div>
         <?php
@@ -122,7 +122,7 @@ class WC_Express {
         check_ajax_referer('easycheckout_express', 'nonce');
 
         if (!function_exists('WC') || WC()->cart === null || WC()->cart->is_empty()) {
-            wp_send_json_error(['message' => __('Der Warenkorb ist leer.', 'checkando')]);
+            wp_send_json_error(['message' => __('Your cart is empty.', 'checkando')]);
         }
 
         // Totals frisch berechnen, damit Positionen/Versand/Gutscheine stimmen.
@@ -132,11 +132,11 @@ class WC_Express {
             $order = WC_Cart_Order::from_cart('easycheckout_express');
         } catch (\Exception $e) {
             $this->log('Express order creation failed: ' . $e->getMessage(), 'error');
-            wp_send_json_error(['message' => __('Bestellung konnte nicht erstellt werden.', 'checkando')]);
+            wp_send_json_error(['message' => __('The order could not be created.', 'checkando')]);
         }
 
         if (!$order) {
-            wp_send_json_error(['message' => __('Bestellung konnte nicht erstellt werden.', 'checkando')]);
+            wp_send_json_error(['message' => __('The order could not be created.', 'checkando')]);
         }
 
         $order_id = $order->get_id();
@@ -162,7 +162,7 @@ class WC_Express {
         if (is_wp_error($response)) {
             $this->log('Express payment session failed: ' . $response->get_error_message(), 'error');
             // Bestellung nicht als Leiche zuruecklassen.
-            $order->update_status('failed', __('EasyCheckout payment session konnte nicht erstellt werden.', 'checkando'));
+            $order->update_status('failed', __('The EasyCheckout payment session could not be created.', 'checkando'));
             wp_send_json_error(['message' => $response->get_error_message()]);
         }
 
@@ -171,8 +171,8 @@ class WC_Express {
         $ec_order_id  = $data['order_id'] ?? '';
 
         if (empty($redirect_url)) {
-            $order->update_status('failed', __('Keine Bezahl-URL von EasyCheckout erhalten.', 'checkando'));
-            wp_send_json_error(['message' => __('Zahlung konnte nicht gestartet werden.', 'checkando')]);
+            $order->update_status('failed', __('No payment URL received from EasyCheckout.', 'checkando'));
+            wp_send_json_error(['message' => __('The payment could not be started.', 'checkando')]);
         }
 
         // EC-Order-ID fuer Webhook-Matching hinterlegen.

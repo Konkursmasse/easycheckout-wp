@@ -27,7 +27,7 @@ class Native_Dashboard {
      */
     private function sections() {
         return [
-            'easycheckout'  => [__('Übersicht', 'checkando'), 'overview'],
+            'easycheckout'  => [__('Overview', 'checkando'), 'overview'],
             'ec-checkouts'  => [__('Checkouts', 'checkando'), 'checkouts'],
             'ec-embed'      => [__('Einbindung', 'checkando'), 'embed'],
             'ec-orders'     => [__('Bestellungen', 'checkando'), 'orders'],
@@ -480,11 +480,11 @@ class Native_Dashboard {
      */
     public function ajax_place_order() {
         if (!check_ajax_referer('easycheckout_front', 'nonce', false)) {
-            wp_send_json_error(['message' => __('Ungültige Anfrage.', 'checkando')], 400);
+            wp_send_json_error(['message' => __('Invalid request.', 'checkando')], 400);
         }
         $slug = isset($_POST['slug']) ? sanitize_title(wp_unslash($_POST['slug'])) : '';
         $checkout = self::get_local_checkout_by_slug($slug);
-        if (!$checkout) { wp_send_json_error(['message' => __('Checkout nicht gefunden.', 'checkando')], 404); }
+        if (!$checkout) { wp_send_json_error(['message' => __('Checkout not found.', 'checkando')], 404); }
 
         // Fulfillment-Modus: 'delivery' nur, wenn der Checkout Lieferung anbietet,
         // sonst Abholung (= Standardpreis, keine Liefergebuehr). SERVER entscheidet.
@@ -517,7 +517,7 @@ class Native_Dashboard {
                 if (!$match) {
                     wp_send_json_error(['message' => sprintf(
                         /* translators: 1: option group name, 2: product name */
-                        __('Bitte eine Auswahl für „%1$s" bei „%2$s" treffen.', 'checkando'),
+                        __('Please make a selection for “%1$s” in “%2$s”.', 'checkando'),
                         $g['name'],
                         $p['name']
                     )], 400);
@@ -542,7 +542,7 @@ class Native_Dashboard {
                 if (!empty($f['required']) && $empty) {
                     wp_send_json_error(['message' => sprintf(
                         /* translators: 1: field label, 2: product name */
-                        __('Bitte „%1$s" bei „%2$s" ausfüllen.', 'checkando'),
+                        __('Please fill in “%1$s” in “%2$s”.', 'checkando'),
                         $f['label'],
                         $p['name']
                     )], 400);
@@ -565,13 +565,13 @@ class Native_Dashboard {
             if ($lineFee) { $line['deliveryFee'] = $lineFee; }
             $lines[] = $line;
         }
-        if (!$lines) { wp_send_json_error(['message' => __('Warenkorb ist leer.', 'checkando')], 400); }
+        if (!$lines) { wp_send_json_error(['message' => __('The cart is empty.', 'checkando')], 400); }
         $deliveryFeeTotal = round($deliveryFeeTotal, 2);
         $total = round($subtotal + $deliveryFeeTotal, 2);
 
         $email = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
         $name  = isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '';
-        if (!$name || !is_email($email)) { wp_send_json_error(['message' => __('Bitte Name und gültige E-Mail angeben.', 'checkando')], 400); }
+        if (!$name || !is_email($email)) { wp_send_json_error(['message' => __('Please enter your name and a valid email address.', 'checkando')], 400); }
 
         $company    = isset($_POST['company']) ? sanitize_text_field(wp_unslash($_POST['company'])) : '';
         $phone      = isset($_POST['phone']) ? sanitize_text_field(wp_unslash($_POST['phone'])) : '';
@@ -580,7 +580,7 @@ class Native_Dashboard {
         $billing    = self::sanitize_address(easycheckout_post_json('billing'));
         $delivery   = $sameAddr ? $billing : self::sanitize_address(easycheckout_post_json('delivery'));
         if (!$billing['street'] || !$billing['postalCode'] || !$billing['city']) {
-            wp_send_json_error(['message' => __('Bitte vollständige Rechnungsadresse angeben.', 'checkando')], 400);
+            wp_send_json_error(['message' => __('Please enter a complete billing address.', 'checkando')], 400);
         }
 
         $ref = 'EC-' . strtoupper(wp_generate_password(6, false, false));
@@ -688,7 +688,7 @@ class Native_Dashboard {
                 ? strtr($tpl['subject'], $tokens)
                 : sprintf(
                     /* translators: %s: order reference */
-                    __('Bestellbestätigung %s', 'checkando'),
+                    __('Order confirmation %s', 'checkando'),
                     $ref
                 );
             $body = !empty($tpl['body']) ? strtr($tpl['body'], $tokens) : $defaultBody;
@@ -742,7 +742,7 @@ class Native_Dashboard {
 
     private function guard() {
         if (!check_ajax_referer('easycheckout_native', 'nonce', false) || !current_user_can('manage_options')) {
-            wp_send_json_error(['message' => __('Nicht erlaubt.', 'checkando')], 403);
+            wp_send_json_error(['message' => __('Not allowed.', 'checkando')], 403);
         }
     }
 
@@ -785,7 +785,7 @@ class Native_Dashboard {
     public function ajax_activate_gateway() {
         $this->guard();
         if (!$this->api->is_authenticated()) {
-            wp_send_json_error(['message' => __('Bitte zuerst mit deinem EasyCheckout-Konto anmelden.', 'checkando')]);
+            wp_send_json_error(['message' => __('Please sign in with your EasyCheckout account first.', 'checkando')]);
         }
 
         $result = $this->provision_gateway_key();
@@ -807,17 +807,17 @@ class Native_Dashboard {
      */
     public function provision_gateway_key() {
         if (!$this->api->is_authenticated()) {
-            return new \WP_Error('ec_not_authenticated', __('Nicht mit EasyCheckout verbunden.', 'checkando'));
+            return new \WP_Error('ec_not_authenticated', __('Not connected to EasyCheckout.', 'checkando'));
         }
 
         // 1) Gateway-Key erzeugen (JWT-authentifiziert).
         $r = $this->api->request('POST', '/api/auth/gateway-key', []);
         if (is_wp_error($r)) { return $r; }
         if (($r['status'] ?? 0) >= 400) {
-            return new \WP_Error('ec_gateway_key', $r['body']['error'] ?? __('Gateway-Key konnte nicht erstellt werden.', 'checkando'));
+            return new \WP_Error('ec_gateway_key', $r['body']['error'] ?? __('The gateway key could not be created.', 'checkando'));
         }
         $key = $r['body']['apiKey'] ?? '';
-        if (!$key) { return new \WP_Error('ec_gateway_key', __('Kein Key erhalten.', 'checkando')); }
+        if (!$key) { return new \WP_Error('ec_gateway_key', __('No key received.', 'checkando')); }
         $keyType = $r['body']['keyType'] ?? 'live';
 
         // 2) Verschluesselt speichern (Gateway/API_Client nutzen genau diesen Key).
@@ -892,11 +892,11 @@ class Native_Dashboard {
         }
         $url = admin_url('admin.php?page=' . $this->page_slug);
         if ($this->api->is_authenticated()) {
-            $msg = __('EasyCheckout ist verbunden, aber das WooCommerce-Gateway ist noch nicht aktiviert. „Sofort kaufen", der Kassen-Ersatz und die Bezahlung sind deshalb inaktiv.', 'checkando');
+            $msg = __('EasyCheckout is connected, but the WooCommerce gateway is not enabled yet. “Buy now”, the checkout replacement and payments are therefore inactive.', 'checkando');
             $btn = __('Gateway jetzt aktivieren', 'checkando');
         } else {
-            $msg = __('EasyCheckout ist als Zahlart aktiviert, aber nicht mit deinem Konto verbunden. „Sofort kaufen", der Kassen-Ersatz und die Bezahlung sind deshalb inaktiv.', 'checkando');
-            $btn = __('Mit EasyCheckout verbinden', 'checkando');
+            $msg = __('EasyCheckout is enabled as a payment method but not connected to your account. “Buy now”, the checkout replacement and payments are therefore inactive.', 'checkando');
+            $btn = __('Connect to EasyCheckout', 'checkando');
         }
         printf(
             '<div class="notice notice-warning is-dismissible"><p><strong>EasyCheckout:</strong> %s</p><p><a class="button button-primary" href="%s">%s</a></p></div>',
@@ -969,7 +969,7 @@ class Native_Dashboard {
             // Dateityp aus dem Inhalt bestimmen, nicht aus der Angabe des Browsers.
             $check = wp_check_filetype_and_ext($f['tmp_name'], $name);
             if (empty($check['type'])) {
-                wp_send_json_error(['message' => __('Dateityp nicht erlaubt.', 'checkando')], 400);
+                wp_send_json_error(['message' => __('File type not allowed.', 'checkando')], 400);
             }
             $files[sanitize_key($field)] = [
                 'name' => $check['proper_filename'] ? sanitize_file_name($check['proper_filename']) : $name,

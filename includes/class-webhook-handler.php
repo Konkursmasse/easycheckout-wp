@@ -505,7 +505,7 @@ class Webhook_Handler {
 
         $wc_order->add_order_note(sprintf(
             /* translators: %s: transaction/order id */
-            __('Zahlung via EasyCheckout bestätigt (Referenz: %s).', 'checkando'),
+            __('Payment confirmed via EasyCheckout (reference: %s).', 'checkando'),
             $transaction_id
         ));
 
@@ -654,7 +654,7 @@ class Webhook_Handler {
 
         $refund = wc_create_refund([
             'amount' => $amount,
-            'reason' => $data['refundReason'] ?? __('Rückerstattung via EasyCheckout', 'checkando'),
+            'reason' => $data['refundReason'] ?? __('Refund via EasyCheckout', 'checkando'),
             'order_id' => $order_id,
             'refund_payment' => false, // Erstattung erfolgte bereits über EasyCheckout/Stripe.
         ]);
@@ -666,7 +666,7 @@ class Webhook_Handler {
 
         $order->add_order_note(sprintf(
             /* translators: %s: refunded amount */
-            __('Rückerstattung von %s via EasyCheckout verbucht.', 'checkando'),
+            __('Refund of %s recorded via EasyCheckout.', 'checkando'),
             wc_price($amount, ['currency' => $order->get_currency()])
         ));
 

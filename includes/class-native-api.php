@@ -119,7 +119,7 @@ class Native_API {
     public function request($method, $path, $data = null, $opts = []) {
         $token = $this->get_token();
         if (!$token) {
-            return new \WP_Error('ec_not_authenticated', __('Nicht angemeldet.', 'checkando'), ['status' => 401]);
+            return new \WP_Error('ec_not_authenticated', __('Not signed in.', 'checkando'), ['status' => 401]);
         }
 
         $args = [
@@ -172,7 +172,7 @@ class Native_API {
     public function upload($method, $path, $files, $fields = []) {
         $token = $this->get_token();
         if (!$token) {
-            return new \WP_Error('ec_not_authenticated', __('Nicht angemeldet.', 'checkando'), ['status' => 401]);
+            return new \WP_Error('ec_not_authenticated', __('Not signed in.', 'checkando'), ['status' => 401]);
         }
 
         $boundary = wp_generate_password(24, false);

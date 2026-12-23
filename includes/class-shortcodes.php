@@ -420,10 +420,10 @@ class Shortcodes {
                 if (!empty($remote_slug)) {
                     return $remote_slug;
                 }
-                return new \WP_Error('ec_no_slug', __('Diesem Checkout ist kein EasyCheckout-Slug zugeordnet.', 'checkando'));
+                return new \WP_Error('ec_no_slug', __('No EasyCheckout slug is assigned to this checkout.', 'checkando'));
             }
         }
-        return new \WP_Error('ec_missing_checkout', __('Bitte gib einen Checkout-Slug an: [easycheckout slug="dein-slug"].', 'checkando'));
+        return new \WP_Error('ec_missing_checkout', __('Please specify a checkout slug: [easycheckout slug="your-slug"].', 'checkando'));
     }
 
     /**
@@ -575,7 +575,7 @@ class Shortcodes {
         }
 
         if (!$product) {
-            return $this->error_for_admin(new \WP_Error('ec_product_not_found', __('Produkt nicht gefunden.', 'checkando')));
+            return $this->error_for_admin(new \WP_Error('ec_product_not_found', __('Product not found.', 'checkando')));
         }
 
         wp_enqueue_style('easycheckout-checkout');
@@ -630,14 +630,14 @@ class Shortcodes {
                 if (empty($remote_slug)) {
                     return new \WP_Error(
                         'ec_no_slug',
-                        __('Diesem Checkout ist kein EasyCheckout-Slug zugeordnet. Trage den Slug aus deinem EasyCheckout-Konto ein.', 'checkando')
+                        __('No EasyCheckout slug is assigned to this checkout. Enter the slug from your EasyCheckout account.', 'checkando')
                     );
                 }
                 return $this->fetch_remote_checkout($remote_slug);
             }
         }
 
-        return new \WP_Error('ec_missing_checkout', __('Bitte gib einen Checkout-Slug an: [easycheckout slug="dein-slug"].', 'checkando'));
+        return new \WP_Error('ec_missing_checkout', __('Please specify a checkout slug: [easycheckout slug="your-slug"].', 'checkando'));
     }
 
     /**
@@ -657,7 +657,7 @@ class Shortcodes {
         $c = isset($response['checkout']) && is_array($response['checkout']) ? $response['checkout'] : $response;
 
         if (empty($c) || empty($c['slug'])) {
-            return new \WP_Error('ec_invalid_checkout', __('Checkout nicht gefunden.', 'checkando'));
+            return new \WP_Error('ec_invalid_checkout', __('Checkout not found.', 'checkando'));
         }
 
         $products = [];

@@ -4,7 +4,7 @@ Tags: checkout, payment links, woocommerce, digital products, event tickets
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.98
+Stable tag: 1.0.99
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -157,6 +157,10 @@ Only if you enable it. The "Powered by easyCheckout" note at the bottom of the c
 5. Product page with the "Buy now" button in the shop design.
 
 == Changelog ==
+
+= 1.0.99 =
+* All source texts are now in English, so the plugin can be translated on translate.wordpress.org. Existing German, French and Italian translations stay as they are.
+* Three texts that had changed in the code are translated again.
 
 = 1.0.98 =
 * German translation included (formal "Sie"): de_DE, de_DE_formal, de_AT, de_CH, de_CH_informal. French (fr_FR, fr_CH, fr_BE, fr_CA) and Italian are now included in the WordPress.org version as well.

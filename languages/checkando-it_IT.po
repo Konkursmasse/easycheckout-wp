@@ -1,1082 +1,1366 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Checkando\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/checkando\n"
+"POT-Creation-Date: 2026-12-23 08:52+0000\n"
+"Language: it_IT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Language: it_IT\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: checkando\n"
 
+#: checkout-builder/class-checkout-cpt.php:53 includes/class-native-dashboard.php:31
 msgid "Checkouts"
 msgstr "Pagamenti"
 
+#: checkout-builder/class-checkout-cpt.php:54 includes/class-shortcodes.php:141 includes/class-shortcodes.php:179 woocommerce/class-wc-native-cart.php:81
 msgid "Checkout"
 msgstr "Pagamento"
 
+#: checkout-builder/class-checkout-cpt.php:55
 msgid "Add New"
 msgstr "Aggiungi"
 
+#: checkout-builder/class-checkout-cpt.php:56
 msgid "Add New Checkout"
 msgstr "Aggiungi pagamento"
 
+#: checkout-builder/class-checkout-cpt.php:57
 msgid "Edit Checkout"
 msgstr "Modifica pagamento"
 
+#: checkout-builder/class-checkout-cpt.php:58
 msgid "New Checkout"
 msgstr "Nuovo pagamento"
 
+#: checkout-builder/class-checkout-cpt.php:59 checkout-builder/class-checkout-cpt.php:580
 msgid "View Checkout"
 msgstr "Visualizza pagamento"
 
+#: checkout-builder/class-checkout-cpt.php:60
 msgid "Search Checkouts"
 msgstr "Cerca pagamenti"
 
+#: checkout-builder/class-checkout-cpt.php:61
 msgid "No checkouts found"
 msgstr "Nessun pagamento trovato"
 
+#: checkout-builder/class-checkout-cpt.php:62
 msgid "No checkouts found in trash"
 msgstr "Nessun pagamento nel cestino"
 
+#: checkout-builder/class-checkout-cpt.php:63 checkout-builder/class-checkout-editor.php:131 includes/class-easycheckout.php:179 includes/class-easycheckout.php:180 includes/class-native-dashboard.php:93 includes/class-native-dashboard.php:94 includes/class-wc-settings-tab.php:41 woocommerce/class-wc-buynow.php:128 woocommerce/class-wc-cart-order.php:79 woocommerce/class-wc-gateway.php:44
 msgid "EasyCheckout"
 msgstr "EasyCheckout"
 
+#: checkout-builder/class-checkout-cpt.php:173
 msgid "Checkout Settings"
 msgstr "Impostazioni del pagamento"
 
+#: checkout-builder/class-checkout-cpt.php:182 checkout-builder/class-checkout-cpt.php:544
 msgid "Products"
 msgstr "Prodotti"
 
+#: checkout-builder/class-checkout-cpt.php:191 checkout-builder/class-checkout-cpt.php:543 includes/class-checkouts-page.php:116
 msgid "Shortcode"
 msgstr "Shortcode"
 
+#: checkout-builder/class-checkout-cpt.php:200 includes/class-admin.php:283 includes/class-wc-settings-tab.php:48
 msgid "Design"
 msgstr "Design"
 
+#: checkout-builder/class-checkout-cpt.php:228 checkout-builder/class-checkout-editor.php:135
 msgid "Checkout Slug"
 msgstr "Slug del pagamento"
 
-msgid "Slug des Checkouts aus deinem EasyCheckout-Konto. Produkte und Design werden von dort übernommen; der Button leitet auf die gehostete Bezahlseite (/c/{slug}). Einbetten z. B. mit [easycheckout slug=\"dein-slug\"]."
+#: checkout-builder/class-checkout-cpt.php:233
+msgid "Slug of the checkout in your EasyCheckout account. Products and design are taken from there; the button leads to the hosted payment page (/c/{slug}). Embed it e.g. with [easycheckout slug=\"your-slug\"]."
 msgstr "Slug del pagamento dal tuo account EasyCheckout. Prodotti e design vengono ripresi da lì; il pulsante reindirizza alla pagina di pagamento ospitata (/c/{slug}). Integrazione ad es. con [easycheckout slug=\"tuo-slug\"]."
 
+#: checkout-builder/class-checkout-cpt.php:238 checkout-builder/class-checkout-cpt.php:398 woocommerce/class-wc-gateway.php:103
 msgid "Description"
 msgstr "Descrizione"
 
+#: checkout-builder/class-checkout-cpt.php:244
 msgid "Currency"
 msgstr "Valuta"
 
+#: checkout-builder/class-checkout-cpt.php:254
+#, php-format
 msgid "VAT Rate (%)"
 msgstr "Aliquota IVA (%)"
 
+#: checkout-builder/class-checkout-cpt.php:258
 msgid "Leave at 0 for no VAT."
 msgstr "Lascia a 0 per nessuna IVA."
 
+#: checkout-builder/class-checkout-cpt.php:262 includes/class-admin.php:273 woocommerce/class-wc-gateway.php:172
 msgid "Payment Methods"
 msgstr "Metodi di pagamento"
 
+#: checkout-builder/class-checkout-cpt.php:267 woocommerce/class-wc-gateway.php:177
 msgid "Credit/Debit Cards"
 msgstr "Carte di credito/debito"
 
+#: checkout-builder/class-checkout-cpt.php:272 includes/class-admin.php:417 woocommerce/class-wc-blocks.php:171 woocommerce/class-wc-gateway.php:178 woocommerce/class-wc-gateway.php:246
 msgid "TWINT"
 msgstr "TWINT"
 
+#: checkout-builder/class-checkout-cpt.php:277 woocommerce/class-wc-gateway.php:179 woocommerce/class-wc-gateway.php:247
 msgid "Bank Transfer (QR-Bill)"
 msgstr "Bonifico bancario (QR-fattura)"
 
+#: checkout-builder/class-checkout-cpt.php:282
 msgid "Success URL"
 msgstr "URL di successo"
 
+#: checkout-builder/class-checkout-cpt.php:286
 msgid "Redirect URL after successful payment."
 msgstr "URL di reindirizzamento dopo un pagamento riuscito."
 
+#: checkout-builder/class-checkout-cpt.php:290
 msgid "Cancel URL"
 msgstr "URL di annullamento"
 
+#: checkout-builder/class-checkout-cpt.php:297
 msgid "Terms URL"
 msgstr "URL delle condizioni"
 
+#: checkout-builder/class-checkout-cpt.php:304
 msgid "Email Notifications"
 msgstr "Notifiche e-mail"
 
+#: checkout-builder/class-checkout-cpt.php:309
 msgid "Send email notifications for orders"
 msgstr "Invia notifiche e-mail per gli ordini"
 
-msgid "Hinweis: Produkte werden in deinem EasyCheckout-Konto verwaltet und beim Einbetten automatisch aus dem Checkout (per Slug oben) geladen. Diese lokale Liste ist nur ein optionaler Fallback und wird nicht ins EasyCheckout-Konto synchronisiert."
+#: checkout-builder/class-checkout-cpt.php:326
+msgid "Note: Products are managed in your EasyCheckout account and loaded automatically from the checkout (via the slug above) when embedded. This local list is only an optional fallback and is not synced to your EasyCheckout account."
 msgstr "Nota: i prodotti sono gestiti nel tuo account EasyCheckout e caricati automaticamente dal pagamento (tramite lo slug qui sopra) durante l’integrazione. Questo elenco locale è solo un ripiego facoltativo e non viene sincronizzato con l’account EasyCheckout."
 
+#: checkout-builder/class-checkout-cpt.php:336
 msgid "Add Product"
 msgstr "Aggiungi prodotto"
 
+#: checkout-builder/class-checkout-cpt.php:372
+#, php-format
 msgid "Product #%s"
 msgstr "Prodotto n. %s"
 
+#: checkout-builder/class-checkout-cpt.php:374
 msgid "Remove"
 msgstr "Rimuovi"
 
+#: checkout-builder/class-checkout-cpt.php:378 includes/class-checkouts-page.php:112
 msgid "Name"
 msgstr "Nome"
 
+#: checkout-builder/class-checkout-cpt.php:383
 msgid "Price"
 msgstr "Prezzo"
 
+#: checkout-builder/class-checkout-cpt.php:388
 msgid "SKU"
 msgstr "SKU"
 
+#: checkout-builder/class-checkout-cpt.php:393
 msgid "Max Quantity"
 msgstr "Quantità max."
 
+#: checkout-builder/class-checkout-cpt.php:402
 msgid "Image URL"
 msgstr "URL dell’immagine"
 
+#: checkout-builder/class-checkout-cpt.php:418
 msgid "Publish the checkout to get the shortcode."
 msgstr "Pubblica il pagamento per ottenere lo shortcode."
 
+#: checkout-builder/class-checkout-cpt.php:422
 msgid "Copy this shortcode to embed the checkout:"
 msgstr "Copia questo shortcode per integrare il pagamento:"
 
+#: checkout-builder/class-checkout-cpt.php:425
 msgid "Or use the direct URL:"
 msgstr "Oppure usa l’URL diretto:"
 
+#: checkout-builder/class-checkout-cpt.php:440
 msgid "Logo URL"
 msgstr "URL del logo"
 
+#: checkout-builder/class-checkout-cpt.php:444
 msgid "Primary Color"
 msgstr "Colore primario"
 
+#: checkout-builder/class-checkout-editor.php:132
 msgid "Embed an EasyCheckout payment form."
 msgstr "Integra un modulo di pagamento EasyCheckout."
 
+#: checkout-builder/class-checkout-editor.php:133
 msgid "Select Checkout"
 msgstr "Seleziona pagamento"
 
+#: checkout-builder/class-checkout-editor.php:134
 msgid "Checkout ID"
 msgstr "ID del pagamento"
 
+#: checkout-builder/class-checkout-editor.php:136
 msgid "Theme"
 msgstr "Tema"
 
+#: checkout-builder/class-checkout-editor.php:137
 msgid "Light"
 msgstr "Chiaro"
 
+#: checkout-builder/class-checkout-editor.php:138
 msgid "Dark"
 msgstr "Scuro"
 
+#: checkout-builder/class-checkout-editor.php:139
 msgid "Show Header"
 msgstr "Mostra intestazione"
 
+#: checkout-builder/class-checkout-editor.php:140
 msgid "Button Text"
 msgstr "Testo del pulsante"
 
+#: checkout-builder/class-checkout-editor.php:141
 msgid "EasyCheckout Button"
 msgstr "Pulsante EasyCheckout"
 
+#: checkout-builder/class-checkout-editor.php:142
 msgid "Add a payment button."
 msgstr "Aggiungi un pulsante di pagamento."
 
+#: checkout-builder/class-checkout-editor.php:143
 msgid "Product ID"
 msgstr "ID del prodotto"
 
+#: checkout-builder/class-checkout-editor.php:144
 msgid "No checkouts found. Create one first."
 msgstr "Nessun pagamento trovato. Creane prima uno."
 
+#: checkout-builder/class-checkout-editor.php:145
 msgid "Preview"
 msgstr "Anteprima"
 
+#: checkout-builder/class-checkout-editor.php:165 checkout-builder/class-checkout-editor.php:206
 msgid "Please select a checkout in the block settings."
 msgstr "Seleziona un pagamento nelle impostazioni del blocco."
 
+#: checkout-builder/class-checkout-editor.php:200
 msgid "Buy Now"
 msgstr "Acquista ora"
 
-msgid "Decrease quantity"
-msgstr "Diminuisci quantità"
-
-msgid "Quantity"
-msgstr "Quantità"
-
-msgid "Increase quantity"
-msgstr "Aumenta quantità"
-
-msgid "Your Information"
-msgstr "I tuoi dati"
-
-msgid "Email"
-msgstr "E-mail"
-
-msgid "Full Name"
-msgstr "Nome completo"
-
-msgid "Payment Method"
-msgstr "Metodo di pagamento"
-
-msgid "You will be redirected to the TWINT app to complete your payment."
-msgstr "Verrai reindirizzato all’app TWINT per completare il pagamento."
-
-msgid "A QR-Bill will be generated for you to complete payment via bank transfer."
-msgstr "Verrà generata una QR-fattura per completare il pagamento tramite bonifico bancario."
-
-msgid "Subtotal"
-msgstr "Subtotale"
-
-msgid "VAT (%s%%)"
-msgstr "IVA (%s%%)"
-
-msgid "Total"
-msgstr "Totale"
-
-msgid "I agree to the %s"
-msgstr "Accetto le %s"
-
-msgid "Terms and Conditions"
-msgstr "Condizioni generali"
-
-msgid "Pay Now"
-msgstr "Paga ora"
-
-msgid "Processing..."
-msgstr "Elaborazione…"
-
-msgid "Secured by"
-msgstr "Protetto da"
-
-msgid "Credit/Debit Card"
-msgstr "Carta di credito/debito"
-
-msgid "Bank Transfer"
-msgstr "Bonifico bancario"
-
+#: easycheckout.php:213
 msgid "Settings"
 msgstr "Impostazioni"
 
-msgid "Keine Berechtigung."
+#: includes/class-admin.php:45
+msgid "Permission denied."
 msgstr "Autorizzazione negata."
 
-msgid "Bitte zuerst den API-Schlüssel speichern."
-msgstr "Salva prima la chiave API."
-
+#: includes/class-admin.php:54
 msgid "Webhook registriert."
 msgstr "Webhook registrato."
 
-msgid "EasyCheckout ist noch nicht verbunden. <a href=\"%s\">Jetzt API-Schlüssel hinterlegen</a>."
+#: includes/class-admin.php:83
+#, php-format
+msgid "EasyCheckout is not connected yet. <a href=\"%s\">Add your API key now</a>."
 msgstr "EasyCheckout non è ancora collegato. <a href=\"%s\">Inserisci ora la chiave API</a>."
 
+#: includes/class-admin.php:94
 msgid "EasyCheckout Settings"
 msgstr "Impostazioni EasyCheckout"
 
+#: includes/class-admin.php:95
 msgid "EasyCheckout Einstellungen"
 msgstr "Impostazioni EasyCheckout"
 
+#: includes/class-admin.php:239
 msgid "Testing..."
 msgstr "Test in corso…"
 
+#: includes/class-admin.php:240 includes/class-admin.php:705
 msgid "Connection successful!"
 msgstr "Connessione riuscita!"
 
+#: includes/class-admin.php:241
 msgid "Connection failed:"
 msgstr "Connessione non riuscita:"
 
+#: includes/class-admin.php:242
 msgid "Clearing..."
 msgstr "Cancellazione…"
 
+#: includes/class-admin.php:243 includes/class-admin.php:721
 msgid "Cache cleared!"
 msgstr "Cache svuotata!"
 
-msgid "Connection"
-msgstr "Connessione"
-
-msgid "WooCommerce"
-msgstr "WooCommerce"
-
-msgid "Webhooks"
-msgstr "Webhook"
-
-msgid "Logs"
-msgstr "Registri"
-
-msgid "API Key"
-msgstr "Chiave API"
-
-msgid "Optional. In der Regel nicht nötig: Verbinde dein Konto einfach über das Menü „EasyCheckout\" → Anmelden — der Schlüssel wird dann automatisch erstellt. Dieses Feld ist nur für die manuelle Verbindung mit einem bestehenden API-Schlüssel (Format eck_live_… / eck_test_…)."
-msgstr "Facoltativo. In genere non necessario: collega il tuo account tramite il menu « EasyCheckout » → Accedi — la chiave viene creata automaticamente. Questo campo serve solo per la connessione manuale con una chiave API esistente (formato eck_live_… / eck_test_…)."
-
-msgid "API URL"
-msgstr "URL dell’API"
-
-msgid "EasyCheckout API URL. Only change this for development."
-msgstr "URL dell’API EasyCheckout. Modificalo solo per lo sviluppo."
-
-msgid "Test Mode"
-msgstr "Modalità test"
-
-msgid "Enable test mode (no real payments will be processed)"
-msgstr "Attiva la modalità test (nessun pagamento reale verrà elaborato)"
-
-msgid "Save Settings"
-msgstr "Salva impostazioni"
-
-msgid "Test Connection"
-msgstr "Prova connessione"
-
-msgid "Enabled Payment Methods"
-msgstr "Metodi di pagamento attivi"
-
-msgid "Kredit-/Debitkarten"
-msgstr "Carte di credito/debito"
-
-msgid "Bank Transfer (Swiss QR-Bill)"
-msgstr "Bonifico bancario (QR-fattura svizzera)"
-
-msgid "WooCommerce is not installed."
-msgstr "WooCommerce non è installato."
-
-msgid "WooCommerce gateway settings are managed in WooCommerce > Settings > Payments."
-msgstr "Le impostazioni del gateway WooCommerce si gestiscono in WooCommerce > Impostazioni > Pagamenti."
-
-msgid "Configure WooCommerce Gateway"
-msgstr "Configura il gateway WooCommerce"
-
-msgid "Design des eingebetteten Checkouts"
-msgstr "Design del pagamento integrato"
-
-msgid "Diese Einstellungen werden an die eingebettete Checkout-Seite übergeben (Farben, Eckenradius, Schriftart). Leere Felder = Standard des Checkouts. Pro Einbettung überschreibbar via Shortcode-Attribute, z. B. [easycheckout slug=\"x\" primary=\"#ff0000\" font=\"site\"]."
-msgstr "Queste impostazioni vengono trasmesse alla pagina di pagamento integrata (colori, raggio degli angoli, font). Campi vuoti = valori predefiniti del pagamento. Sovrascrivibili per ogni integrazione tramite gli attributi dello shortcode, ad es. [easycheckout slug=\"x\" primary=\"#ff0000\" font=\"site\"]."
-
-msgid "Akzentfarbe (Primary)"
-msgstr "Colore d’accento (primario)"
-
-msgid "Textfarbe"
-msgstr "Colore del testo"
-
-msgid "Hintergrundfarbe"
-msgstr "Colore di sfondo"
-
-msgid "Button-Farbe"
-msgstr "Colore del pulsante"
-
-msgid "Button-Textfarbe"
-msgstr "Colore del testo del pulsante"
-
-msgid "Eckenradius (px)"
-msgstr "Raggio degli angoli (px)"
-
-msgid "Schriftart"
-msgstr "Font"
-
-msgid "Standard (Inter)"
-msgstr "Predefinito (Inter)"
-
-msgid "Schriftart dieser Website übernehmen"
-msgstr "Usa il font di questo sito"
-
-msgid "Eigene (Google Font)"
-msgstr "Personalizzato (Google Font)"
-
-msgid "„Schriftart dieser Website übernehmen\" liest die Font deiner Seite aus und wendet sie im Checkout an (passende Google-Font wird geladen)."
-msgstr "« Usa il font di questo sito » rileva il font del tuo sito e lo applica al pagamento (viene caricato il relativo Google Font)."
-
-msgid "Eigene Schriftart (Name)"
-msgstr "Font personalizzato (nome)"
-
-msgid "Google-Font-Name, z. B. „Poppins\" oder „Roboto\" (nur bei Auswahl „Eigene\")."
-msgstr "Nome del Google Font, ad es. « Poppins » o « Roboto » (solo se è selezionato « Personalizzato »)."
-
-msgid "Webhook Configuration"
-msgstr "Configurazione dei webhook"
-
-msgid "Webhook URL"
-msgstr "URL del webhook"
-
-msgid "Copy"
-msgstr "Copia"
-
-msgid "Add this URL to your EasyCheckout dashboard under Settings > Webhooks."
-msgstr "Aggiungi questo URL nella tua dashboard EasyCheckout in Impostazioni > Webhook."
-
-msgid "Webhook Secret"
-msgstr "Secret del webhook"
-
-msgid "Webhook signing secret from your EasyCheckout dashboard."
-msgstr "Secret di firma del webhook dalla tua dashboard EasyCheckout."
-
-msgid "Webhook Events"
-msgstr "Eventi webhook"
-
-msgid "The following events are supported:"
-msgstr "Sono supportati i seguenti eventi:"
-
-msgid "Triggered when a payment is completed"
-msgstr "Attivato quando un pagamento è completato"
-
-msgid "Triggered when a payment fails"
-msgstr "Attivato quando un pagamento fallisce"
-
-msgid "Triggered when a refund is processed"
-msgstr "Attivato quando un rimborso viene elaborato"
-
-msgid "Automatische Registrierung"
-msgstr "Registrazione automatica"
-
-msgid "Registriert diese Webhook-URL direkt in deinem EasyCheckout-Konto (API-Key mit Scope webhooks:write nötig). Der Signing-Secret wird automatisch übernommen."
-msgstr "Registra questo URL webhook direttamente nel tuo account EasyCheckout (richiede una chiave API con scope webhooks:write). Il secret di firma viene ripreso automaticamente."
-
-msgid "Webhook automatisch registrieren"
-msgstr "Registra il webhook automaticamente"
-
+#: includes/class-admin.php:244
 msgid "Registriere…"
 msgstr "Registrazione…"
 
+#: includes/class-admin.php:245
 msgid "Fehler"
 msgstr "Errore"
 
-msgid "Fehler bei der Registrierung"
+#: includes/class-admin.php:246
+msgid "Registration failed"
 msgstr "Errore durante la registrazione"
 
+#: includes/class-admin.php:269
+msgid "Connection"
+msgstr "Connessione"
+
+#: includes/class-admin.php:278
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+#: includes/class-admin.php:287
+msgid "Webhooks"
+msgstr "Webhook"
+
+#: includes/class-admin.php:291
+msgid "Logs"
+msgstr "Registri"
+
+#: includes/class-admin.php:333
+msgid "API Key"
+msgstr "Chiave API"
+
+#: includes/class-admin.php:343
+msgid "Optional. Usually not needed: simply connect your account via the menu “EasyCheckout” → Sign in, and the key is created automatically. This field is only for connecting manually with an existing API key (format eck_live_… / eck_test_…)."
+msgstr "Facoltativo. In genere non necessario: collega il tuo account tramite il menu « EasyCheckout » → Accedi — la chiave viene creata automaticamente. Questo campo serve solo per la connessione manuale con una chiave API esistente (formato eck_live_… / eck_test_…)."
+
+#: includes/class-admin.php:349
+msgid "API URL"
+msgstr "URL dell’API"
+
+#: includes/class-admin.php:358
+msgid "EasyCheckout API URL. Only change this for development."
+msgstr "URL dell’API EasyCheckout. Modificalo solo per lo sviluppo."
+
+#: includes/class-admin.php:364
+msgid "Test Mode"
+msgstr "Modalità test"
+
+#: includes/class-admin.php:373
+msgid "Enable test mode (no real payments will be processed)"
+msgstr "Attiva la modalità test (nessun pagamento reale verrà elaborato)"
+
+#: includes/class-admin.php:380 includes/class-admin.php:618
+msgid "Save Settings"
+msgstr "Salva impostazioni"
+
+#: includes/class-admin.php:382
+msgid "Test Connection"
+msgstr "Prova connessione"
+
+#: includes/class-admin.php:401
+msgid "Enabled Payment Methods"
+msgstr "Metodi di pagamento attivi"
+
+#: includes/class-admin.php:409
+msgid "Kredit-/Debitkarten"
+msgstr "Carte di credito/debito"
+
+#: includes/class-admin.php:425
+msgid "Bank Transfer (Swiss QR-Bill)"
+msgstr "Bonifico bancario (QR-fattura svizzera)"
+
+#: includes/class-admin.php:442
+msgid "WooCommerce is not installed."
+msgstr "WooCommerce non è installato."
+
+#: includes/class-admin.php:446
+msgid "WooCommerce gateway settings are managed in WooCommerce > Settings > Payments."
+msgstr "Le impostazioni del gateway WooCommerce si gestiscono in WooCommerce > Impostazioni > Pagamenti."
+
+#: includes/class-admin.php:449
+msgid "Configure WooCommerce Gateway"
+msgstr "Configura il gateway WooCommerce"
+
+#: includes/class-admin.php:468
+msgid "Design des eingebetteten Checkouts"
+msgstr "Design del pagamento integrato"
+
+#: includes/class-admin.php:470
+msgid "These settings are passed to the embedded checkout page (colours, corner radius, font). Empty fields = checkout default. Can be overridden per embed via shortcode attributes, e.g. [easycheckout slug=\"x\" primary=\"#ff0000\" font=\"site\"]."
+msgstr "Queste impostazioni vengono trasmesse alla pagina di pagamento integrata (colori, raggio degli angoli, font). Campi vuoti = valori predefiniti del pagamento. Sovrascrivibili per ogni integrazione tramite gli attributi dello shortcode, ad es. [easycheckout slug=\"x\" primary=\"#ff0000\" font=\"site\"]."
+
+#: includes/class-admin.php:476
+msgid "Akzentfarbe (Primary)"
+msgstr "Colore d’accento (primario)"
+
+#: includes/class-admin.php:480 includes/class-wc-settings-tab.php:68
+msgid "Textfarbe"
+msgstr "Colore del testo"
+
+#: includes/class-admin.php:484
+msgid "Hintergrundfarbe"
+msgstr "Colore di sfondo"
+
+#: includes/class-admin.php:488
+msgid "Button-Farbe"
+msgstr "Colore del pulsante"
+
+#: includes/class-admin.php:492 includes/class-wc-settings-tab.php:69
+msgid "Button-Textfarbe"
+msgstr "Colore del testo del pulsante"
+
+#: includes/class-admin.php:496
+msgid "Eckenradius (px)"
+msgstr "Raggio degli angoli (px)"
+
+#: includes/class-admin.php:500
+msgid "Schriftart"
+msgstr "Font"
+
+#: includes/class-admin.php:503
+msgid "Standard (Inter)"
+msgstr "Predefinito (Inter)"
+
+#: includes/class-admin.php:504
+msgid "Use this website's font"
+msgstr "Usa il font di questo sito"
+
+#: includes/class-admin.php:505
+msgid "Eigene (Google Font)"
+msgstr "Personalizzato (Google Font)"
+
+#: includes/class-admin.php:507
+msgid "“Use this website's font” reads the font of your site and applies it to the checkout (the matching Google Font is loaded)."
+msgstr "« Usa il font di questo sito » rileva il font del tuo sito e lo applica al pagamento (viene caricato il relativo Google Font)."
+
+#: includes/class-admin.php:511
+msgid "Eigene Schriftart (Name)"
+msgstr "Font personalizzato (nome)"
+
+#: includes/class-admin.php:514
+msgid "Google-Font-Name, z. B. „Poppins\" oder „Roboto\" (nur bei Auswahl „Eigene\")."
+msgstr "Nome del Google Font, ad es. « Poppins » o « Roboto » (solo se è selezionato « Personalizzato »)."
+
+#: includes/class-admin.php:529
+msgid "Webhook Configuration"
+msgstr "Configurazione dei webhook"
+
+#: includes/class-admin.php:533
+msgid "Webhook URL"
+msgstr "URL del webhook"
+
+#: includes/class-admin.php:537
+msgid "Copy"
+msgstr "Copia"
+
+#: includes/class-admin.php:540
+msgid "Add this URL to your EasyCheckout dashboard under Settings > Webhooks."
+msgstr "Aggiungi questo URL nella tua dashboard EasyCheckout in Impostazioni > Webhook."
+
+#: includes/class-admin.php:552
+msgid "Webhook Secret"
+msgstr "Secret del webhook"
+
+#: includes/class-admin.php:562
+msgid "Webhook signing secret from your EasyCheckout dashboard."
+msgstr "Secret di firma del webhook dalla tua dashboard EasyCheckout."
+
+#: includes/class-admin.php:571
+msgid "Webhook Events"
+msgstr "Eventi webhook"
+
+#: includes/class-admin.php:572
+msgid "The following events are supported:"
+msgstr "Sono supportati i seguenti eventi:"
+
+#: includes/class-admin.php:574
+msgid "Triggered when a payment is completed"
+msgstr "Attivato quando un pagamento è completato"
+
+#: includes/class-admin.php:575
+msgid "Triggered when a payment fails"
+msgstr "Attivato quando un pagamento fallisce"
+
+#: includes/class-admin.php:576
+msgid "Triggered when a refund is processed"
+msgstr "Attivato quando un rimborso viene elaborato"
+
+#: includes/class-admin.php:579
+msgid "Automatische Registrierung"
+msgstr "Registrazione automatica"
+
+#: includes/class-admin.php:580
+msgid "Registers this webhook URL directly in your EasyCheckout account (requires an API key with the webhooks:write scope). The signing secret is applied automatically."
+msgstr "Registra questo URL webhook direttamente nel tuo account EasyCheckout (richiede una chiave API con scope webhooks:write). Il secret di firma viene ripreso automaticamente."
+
+#: includes/class-admin.php:582
+msgid "Webhook automatisch registrieren"
+msgstr "Registra il webhook automaticamente"
+
+#: includes/class-admin.php:599
 msgid "Debug Mode"
 msgstr "Modalità debug"
 
+#: includes/class-admin.php:608
 msgid "Enable debug logging"
 msgstr "Attiva la registrazione di debug"
 
+#: includes/class-admin.php:611
 msgid "Logs will be written to WooCommerce logs (if available) or PHP error log."
 msgstr "I registri verranno scritti nei registri WooCommerce (se disponibili) o nel registro errori PHP."
 
+#: includes/class-admin.php:620
 msgid "Clear Cache"
 msgstr "Svuota cache"
 
+#: includes/class-admin.php:626
 msgid "Recent Transactions"
 msgstr "Transazioni recenti"
 
+#: includes/class-admin.php:643
 msgid "No transactions yet."
 msgstr "Ancora nessuna transazione."
 
+#: includes/class-admin.php:650
 msgid "Date"
 msgstr "Data"
 
+#: includes/class-admin.php:651
 msgid "EC Order ID"
 msgstr "ID ordine EC"
 
+#: includes/class-admin.php:652
 msgid "WC Order"
 msgstr "Ordine WC"
 
+#: includes/class-admin.php:653
 msgid "Amount"
 msgstr "Importo"
 
+#: includes/class-admin.php:654 includes/class-checkouts-page.php:115
 msgid "Status"
 msgstr "Stato"
 
+#: includes/class-admin.php:655
+msgid "Payment Method"
+msgstr "Metodo di pagamento"
+
+#: includes/class-admin.php:656
 msgid "Webhook"
 msgstr "Webhook"
 
+#: includes/class-admin.php:695 includes/class-admin.php:715
 msgid "Permission denied"
 msgstr "Autorizzazione negata"
 
+#: includes/class-checkouts-page.php:40
 msgid "Checkout einbetten"
 msgstr "Integra il pagamento"
 
+#: includes/class-checkouts-page.php:41
 msgid "Einbetten"
 msgstr "Integra"
 
+#: includes/class-checkouts-page.php:64
 msgid "EasyCheckout — Checkout einbetten"
 msgstr "EasyCheckout — Integra il pagamento"
 
-msgid "Wähle einen deiner EasyCheckout-Checkouts und kopiere den Shortcode auf jede beliebige Seite. Käufer werden zur sicheren, gehosteten Bezahlseite weitergeleitet — ganz ohne WooCommerce."
+#: includes/class-checkouts-page.php:66
+msgid "Choose one of your EasyCheckout checkouts and copy the shortcode to any page. Buyers are redirected to the secure, hosted payment page — no WooCommerce needed."
 msgstr "Scegli uno dei tuoi pagamenti EasyCheckout e copia lo shortcode su qualsiasi pagina. Gli acquirenti vengono reindirizzati alla pagina di pagamento sicura e ospitata — senza WooCommerce."
 
+#: includes/class-checkouts-page.php:95
 msgid "Manuell per Slug einbetten"
 msgstr "Integrazione manuale tramite slug"
 
-msgid "Du kannst einen Checkout auch direkt über seinen Slug einbetten, ohne ihn hier auszuwählen:"
+#: includes/class-checkouts-page.php:96
+msgid "You can also embed a checkout directly by its slug without selecting it here:"
 msgstr "Puoi integrare un pagamento anche direttamente tramite il suo slug, senza selezionarlo qui:"
 
+#: includes/class-checkouts-page.php:113
 msgid "Slug"
 msgstr "Slug"
 
+#: includes/class-checkouts-page.php:114
 msgid "Produkte"
 msgstr "Prodotti"
 
+#: includes/class-checkouts-page.php:117
 msgid "Links"
 msgstr "Link"
 
+#: includes/class-checkouts-page.php:136
 msgid "Aktiv"
 msgstr "Attivo"
 
+#: includes/class-checkouts-page.php:138
 msgid "Inaktiv"
 msgstr "Inattivo"
 
+#: includes/class-checkouts-page.php:145
 msgid "Klicken zum Kopieren"
 msgstr "Clicca per copiare"
 
+#: includes/class-checkouts-page.php:148
 msgid "Vorschau"
 msgstr "Anteprima"
 
-msgid "Bitte hinterlege zuerst deinen EasyCheckout-API-Schlüssel unter <a href=\"%s\">Einstellungen → EasyCheckout</a>."
+#: includes/class-checkouts-page.php:168
+#, php-format
+msgid "Please add your EasyCheckout API key first under <a href=\"%s\">Settings → EasyCheckout</a>."
 msgstr "Inserisci prima la tua chiave API EasyCheckout in <a href=\"%s\">Impostazioni → EasyCheckout</a>."
 
-msgid "Checkouts konnten nicht geladen werden:"
+#: includes/class-checkouts-page.php:185
+msgid "Checkouts could not be loaded:"
 msgstr "Impossibile caricare i pagamenti:"
 
-msgid "Dein API-Schlüssel hat möglicherweise keine Dashboard-Leserechte (checkouts:read). Du kannst Checkouts trotzdem manuell per Slug einbetten:"
+#: includes/class-checkouts-page.php:187
+msgid "Your API key may not have dashboard read access (checkouts:read). You can still embed checkouts manually by slug:"
 msgstr "La tua chiave API potrebbe non avere i permessi di lettura della dashboard (checkouts:read). Puoi comunque integrare i pagamenti manualmente tramite slug:"
 
-msgid "Noch keine Checkouts vorhanden. Erstelle einen in deinem <a href=\"%s\" target=\"_blank\" rel=\"noopener\">EasyCheckout-Konto</a> und lade diese Seite neu."
+#: includes/class-checkouts-page.php:204
+#, php-format
+msgid "No checkouts yet. Create one in your <a href=\"%s\" target=\"_blank\" rel=\"noopener\">EasyCheckout account</a> and reload this page."
 msgstr "Ancora nessun pagamento. Creane uno nel tuo <a href=\"%s\" target=\"_blank\" rel=\"noopener\">account EasyCheckout</a> e ricarica questa pagina."
 
-msgid "EasyCheckout Dashboard"
-msgstr "Dashboard EasyCheckout"
+#: includes/class-easycheckout.php:234
+msgid "Processing..."
+msgstr "Elaborazione…"
 
+#: includes/class-easycheckout.php:235
 msgid "An error occurred. Please try again."
 msgstr "Si è verificato un errore. Riprova."
 
+#: includes/class-easycheckout.php:236
 msgid "Payment successful!"
 msgstr "Pagamento riuscito!"
 
+#: includes/class-easycheckout.php:237
 msgid "Redirecting to payment..."
 msgstr "Reindirizzamento al pagamento…"
 
+#: includes/class-easycheckout.php:238
 msgid "Please enter a valid email address."
 msgstr "Inserisci un indirizzo e-mail valido."
 
+#: includes/class-easycheckout.php:239
 msgid "Please enter your name."
 msgstr "Inserisci il tuo nome."
 
+#: includes/class-easycheckout.php:240
 msgid "Please accept the terms and conditions."
 msgstr "Accetta le condizioni generali."
 
+#: includes/class-native-api.php:71
 msgid "Anmeldung fehlgeschlagen."
 msgstr "Accesso non riuscito."
 
-msgid "Nicht angemeldet."
+#: includes/class-native-api.php:122 includes/class-native-api.php:175
+msgid "Not signed in."
 msgstr "Non connesso."
 
+#: includes/class-native-api.php:243
 msgid "Anfrage fehlgeschlagen."
 msgstr "Richiesta non riuscita."
 
-msgid "Übersicht"
+#: includes/class-native-dashboard.php:30
+msgid "Overview"
 msgstr "Panoramica"
 
+#: includes/class-native-dashboard.php:32
 msgid "Einbindung"
 msgstr "Integrazione"
 
+#: includes/class-native-dashboard.php:33
 msgid "Bestellungen"
 msgstr "Ordini"
 
+#: includes/class-native-dashboard.php:34
 msgid "Kunden"
 msgstr "Clienti"
 
+#: includes/class-native-dashboard.php:35
 msgid "Rechnungen"
 msgstr "Fatture"
 
+#: includes/class-native-dashboard.php:36 includes/class-wc-settings-tab.php:51
 msgid "E-Mails"
 msgstr "E-mail"
 
-msgid "Marketing"
-msgstr "Marketing"
-
+#: includes/class-native-dashboard.php:37
 msgid "Verifizierung"
 msgstr "Verifica"
 
+#: includes/class-native-dashboard.php:38
 msgid "Tarif"
 msgstr "Piano"
 
+#: includes/class-native-dashboard.php:39
 msgid "Support"
 msgstr "Assistenza"
 
+#: includes/class-native-dashboard.php:40
 msgid "Einstellungen"
 msgstr "Impostazioni"
 
-msgid "Im kostenlosen Modus ist ein Checkout möglich. Für weitere Checkouts und Online-Zahlung erstelle ein Konto auf easycheckout.ch."
-msgstr "In modalità gratuita è possibile un solo pagamento. Per altri pagamenti e il pagamento online crea un account su easycheckout.ch."
-
-msgid "Ungültige Anfrage."
+#: includes/class-native-dashboard.php:483
+msgid "Invalid request."
 msgstr "Richiesta non valida."
 
-msgid "Checkout nicht gefunden."
+#: includes/class-native-dashboard.php:487 includes/class-shortcodes.php:660
+msgid "Checkout not found."
 msgstr "Pagamento non trovato."
 
-msgid "Bitte eine Auswahl für „%1$s\" bei „%2$s\" treffen."
+#: includes/class-native-dashboard.php:520
+#, php-format
+msgid "Please make a selection for “%1$s” in “%2$s”."
 msgstr "Effettua una scelta per « %1$s » in « %2$s »."
 
-msgid "Bitte „%1$s\" bei „%2$s\" ausfüllen."
+#: includes/class-native-dashboard.php:545
+#, php-format
+msgid "Please fill in “%1$s” in “%2$s”."
 msgstr "Compila « %1$s » in « %2$s »."
 
-msgid "Warenkorb ist leer."
+#: includes/class-native-dashboard.php:568
+msgid "The cart is empty."
 msgstr "Il carrello è vuoto."
 
-msgid "Bitte Name und gültige E-Mail angeben."
+#: includes/class-native-dashboard.php:574
+msgid "Please enter your name and a valid email address."
 msgstr "Indica il nome e un’e-mail valida."
 
-msgid "Bitte vollständige Rechnungsadresse angeben."
+#: includes/class-native-dashboard.php:583
+msgid "Please enter a complete billing address."
 msgstr "Indica un indirizzo di fatturazione completo."
 
-msgid "Bestellbestätigung %s"
+#: includes/class-native-dashboard.php:691
+#, php-format
+msgid "Order confirmation %s"
 msgstr "Conferma d’ordine %s"
 
-msgid "Nicht erlaubt."
+#: includes/class-native-dashboard.php:745
+msgid "Not allowed."
 msgstr "Non consentito."
 
-msgid "Bitte zuerst mit deinem EasyCheckout-Konto anmelden."
+#: includes/class-native-dashboard.php:788
+msgid "Please sign in with your EasyCheckout account first."
 msgstr "Accedi prima al tuo account EasyCheckout."
 
-msgid "Nicht mit EasyCheckout verbunden."
+#: includes/class-native-dashboard.php:810
+msgid "Not connected to EasyCheckout."
 msgstr "Non collegato a EasyCheckout."
 
-msgid "Gateway-Key konnte nicht erstellt werden."
+#: includes/class-native-dashboard.php:817
+msgid "The gateway key could not be created."
 msgstr "Impossibile creare la chiave del gateway."
 
-msgid "Kein Key erhalten."
+#: includes/class-native-dashboard.php:820
+msgid "No key received."
 msgstr "Nessuna chiave ricevuta."
 
+#: includes/class-native-dashboard.php:839
 msgid "WooCommerce-Gateway aktiviert."
 msgstr "Gateway WooCommerce attivato."
 
-msgid "EasyCheckout ist verbunden, aber das WooCommerce-Gateway ist noch nicht aktiviert. „Sofort kaufen\", der Kassen-Ersatz und die Bezahlung sind deshalb inaktiv."
+#: includes/class-native-dashboard.php:895
+msgid "EasyCheckout is connected, but the WooCommerce gateway is not enabled yet. “Buy now”, the checkout replacement and payments are therefore inactive."
 msgstr "EasyCheckout è collegato, ma il gateway WooCommerce non è ancora attivato. « Acquista ora », la sostituzione della cassa e il pagamento sono quindi inattivi."
 
+#: includes/class-native-dashboard.php:896
 msgid "Gateway jetzt aktivieren"
 msgstr "Attiva ora il gateway"
 
-msgid "EasyCheckout ist als Zahlart aktiviert, aber nicht mit deinem Konto verbunden. „Sofort kaufen\", der Kassen-Ersatz und die Bezahlung sind deshalb inaktiv."
+#: includes/class-native-dashboard.php:898
+msgid "EasyCheckout is enabled as a payment method but not connected to your account. “Buy now”, the checkout replacement and payments are therefore inactive."
 msgstr "EasyCheckout è attivato come metodo di pagamento, ma non è collegato al tuo account. « Acquista ora », la sostituzione della cassa e il pagamento sono quindi inattivi."
 
-msgid "Mit EasyCheckout verbinden"
+#: includes/class-native-dashboard.php:899
+msgid "Connect to EasyCheckout"
 msgstr "Collega a EasyCheckout"
 
+#: includes/class-native-dashboard.php:972
+msgid "File type not allowed."
+msgstr "Tipo di file non consentito."
+
+#: includes/class-shortcodes.php:262 includes/class-shortcodes.php:513 includes/class-shortcodes.php:553
 msgid "Jetzt kaufen"
 msgstr "Acquista ora"
 
-msgid "Diesem Checkout ist kein EasyCheckout-Slug zugeordnet."
+#: includes/class-shortcodes.php:423
+msgid "No EasyCheckout slug is assigned to this checkout."
 msgstr "A questo pagamento non è associato alcuno slug EasyCheckout."
 
-msgid "Bitte gib einen Checkout-Slug an: [easycheckout slug=\"dein-slug\"]."
+#: includes/class-shortcodes.php:426 includes/class-shortcodes.php:640
+msgid "Please specify a checkout slug: [easycheckout slug=\"your-slug\"]."
 msgstr "Indica uno slug di pagamento: [easycheckout slug=\"tuo-slug\"]."
 
-msgid "Produkt nicht gefunden."
+#: includes/class-shortcodes.php:578
+msgid "Product not found."
 msgstr "Prodotto non trovato."
 
-msgid "Diesem Checkout ist kein EasyCheckout-Slug zugeordnet. Trage den Slug aus deinem EasyCheckout-Konto ein."
+#: includes/class-shortcodes.php:633
+msgid "No EasyCheckout slug is assigned to this checkout. Enter the slug from your EasyCheckout account."
 msgstr "A questo pagamento non è associato alcuno slug EasyCheckout. Inserisci lo slug del tuo account EasyCheckout."
 
+#: includes/class-wc-settings-tab.php:47
 msgid "Zahlung & Kasse"
 msgstr "Pagamento & cassa"
 
+#: includes/class-wc-settings-tab.php:49 includes/class-wc-settings-tab.php:85
 msgid "Shop & Firma"
 msgstr "Negozio & azienda"
 
+#: includes/class-wc-settings-tab.php:50
 msgid "Rechnung"
 msgstr "Fattura"
 
+#: includes/class-wc-settings-tab.php:60
 msgid "Checkout-Design"
 msgstr "Design del pagamento"
 
-msgid "Gilt für die native Kasse, Shortcode-Checkouts und die Bestellbestätigung. Feinschliff ist zusätzlich über „Eigenes CSS\" in Zahlung & Kasse möglich."
-msgstr "Vale per la cassa nativa, i pagamenti tramite shortcode e la conferma d’ordine. Ulteriori rifiniture sono possibili tramite « CSS personalizzato » in Pagamento & cassa."
+#: includes/class-wc-settings-tab.php:61
+msgid "Applies to the native checkout, shortcode checkouts and the order confirmation. For further customisation, use the WordPress CSS editor (Customizer or Site Editor)."
+msgstr "Vale per la cassa nativa, i pagamenti tramite shortcode e la conferma d’ordine. Per ulteriori personalizzazioni si può usare l’editor CSS di WordPress (Personalizza o Editor del sito)."
 
+#: includes/class-wc-settings-tab.php:63
 msgid "Logo"
 msgstr "Logo"
 
-msgid "Wird oben in der Kasse und in Bestell-Mails (Absendername) verwendet."
+#: includes/class-wc-settings-tab.php:64
+msgid "Used at the top of the checkout and in order emails (sender name)."
 msgstr "Utilizzato in alto nella cassa e nelle e-mail d’ordine (nome del mittente)."
 
-msgid "Primärfarbe"
+#: includes/class-wc-settings-tab.php:65
+msgid "Primary colour"
 msgstr "Colore primario"
 
+#: includes/class-wc-settings-tab.php:66
 msgid "Buttons, Preise, Akzente."
 msgstr "Pulsanti, prezzi, accenti."
 
+#: includes/class-wc-settings-tab.php:67
 msgid "Hintergrund"
 msgstr "Sfondo"
 
+#: includes/class-wc-settings-tab.php:70
 msgid "Ecken-Radius (px)"
 msgstr "Raggio degli angoli (px)"
 
+#: includes/class-wc-settings-tab.php:72
 msgid "Schrift"
 msgstr "Font"
 
-msgid "Schrift der Website (empfohlen)"
+#: includes/class-wc-settings-tab.php:74
+msgid "Website font (recommended)"
 msgstr "Font del sito (consigliato)"
 
+#: includes/class-wc-settings-tab.php:75
 msgid "Neutrale System-Schrift"
 msgstr "Font di sistema neutro"
 
+#: includes/class-wc-settings-tab.php:77
 msgid "„Powered by\"-Hinweis"
 msgstr "Dicitura « Powered by »"
 
-msgid "„Powered by easyCheckout\" unten in der Kasse anzeigen"
+#: includes/class-wc-settings-tab.php:78
+msgid "Show “Powered by easyCheckout” at the bottom of the checkout"
 msgstr "Mostra « Powered by easyCheckout » in fondo alla cassa"
 
-msgid "Standardmäßig aus. Aktiviert erscheint ein kleiner Link zu easycheckout.ch am Ende der Kasse."
+#: includes/class-wc-settings-tab.php:80
+msgid "Off by default. When enabled, a small link to easycheckout.ch appears at the end of the checkout."
 msgstr "Disattivato per impostazione predefinita. Se attivato, appare un piccolo link a easycheckout.ch in fondo alla cassa."
 
-msgid "Erscheint als Rechnungssteller auf Bestellbestätigungen, Swiss-QR-Rechnungen und als Mail-Absender."
+#: includes/class-wc-settings-tab.php:86
+msgid "Appears as the issuer on order confirmations, Swiss QR bills and as the email sender."
 msgstr "Appare come emittente della fattura nelle conferme d’ordine, nelle QR-fatture svizzere e come mittente delle e-mail."
 
+#: includes/class-wc-settings-tab.php:87
 msgid "Firmenname"
 msgstr "Nome dell’azienda"
 
+#: includes/class-wc-settings-tab.php:88
 msgid "Strasse & Nr."
 msgstr "Via & n."
 
+#: includes/class-wc-settings-tab.php:89
 msgid "PLZ"
 msgstr "CAP"
 
+#: includes/class-wc-settings-tab.php:90
 msgid "Ort"
 msgstr "Località"
 
+#: includes/class-wc-settings-tab.php:91
 msgid "Land"
 msgstr "Paese"
 
+#: includes/class-wc-settings-tab.php:92
 msgid "E-Mail"
 msgstr "E-mail"
 
+#: includes/class-wc-settings-tab.php:93
 msgid "Telefon"
 msgstr "Telefono"
 
+#: includes/class-wc-settings-tab.php:94
 msgid "MwSt-Nummer"
 msgstr "Partita IVA"
 
+#: includes/class-wc-settings-tab.php:99
 msgid "Rechnung & Bankverbindung"
 msgstr "Fattura & coordinate bancarie"
 
-msgid "Grundlage für Banküberweisung und Swiss-QR-Rechnung bei lokalen Bestellungen."
+#: includes/class-wc-settings-tab.php:100
+msgid "Basis for bank transfers and Swiss QR bills for local orders."
 msgstr "Base per il bonifico bancario e la QR-fattura svizzera per gli ordini locali."
 
+#: includes/class-wc-settings-tab.php:101
 msgid "IBAN / QR-IBAN"
 msgstr "IBAN / QR-IBAN"
 
+#: includes/class-wc-settings-tab.php:102
 msgid "Kontoinhaber"
 msgstr "Intestatario del conto"
 
+#: includes/class-wc-settings-tab.php:103
 msgid "Bank"
 msgstr "Banca"
 
+#: includes/class-wc-settings-tab.php:104
 msgid "Zahlungsfrist (Tage)"
 msgstr "Termine di pagamento (giorni)"
 
-msgid "0 = keine Frist anzeigen."
+#: includes/class-wc-settings-tab.php:106
+msgid "0 = do not show a payment deadline."
 msgstr "0 = non mostrare alcun termine."
 
-msgid "Fußtext"
+#: includes/class-wc-settings-tab.php:107
+msgid "Footer text"
 msgstr "Testo a piè di pagina"
 
-msgid "Erscheint am Ende von Bestellbestätigung und Mail (z. B. Dankestext, rechtliche Hinweise)."
+#: includes/class-wc-settings-tab.php:109
+msgid "Appears at the end of the order confirmation and email (e.g. thank-you note, legal notices)."
 msgstr "Appare in fondo alla conferma d’ordine e all’e-mail (ad es. ringraziamenti, note legali)."
 
-msgid "Bestellbestätigung (E-Mail)"
+#: includes/class-wc-settings-tab.php:114
+msgid "Order confirmation (email)"
 msgstr "Conferma d’ordine (e-mail)"
 
-msgid "Vorlage für die Bestellbestätigung bei lokalen Bestellungen (Banküberweisung/QR). Leere Felder nutzen die Standard-Vorlage. Platzhalter: {ref}, {name}, {firma}, {positionen}, {total}, {waehrung}, {iban}, {empfaenger}, {bank}, {zahlungsfrist}, {rechnungsadresse}, {lieferadresse}, {art}, {fusszeile}. Hinweis: Mails des WooCommerce-Bestellflusses werden unter WooCommerce → Einstellungen → E-Mails verwaltet."
+#: includes/class-wc-settings-tab.php:115
+msgid "Template for the order confirmation for local orders (bank transfer/QR). Empty fields use the default template. Placeholders: {ref}, {name}, {firma}, {positionen}, {total}, {waehrung}, {iban}, {empfaenger}, {bank}, {zahlungsfrist}, {rechnungsadresse}, {lieferadresse}, {art}, {fusszeile}. Note: emails of the WooCommerce order flow are managed under WooCommerce → Settings → Emails."
 msgstr "Modello per la conferma d’ordine degli ordini locali (bonifico bancario/QR). I campi vuoti usano il modello predefinito. Segnaposto: {ref}, {name}, {firma}, {positionen}, {total}, {waehrung}, {iban}, {empfaenger}, {bank}, {zahlungsfrist}, {rechnungsadresse}, {lieferadresse}, {art}, {fusszeile}. Nota: le e-mail del flusso d’ordine WooCommerce si gestiscono in WooCommerce → Impostazioni → E-mail."
 
+#: includes/class-wc-settings-tab.php:116
 msgid "Absender-Name"
 msgstr "Nome del mittente"
 
+#: includes/class-wc-settings-tab.php:117
 msgid "Leer = Firmenname aus Shop & Firma."
 msgstr "Vuoto = nome dell’azienda da Negozio & azienda."
 
+#: includes/class-wc-settings-tab.php:118
 msgid "Absender-Adresse"
 msgstr "Indirizzo del mittente"
 
+#: includes/class-wc-settings-tab.php:119
 msgid "Leer = E-Mail aus Shop & Firma."
 msgstr "Vuoto = e-mail da Negozio & azienda."
 
+#: includes/class-wc-settings-tab.php:120
 msgid "Betreff"
 msgstr "Oggetto"
 
-msgid "Bestellbestätigung {ref}"
+#: includes/class-wc-settings-tab.php:121
+msgid "Order confirmation {ref}"
 msgstr "Conferma d’ordine {ref}"
 
+#: includes/class-wc-settings-tab.php:122
 msgid "Inhalt"
 msgstr "Contenuto"
 
+#: includes/class-wc-settings-tab.php:123
 msgid "Leer = Standard-Vorlage"
 msgstr "Vuoto = modello predefinito"
 
+#: includes/class-wc-settings-tab.php:124
 msgid "Kopie an Shop"
 msgstr "Copia al negozio"
 
-msgid "Jede Bestellbestätigung als Blindkopie an die Shop-E-Mail senden."
+#: includes/class-wc-settings-tab.php:125
+msgid "Send a blind copy of every order confirmation to the shop email address."
 msgstr "Invia ogni conferma d’ordine in copia nascosta all’e-mail del negozio."
 
-msgid "Im easyCheckout-Onboarding hinterlegte Bank: %1$s (IBAN endet auf %2$s). Der Zahlungsabwickler gibt aus Sicherheitsgründen nur die letzten Stellen frei — bitte trage oben die vollständige IBAN ein, damit sie auf QR-Rechnungen erscheint."
+#: includes/class-wc-settings-tab.php:200
+#, php-format
+msgid "Bank stored in the easyCheckout onboarding: %1$s (IBAN ending in %2$s). For security reasons the payment processor only shares the last digits — please enter the full IBAN above so that it appears on QR bills."
 msgstr "Banca registrata durante l’onboarding easyCheckout: %1$s (IBAN che termina con %2$s). Per motivi di sicurezza il gestore dei pagamenti rilascia solo le ultime cifre — inserisci l’IBAN completo qui sopra affinché appaia sulle QR-fatture."
 
-msgid "Bestellbestätigung an Käufer"
+#: includes/class-wc-settings-tab.php:253
+msgid "Order confirmation to buyer"
 msgstr "Conferma d’ordine all’acquirente"
 
+#: includes/class-wc-settings-tab.php:255
 msgid "„Neue Bestellung\" an dich"
 msgstr "« Nuovo ordine » a te"
 
-msgid "Zahlung fehlgeschlagen (an Käufer)"
+#: includes/class-wc-settings-tab.php:257
+msgid "Payment failed (to buyer)"
 msgstr "Pagamento non riuscito (all’acquirente)"
 
-msgid "Rückerstattung bestätigt (an Käufer)"
+#: includes/class-wc-settings-tab.php:259
+msgid "Refund confirmed (to buyer)"
 msgstr "Rimborso confermato (all’acquirente)"
 
-msgid "Rechnung an Käufer"
+#: includes/class-wc-settings-tab.php:263
+msgid "Invoice to buyer"
 msgstr "Fattura all’acquirente"
 
+#: includes/class-wc-settings-tab.php:265
 msgid "Mahnung / Zahlungserinnerung"
 msgstr "Sollecito / promemoria di pagamento"
 
+#: includes/class-wc-settings-tab.php:273
 msgid "Online-Zahlungs-Mails (easyCheckout-Konto)"
 msgstr "E-mail di pagamento online (account easyCheckout)"
 
-msgid "Diese Mails versendet die easyCheckout-Plattform bei Karten-/TWINT-Zahlungen. Zum Bearbeiten muss das Plugin mit deinem easyCheckout-Konto verbunden sein (Menü „EasyCheckout\" → Anmelden)."
+#: includes/class-wc-settings-tab.php:278
+msgid "The easyCheckout platform sends these emails for card/TWINT payments. To edit them, the plugin must be connected to your easyCheckout account (menu “EasyCheckout” → Sign in)."
 msgstr "Queste e-mail vengono inviate dalla piattaforma easyCheckout per i pagamenti con carta/TWINT. Per modificarle, il plugin deve essere collegato al tuo account easyCheckout (menu « EasyCheckout » → Accedi)."
 
-msgid "Diese Vorlagen gelten für ALLE Bestellungen — WooCommerce wie Standalone. Leer = Standard-Vorlage."
+#: includes/class-wc-settings-tab.php:288
+msgid "These templates apply to ALL orders — WooCommerce and standalone. Empty = default template."
 msgstr "Questi modelli valgono per TUTTI gli ordini — WooCommerce come autonomo. Vuoto = modello predefinito."
 
+#: includes/class-wc-settings-tab.php:289
 msgid "HTML oder reiner Text:"
 msgstr "HTML o testo semplice:"
 
-msgid "Schreibst du HTML, wird es als HTML gesendet; reiner Text wird mit deinen Zeilenumbrüchen als Text gesendet — beides funktioniert."
+#: includes/class-wc-settings-tab.php:290
+msgid "If you write HTML, it is sent as HTML; plain text is sent as text with your line breaks — both work."
 msgstr "Se scrivi HTML, viene inviato come HTML; il testo semplice viene inviato come testo con le tue interruzioni di riga — entrambi funzionano."
 
-msgid "Absender ist easycheckout.ch; eine eigene Absender-Domain kannst du im easyCheckout-Dashboard verifizieren."
+#: includes/class-wc-settings-tab.php:291
+msgid "The sender is easycheckout.ch; you can verify your own sender domain in the easyCheckout dashboard."
 msgstr "Il mittente è easycheckout.ch; puoi verificare un tuo dominio mittente nella dashboard easyCheckout."
 
-msgid "Hinweis: Die Vorlagen für Rechnung und Mahnung erscheinen hier, sobald dein Tarif Rechnungen enthält (ab „Rechnungen“ / „Basic“ / „Pro“)."
+#: includes/class-wc-settings-tab.php:294
+msgid "Note: The templates for invoices and reminders appear here as soon as your plan includes invoices (from “Rechnungen” / “Basic” / “Pro”)."
 msgstr "Nota: i modelli per fattura e sollecito appaiono qui non appena il tuo piano include le fatture (da « Fatture » / « Basic » / « Pro »)."
 
+#: includes/class-wc-settings-tab.php:305
 msgid "Versand"
 msgstr "Invio"
 
-msgid "easyCheckout-Bestellbestätigung an den Käufer senden"
+#: includes/class-wc-settings-tab.php:307
+msgid "Send the easyCheckout order confirmation to the buyer"
 msgstr "Invia la conferma d’ordine easyCheckout all’acquirente"
 
-msgid "Rechnung (mit PDF-Anhang) an den Käufer senden"
+#: includes/class-wc-settings-tab.php:309
+msgid "Send the invoice (with PDF attachment) to the buyer"
 msgstr "Invia la fattura (con allegato PDF) all’acquirente"
 
-msgid "Abschalten, wenn WooCommerce die Kunden-Mails übernehmen soll (vermeidet doppelte Mails). Die „Neue Bestellung\"-Mail an dich bleibt davon unberührt."
+#: includes/class-wc-settings-tab.php:310
+msgid "Turn this off if WooCommerce should handle the customer emails (avoids duplicate emails). The “New order” email to you is not affected."
 msgstr "Disattiva se WooCommerce deve gestire le e-mail ai clienti (evita e-mail doppie). L’e-mail « Nuovo ordine » a te non è interessata."
 
+#: includes/class-wc-settings-tab.php:318
 msgid "Betreff (leer = Standard)"
 msgstr "Oggetto (vuoto = predefinito)"
 
+#: includes/class-wc-settings-tab.php:319
 msgid "Inhalt – HTML oder reiner Text (leer = Standard)"
 msgstr "Contenuto – HTML o testo semplice (vuoto = predefinito)"
 
+#: includes/class-wc-settings-tab.php:320
 msgid "Platzhalter:"
 msgstr "Segnaposto:"
 
-msgid "Bild wählen"
-msgstr "Scegli immagine"
-
-msgid "Logo wählen"
+#: includes/class-wc-settings-tab.php:412
+msgid "Choose logo"
 msgstr "Scegli logo"
 
+#: includes/class-wc-settings-tab.php:430
+msgid "Choose image"
+msgstr "Scegli immagine"
+
+#: includes/class-webhook-handler.php:494
 msgid "Treuepunkte-Gutschein"
 msgstr "Buono punti fedeltà"
 
-msgid "Zahlung via EasyCheckout bestätigt (Referenz: %s)."
+#: includes/class-webhook-handler.php:508
+#, php-format
+msgid "Payment confirmed via EasyCheckout (reference: %s)."
 msgstr "Pagamento confermato via EasyCheckout (riferimento: %s)."
 
+#: includes/class-webhook-handler.php:609
 msgid "Zahlung fehlgeschlagen"
 msgstr "Pagamento non riuscito"
 
+#: includes/class-webhook-handler.php:613
+#, php-format
 msgid "Zahlung via EasyCheckout fehlgeschlagen: %s"
 msgstr "Pagamento via EasyCheckout non riuscito: %s"
 
+#: includes/class-webhook-handler.php:617
 msgid "Zahlung fehlgeschlagen."
 msgstr "Pagamento non riuscito."
 
-msgid "Rückerstattung via EasyCheckout"
+#: includes/class-webhook-handler.php:657
+msgid "Refund via EasyCheckout"
 msgstr "Rimborso via EasyCheckout"
 
-msgid "Rückerstattung von %s via EasyCheckout verbucht."
+#: includes/class-webhook-handler.php:669
+#, php-format
+msgid "Refund of %s recorded via EasyCheckout."
 msgstr "Rimborso di %s registrato via EasyCheckout."
 
-msgid "You will be redirected to TWINT to complete your payment."
-msgstr "Verrai reindirizzato a TWINT per completare il pagamento."
+#: includes/class-webhook-setup.php:72
+msgid "Please save the API key first."
+msgstr "Salva prima la chiave API."
 
-msgid "A Swiss QR-Bill will be generated for bank transfer."
-msgstr "Verrà generata una QR-fattura svizzera per il bonifico bancario."
-
-msgid "Total:"
-msgstr "Totale:"
-
-msgid "Credit Card"
-msgstr "Carta di credito"
-
-msgid "Einen Moment …"
-msgstr "Un momento…"
-
-msgid "Sofort-Kauf konnte nicht gestartet werden. Bitte erneut versuchen."
-msgstr "Impossibile avviare l’acquisto immediato. Riprova."
-
-msgid "Zum Checkout"
-msgstr "Al pagamento"
-
-msgid "Sofort kaufen"
-msgstr "Acquista ora"
-
-msgid "Produkt nicht verfügbar."
-msgstr "Prodotto non disponibile."
-
-msgid "Bestellung konnte nicht erstellt werden."
-msgstr "Impossibile creare l’ordine."
-
-msgid "EasyCheckout payment session konnte nicht erstellt werden."
-msgstr "Impossibile creare la sessione di pagamento EasyCheckout."
-
-msgid "Keine Bezahl-URL von EasyCheckout erhalten."
-msgstr "Nessun URL di pagamento ricevuto da EasyCheckout."
-
-msgid "Zahlung konnte nicht gestartet werden."
-msgstr "Impossibile avviare il pagamento."
-
-msgid "Sofort-Kauf gestartet – warte auf Zahlung via EasyCheckout."
-msgstr "Acquisto immediato avviato – in attesa del pagamento via EasyCheckout."
-
-msgid "Kasse via EasyCheckout gestartet – warte auf Zahlung."
-msgstr "Cassa avviata via EasyCheckout – in attesa del pagamento."
-
-msgid "Express-Checkout konnte nicht gestartet werden. Bitte erneut versuchen."
-msgstr "Impossibile avviare il pagamento express. Riprova."
-
-msgid "Express-Checkout"
-msgstr "Pagamento express"
-
-msgid "Schnell bezahlen – Adresse und Zahlung in einem Schritt."
-msgstr "Paga rapidamente – indirizzo e pagamento in un unico passaggio."
-
-msgid "Der Warenkorb ist leer."
-msgstr "Il carrello è vuoto."
-
-msgid "Express-Checkout gestartet – warte auf Zahlung via EasyCheckout."
-msgstr "Pagamento express avviato – in attesa del pagamento via EasyCheckout."
-
-msgid "Accept payments with Credit Cards, TWINT, and Swiss QR-Bill via EasyCheckout."
-msgstr "Accetta pagamenti con carte di credito, TWINT e QR-fattura svizzera via EasyCheckout."
-
-msgid "Enable/Disable"
-msgstr "Attiva/Disattiva"
-
-msgid "Enable EasyCheckout"
-msgstr "Attiva EasyCheckout"
-
-msgid "Title"
-msgstr "Titolo"
-
-msgid "This controls the title shown during checkout."
-msgstr "Controlla il titolo mostrato durante il pagamento."
-
-msgid "Credit Card / TWINT / Bank Transfer"
-msgstr "Carta di credito / TWINT / Bonifico bancario"
-
-msgid "This controls the description shown during checkout."
-msgstr "Controlla la descrizione mostrata durante il pagamento."
-
-msgid "Pay securely with your preferred payment method."
-msgstr "Paga in sicurezza con il tuo metodo di pagamento preferito."
-
-msgid "Produktquelle"
-msgstr "Origine dei prodotti"
-
-msgid "„WooCommerce-Warenkorb\": die im Shop gewählten Artikel werden verarbeitet. „EasyCheckout-Checkout\": es wird dein im EasyCheckout hinterlegter Checkout (mit dessen Produkten) geöffnet – dazu unten den Slug angeben."
-msgstr "« Carrello WooCommerce »: vengono elaborati gli articoli scelti nel negozio. « Pagamento EasyCheckout »: viene aperto il tuo pagamento registrato in EasyCheckout (con i suoi prodotti) — indica lo slug qui sotto."
-
-msgid "WooCommerce-Warenkorb"
-msgstr "Carrello WooCommerce"
-
-msgid "EasyCheckout-Checkout (Slug)"
-msgstr "Pagamento EasyCheckout (slug)"
-
-msgid "Checkout Slug (optional)"
-msgstr "Slug del pagamento (facoltativo)"
-
-msgid "Nur für Standalone-Nutzung ohne WooCommerce. Im WooCommerce-Betrieb wird immer der WooCommerce-Warenkorb verarbeitet."
-msgstr "Solo per l’uso autonomo senza WooCommerce. In modalità WooCommerce viene sempre elaborato il carrello WooCommerce."
-
-msgid "Express-Checkout-Button im Warenkorb anzeigen"
-msgstr "Mostra il pulsante di pagamento express nel carrello"
-
-msgid "Zeigt zusätzlich zum normalen Checkout einen Direkt-Button im Warenkorb, der Adresse und Zahlung in einem schnellen Schritt erfasst."
-msgstr "Mostra, oltre al pagamento normale, un pulsante diretto nel carrello che raccoglie indirizzo e pagamento in un rapido passaggio."
-
-msgid "„Sofort kaufen\"-Button auf Produktseiten anzeigen"
-msgstr "Mostra il pulsante « Acquista ora » nelle pagine prodotto"
-
-msgid "Zeigt auf jeder Produktseite unter „In den Warenkorb\" einen Direkt-Kauf-Button, der sofort zur EasyCheckout-Kasse führt."
-msgstr "Mostra su ogni pagina prodotto, sotto « Aggiungi al carrello », un pulsante di acquisto diretto che porta subito alla cassa EasyCheckout."
-
-msgid "WooCommerce-Kasse ersetzen"
-msgstr "Sostituisci la cassa WooCommerce"
-
-msgid "Die WooCommerce-Kasse vollständig durch die EasyCheckout-Kasse ersetzen"
-msgstr "Sostituisci completamente la cassa WooCommerce con la cassa EasyCheckout"
-
-msgid "Beim Aufruf der Kasse wird der Warenkorb direkt an die EasyCheckout-Kasse übergeben (Adresse + Zahlung dort). Die Standard-WooCommerce-Kasse wird übersprungen."
-msgstr "All’apertura della cassa, il carrello viene trasmesso direttamente alla cassa EasyCheckout (indirizzo + pagamento lì). La cassa WooCommerce standard viene saltata."
-
-msgid "Darstellung der Kasse"
-msgstr "Visualizzazione della cassa"
-
-msgid "Wie die EasyCheckout-Kasse angezeigt wird, wenn sie die WooCommerce-Kasse ersetzt (oder bei „Sofort kaufen“)."
-msgstr "Come viene mostrata la cassa EasyCheckout quando sostituisce la cassa WooCommerce (o con « Acquista ora »)."
-
-msgid "Nativ auf Ihrer Website (empfohlen) – kein iFrame, gleiche Domain"
-msgstr "Nativamente sul tuo sito (consigliato) – senza iFrame, stesso dominio"
-
-msgid "Eingebettet (iFrame)"
-msgstr "Integrato (iFrame)"
-
-msgid "Weiterleitung zu easycheckout.ch"
-msgstr "Reindirizzamento a easycheckout.ch"
-
-msgid "Markenfarbe (Design)"
-msgstr "Colore del marchio (design)"
-
-msgid "Primärfarbe der Kasse (Buttons/Akzente), z. B. #0891b2 oder #4F46E5. Gilt für die native WooCommerce-Kasse und /pay. Entwickler können sie auch per Filter easycheckout_checkout_color überschreiben."
-msgstr "Colore primario della cassa (pulsanti/accenti), ad es. #0891b2 o #4F46E5. Vale per la cassa WooCommerce nativa e per /pay. Gli sviluppatori possono sovrascriverlo anche tramite il filtro easycheckout_checkout_color."
-
-msgid "Eigenes CSS (Design)"
-msgstr "CSS personalizzato (design)"
-
-msgid "Eigenes CSS zum Anpassen der Kasse (Klassen: .eclc-*, Container #ec-pay-checkout / .ec-local-checkout, Variable --ec-p). Wird auf allen Kassen-Seiten eingebunden. Per Filter easycheckout_checkout_css erweiterbar."
-msgstr "CSS personalizzato per adattare la cassa (classi: .eclc-*, contenitori #ec-pay-checkout / .ec-local-checkout, variabile --ec-p). Incluso in tutte le pagine di cassa. Estensibile tramite il filtro easycheckout_checkout_css."
-
-msgid "Select which payment methods to display. Actual availability depends on EasyCheckout configuration."
-msgstr "Seleziona i metodi di pagamento da mostrare. La disponibilità effettiva dipende dalla configurazione EasyCheckout."
-
-msgid "Nach dem Absenden der Bestellung wirst du sicher zu EasyCheckout weitergeleitet – dort wählst du deine Zahlungsart und bezahlst."
-msgstr "Dopo aver inviato l’ordine, verrai reindirizzato in sicurezza a EasyCheckout — lì scegli il metodo di pagamento e paghi."
-
-msgid "Zahlung konnte nicht gestartet werden. Bitte versuche es erneut."
-msgstr "Impossibile avviare il pagamento. Riprova."
-
-msgid "Awaiting payment via EasyCheckout."
-msgstr "In attesa del pagamento via EasyCheckout."
-
-msgid "Payment received via EasyCheckout, awaiting webhook confirmation."
-msgstr "Pagamento ricevuto via EasyCheckout, in attesa della conferma del webhook."
-
-msgid "Payment cancelled by customer."
-msgstr "Pagamento annullato dal cliente."
-
-msgid "Payment was cancelled. Please try again."
-msgstr "Il pagamento è stato annullato. Riprova."
-
-msgid "Invalid order."
-msgstr "Ordine non valido."
-
-msgid "Rückerstattungen werden direkt im EasyCheckout-Konto durchgeführt (keine API verfügbar)."
-msgstr "I rimborsi si effettuano direttamente nell’account EasyCheckout (nessuna API disponibile)."
-
-msgid "Bitte Name und E-Mail angeben."
-msgstr "Indica nome ed e-mail."
-
-msgid "Bestellung %s"
-msgstr "Ordine %s"
-
-msgid "EasyCheckout hat kein Webhook-Secret geliefert."
+#: includes/class-webhook-setup.php:85
+msgid "EasyCheckout did not provide a webhook secret."
 msgstr "EasyCheckout non ha fornito alcun secret del webhook."
 
-msgid "Der Webhook fehlt. Bezahlte Bestellungen bleiben deshalb auf „Zahlung ausstehend“. Bitte prüfe offene Bestellungen in deinem EasyCheckout-Konto."
+#: includes/class-webhook-setup.php:109
+msgid "The webhook is missing, so paid orders remain on “Pending payment”. Please check open orders in your EasyCheckout account."
 msgstr "Il webhook manca. Gli ordini pagati restano quindi «In attesa di pagamento». Controlla gli ordini aperti nel tuo account EasyCheckout."
 
+#: includes/class-webhook-setup.php:111
+#, php-format
 msgid "Automatische Einrichtung fehlgeschlagen: %s"
 msgstr "Configurazione automatica non riuscita: %s"
 
+#: includes/class-webhook-setup.php:117
 msgid "Webhook einrichten"
 msgstr "Configura il webhook"
+
+#: woocommerce/class-wc-blocks.php:167
+msgid "Credit Card"
+msgstr "Carta di credito"
+
+#: woocommerce/class-wc-buynow.php:62 woocommerce/class-wc-express.php:84
+msgid "Einen Moment …"
+msgstr "Un momento…"
+
+#: woocommerce/class-wc-buynow.php:63
+msgid "Buy now could not be started. Please try again."
+msgstr "Impossibile avviare l’acquisto immediato. Riprova."
+
+#: woocommerce/class-wc-buynow.php:83 woocommerce/class-wc-express.php:100
+msgid "Zum Checkout"
+msgstr "Al pagamento"
+
+#: woocommerce/class-wc-buynow.php:99 woocommerce/class-wc-gateway.php:136
+msgid "Sofort kaufen"
+msgstr "Acquista ora"
+
+#: woocommerce/class-wc-buynow.php:118
+msgid "Product not available."
+msgstr "Prodotto non disponibile."
+
+#: woocommerce/class-wc-buynow.php:134 woocommerce/class-wc-express.php:135 woocommerce/class-wc-express.php:139 woocommerce/class-wc-native-cart.php:156
+msgid "The order could not be created."
+msgstr "Impossibile creare l’ordine."
+
+#: woocommerce/class-wc-buynow.php:150 woocommerce/class-wc-checkout-replace.php:113 woocommerce/class-wc-express.php:165
+msgid "The EasyCheckout payment session could not be created."
+msgstr "Impossibile creare la sessione di pagamento EasyCheckout."
+
+#: woocommerce/class-wc-buynow.php:159 woocommerce/class-wc-checkout-replace.php:123 woocommerce/class-wc-express.php:174
+msgid "No payment URL received from EasyCheckout."
+msgstr "Nessun URL di pagamento ricevuto da EasyCheckout."
+
+#: woocommerce/class-wc-buynow.php:160 woocommerce/class-wc-express.php:175 woocommerce/class-wc-native-cart.php:210
+msgid "The payment could not be started."
+msgstr "Impossibile avviare il pagamento."
+
+#: woocommerce/class-wc-buynow.php:164
+msgid "Sofort-Kauf gestartet – warte auf Zahlung via EasyCheckout."
+msgstr "Acquisto immediato avviato – in attesa del pagamento via EasyCheckout."
+
+#: woocommerce/class-wc-checkout-replace.php:128
+msgid "Kasse via EasyCheckout gestartet – warte auf Zahlung."
+msgstr "Cassa avviata via EasyCheckout – in attesa del pagamento."
+
+#: woocommerce/class-wc-express.php:85
+msgid "Express checkout could not be started. Please try again."
+msgstr "Impossibile avviare il pagamento express. Riprova."
+
+#: woocommerce/class-wc-express.php:107 woocommerce/class-wc-gateway.php:128
+msgid "Express-Checkout"
+msgstr "Pagamento express"
+
+#: woocommerce/class-wc-express.php:111
+msgid "Pay fast – address and payment in one step."
+msgstr "Paga rapidamente – indirizzo e pagamento in un unico passaggio."
+
+#: woocommerce/class-wc-express.php:125 woocommerce/class-wc-native-cart.php:147
+msgid "Your cart is empty."
+msgstr "Il carrello è vuoto."
+
+#: woocommerce/class-wc-express.php:180
+msgid "Express-Checkout gestartet – warte auf Zahlung via EasyCheckout."
+msgstr "Pagamento express avviato – in attesa del pagamento via EasyCheckout."
+
+#: woocommerce/class-wc-gateway.php:45
+msgid "Accept payments with Credit Cards, TWINT, and Swiss QR-Bill via EasyCheckout."
+msgstr "Accetta pagamenti con carte di credito, TWINT e QR-fattura svizzera via EasyCheckout."
+
+#: woocommerce/class-wc-gateway.php:90
+msgid "Enable/Disable"
+msgstr "Attiva/Disattiva"
+
+#: woocommerce/class-wc-gateway.php:92
+msgid "Enable EasyCheckout"
+msgstr "Attiva EasyCheckout"
+
+#: woocommerce/class-wc-gateway.php:96
+msgid "Title"
+msgstr "Titolo"
+
+#: woocommerce/class-wc-gateway.php:98
+msgid "This controls the title shown during checkout."
+msgstr "Controlla il titolo mostrato durante il pagamento."
+
+#: woocommerce/class-wc-gateway.php:99
+msgid "Credit Card / TWINT / Bank Transfer"
+msgstr "Carta di credito / TWINT / Bonifico bancario"
+
+#: woocommerce/class-wc-gateway.php:105
+msgid "This controls the description shown during checkout."
+msgstr "Controlla la descrizione mostrata durante il pagamento."
+
+#: woocommerce/class-wc-gateway.php:106
+msgid "Pay securely with your preferred payment method."
+msgstr "Paga in sicurezza con il tuo metodo di pagamento preferito."
+
+#: woocommerce/class-wc-gateway.php:110
+msgid "Produktquelle"
+msgstr "Origine dei prodotti"
+
+#: woocommerce/class-wc-gateway.php:112
+msgid "“WooCommerce cart”: the items selected in the shop are processed. “EasyCheckout checkout”: the checkout stored in your EasyCheckout account (with its products) is opened – enter the slug below."
+msgstr "« Carrello WooCommerce »: vengono elaborati gli articoli scelti nel negozio. « Pagamento EasyCheckout »: viene aperto il tuo pagamento registrato in EasyCheckout (con i suoi prodotti) — indica lo slug qui sotto."
+
+#: woocommerce/class-wc-gateway.php:115
+msgid "WooCommerce-Warenkorb"
+msgstr "Carrello WooCommerce"
+
+#: woocommerce/class-wc-gateway.php:116
+msgid "EasyCheckout-Checkout (Slug)"
+msgstr "Pagamento EasyCheckout (slug)"
+
+#: woocommerce/class-wc-gateway.php:121
+msgid "Checkout Slug (optional)"
+msgstr "Slug del pagamento (facoltativo)"
+
+#: woocommerce/class-wc-gateway.php:123
+msgid "Only for standalone use without WooCommerce. With WooCommerce, the WooCommerce cart is always processed."
+msgstr "Solo per l’uso autonomo senza WooCommerce. In modalità WooCommerce viene sempre elaborato il carrello WooCommerce."
+
+#: woocommerce/class-wc-gateway.php:130
+msgid "Express-Checkout-Button im Warenkorb anzeigen"
+msgstr "Mostra il pulsante di pagamento express nel carrello"
+
+#: woocommerce/class-wc-gateway.php:131
+msgid "In addition to the normal checkout, shows a direct button in the cart that collects address and payment in one quick step."
+msgstr "Mostra, oltre al pagamento normale, un pulsante diretto nel carrello che raccoglie indirizzo e pagamento in un rapido passaggio."
+
+#: woocommerce/class-wc-gateway.php:138
+msgid "„Sofort kaufen\"-Button auf Produktseiten anzeigen"
+msgstr "Mostra il pulsante « Acquista ora » nelle pagine prodotto"
+
+#: woocommerce/class-wc-gateway.php:139
+msgid "Shows a buy-now button below “Add to cart” on every product page that leads straight to the EasyCheckout checkout."
+msgstr "Mostra su ogni pagina prodotto, sotto « Aggiungi al carrello », un pulsante di acquisto diretto che porta subito alla cassa EasyCheckout."
+
+#: woocommerce/class-wc-gateway.php:144
+msgid "WooCommerce-Kasse ersetzen"
+msgstr "Sostituisci la cassa WooCommerce"
+
+#: woocommerce/class-wc-gateway.php:146
+msgid "Replace the WooCommerce checkout entirely with the EasyCheckout checkout"
+msgstr "Sostituisci completamente la cassa WooCommerce con la cassa EasyCheckout"
+
+#: woocommerce/class-wc-gateway.php:147
+msgid "When the checkout is opened, the cart is passed directly to the EasyCheckout checkout (address + payment there). The standard WooCommerce checkout is skipped."
+msgstr "All’apertura della cassa, il carrello viene trasmesso direttamente alla cassa EasyCheckout (indirizzo + pagamento lì). La cassa WooCommerce standard viene saltata."
+
+#: woocommerce/class-wc-gateway.php:152
+msgid "Checkout display"
+msgstr "Visualizzazione della cassa"
+
+#: woocommerce/class-wc-gateway.php:154
+msgid "How the EasyCheckout checkout is displayed when it replaces the WooCommerce checkout (or for “Buy now”)."
+msgstr "Come viene mostrata la cassa EasyCheckout quando sostituisce la cassa WooCommerce (o con « Acquista ora »)."
+
+#: woocommerce/class-wc-gateway.php:157
+msgid "Native on your website (recommended) – no iframe, same domain"
+msgstr "Nativamente sul tuo sito (consigliato) – senza iFrame, stesso dominio"
+
+#: woocommerce/class-wc-gateway.php:158
+msgid "Eingebettet (iFrame)"
+msgstr "Integrato (iFrame)"
+
+#: woocommerce/class-wc-gateway.php:159
+msgid "Weiterleitung zu easycheckout.ch"
+msgstr "Reindirizzamento a easycheckout.ch"
+
+#: woocommerce/class-wc-gateway.php:164
+msgid "Markenfarbe (Design)"
+msgstr "Colore del marchio (design)"
+
+#: woocommerce/class-wc-gateway.php:166
+msgid "Primary colour of the checkout (buttons/accents), e.g. #0891b2 or #4F46E5. Applies to the native WooCommerce checkout and /pay. Developers can also override it with the filter easycheckout_checkout_color."
+msgstr "Colore primario della cassa (pulsanti/accenti), ad es. #0891b2 o #4F46E5. Vale per la cassa WooCommerce nativa e per /pay. Gli sviluppatori possono sovrascriverlo anche tramite il filtro easycheckout_checkout_color."
+
+#: woocommerce/class-wc-gateway.php:175
+msgid "Select which payment methods to display. Actual availability depends on EasyCheckout configuration."
+msgstr "Seleziona i metodi di pagamento da mostrare. La disponibilità effettiva dipende dalla configurazione EasyCheckout."
+
+#: woocommerce/class-wc-gateway.php:222
+msgid "After placing the order, you will be securely redirected to EasyCheckout – there you choose your payment method and pay."
+msgstr "Dopo aver inviato l’ordine, verrai reindirizzato in sicurezza a EasyCheckout — lì scegli il metodo di pagamento e paghi."
+
+#: woocommerce/class-wc-gateway.php:245
+msgid "Credit/Debit Card"
+msgstr "Carta di credito/debito"
+
+#: woocommerce/class-wc-gateway.php:301
+msgid "The payment could not be started. Please try again."
+msgstr "Impossibile avviare il pagamento. Riprova."
+
+#: woocommerce/class-wc-gateway.php:324
+msgid "Awaiting payment via EasyCheckout."
+msgstr "In attesa del pagamento via EasyCheckout."
+
+#: woocommerce/class-wc-gateway.php:368
+msgid "Customer returned from EasyCheckout. Waiting for the payment confirmation (webhook)."
+msgstr "Cliente tornato da EasyCheckout. In attesa della conferma di pagamento (webhook)."
+
+#: woocommerce/class-wc-gateway.php:407
+msgid "Payment cancelled by customer."
+msgstr "Pagamento annullato dal cliente."
+
+#: woocommerce/class-wc-gateway.php:410
+msgid "Payment was cancelled. Please try again."
+msgstr "Il pagamento è stato annullato. Riprova."
+
+#: woocommerce/class-wc-gateway.php:429
+msgid "Invalid order."
+msgstr "Ordine non valido."
+
+#: woocommerce/class-wc-gateway.php:437
+msgid "Refunds are processed directly in the EasyCheckout account (no API available)."
+msgstr "I rimborsi si effettuano direttamente nell’account EasyCheckout (nessuna API disponibile)."
+
+#: woocommerce/class-wc-native-cart.php:150
+msgid "Please enter your name and email address."
+msgstr "Indica nome ed e-mail."
+
+#: woocommerce/class-wc-session-builder.php:165
+#, php-format
+msgid "Bestellung %s"
+msgstr "Ordine %s"

@@ -60,7 +60,7 @@ class WC_BuyNow {
             'nonce'   => wp_create_nonce('easycheckout_buynow'),
             'i18n'    => [
                 'processing' => __('Einen Moment …', 'checkando'),
-                'error'      => __('Sofort-Kauf konnte nicht gestartet werden. Bitte erneut versuchen.', 'checkando'),
+                'error'      => __('Buy now could not be started. Please try again.', 'checkando'),
             ],
         ]);
     }
@@ -115,7 +115,7 @@ class WC_BuyNow {
 
         $product = wc_get_product($variation_id ?: $product_id);
         if (!$product || !$product->is_purchasable()) {
-            wp_send_json_error(['message' => __('Produkt nicht verfügbar.', 'checkando')]);
+            wp_send_json_error(['message' => __('Product not available.', 'checkando')]);
         }
 
         try {
@@ -131,7 +131,7 @@ class WC_BuyNow {
             $order->save();
         } catch (\Exception $e) {
             $this->log('Buy-now order creation failed: ' . $e->getMessage(), 'error');
-            wp_send_json_error(['message' => __('Bestellung konnte nicht erstellt werden.', 'checkando')]);
+            wp_send_json_error(['message' => __('The order could not be created.', 'checkando')]);
         }
 
         $order_id = $order->get_id();
@@ -147,7 +147,7 @@ class WC_BuyNow {
 
         if (is_wp_error($response)) {
             $this->log('Buy-now payment session failed: ' . $response->get_error_message(), 'error');
-            $order->update_status('failed', __('EasyCheckout payment session konnte nicht erstellt werden.', 'checkando'));
+            $order->update_status('failed', __('The EasyCheckout payment session could not be created.', 'checkando'));
             wp_send_json_error(['message' => $response->get_error_message()]);
         }
 
@@ -156,8 +156,8 @@ class WC_BuyNow {
         $ec_order_id = $data['order_id'] ?? '';
 
         if (empty($redirect)) {
-            $order->update_status('failed', __('Keine Bezahl-URL von EasyCheckout erhalten.', 'checkando'));
-            wp_send_json_error(['message' => __('Zahlung konnte nicht gestartet werden.', 'checkando')]);
+            $order->update_status('failed', __('No payment URL received from EasyCheckout.', 'checkando'));
+            wp_send_json_error(['message' => __('The payment could not be started.', 'checkando')]);
         }
 
         $order->update_meta_data('_easycheckout_order_id', $ec_order_id);
